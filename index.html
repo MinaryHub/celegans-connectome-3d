@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C. elegans Connectome 3D — 예쁜 꼬마선충 신경망 디지털화 · 시뮬레이터</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="viewport"></div>
+
+      <!-- 상단 헤더 -->
+      <header class="hud-header">
+        <div class="brand">
+          <div class="brand-dot"></div>
+          <div>
+            <h1><em>C. elegans</em> Connectome 3D</h1>
+            <p class="subtitle">예쁜 꼬마선충 자웅동체 302-뉴런 디지털 커넥톰 · 실시간 신호 전파 시뮬레이터</p>
+          </div>
+        </div>
+        <div class="search-box">
+          <input
+            id="neuron-search"
+            type="text"
+            placeholder="뉴런 검색 (예: AVAL, ALML, ASHL, DA1...)"
+            autocomplete="off"
+          />
+          <div id="search-results" class="search-results hidden"></div>
+        </div>
+        <div class="camera-presets">
+          <button class="btn-chip active" data-cam="lateral" title="측면 전체 보기">측면 전체</button>
+          <button class="btn-chip" data-cam="head" title="머리 신경환(Nerve Ring) 클로즈업">머리 신경환</button>
+          <button class="btn-chip" data-cam="dorsal" title="등쪽(Dorsal) 위에서 보기">등쪽 조감</button>
+          <button class="btn-chip" data-cam="tail" title="꼬리 신경절(Tail Ganglion)">꼬리</button>
+          <button id="btn-open-matrix" class="btn-chip btn-matrix" title="302×302 커넥톰 2D 인접 행렬 열기">2D 행렬</button>
+        </div>
+      </header>
+
+      <!-- 좌측 제어 패널 -->
+      <aside class="hud-panel hud-left">
+        <section class="panel-section">
+          <div class="section-title">행동 신경회로 자극 (Stimulus Presets)</div>
+          <div id="circuit-list" class="circuit-list"></div>
+          <div class="sim-controls">
+            <button id="btn-play-pause" class="btn-primary">일시정지</button>
+            <button id="btn-reset-sim" class="btn-secondary">전위 리셋</button>
+            <label class="toggle-inline" title="체크 시 선택한 회로를 지속적으로 자극">
+              <input id="chk-sustained" type="checkbox" />
+              <span>지속 자극</span>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">시뮬레이션 동역학 파라미터</div>
+          <div class="slider-row">
+            <label>화학 시냅스 이득 <span id="val-chem-gain">1.45</span></label>
+            <input id="sl-chem-gain" type="range" min="0.2" max="2.5" step="0.05" value="1.45" />
+          </div>
+          <div class="slider-row">
+            <label>갭 정션 결합 강도 <span id="val-gap-gain">0.60</span></label>
+            <input id="sl-gap-gain" type="range" min="0.0" max="2.0" step="0.05" value="0.60" />
+          </div>
+          <div class="slider-row">
+            <label>GABA 억제 배율 <span id="val-inh-scale">1.25</span></label>
+            <input id="sl-inh-scale" type="range" min="0.0" max="3.0" step="0.05" value="1.25" />
+          </div>
+          <div class="slider-row">
+            <label>막전위 감쇠율 (Leak) <span id="val-decay">1.35</span></label>
+            <input id="sl-decay" type="range" min="0.2" max="2.5" step="0.05" value="1.35" />
+          </div>
+          <label class="check-item" style="margin-top: 8px;" title="시냅스후 수용체(GluCl, LGC-46, MOD-1, DOP-3, EXP-1 등 654개 매칭) 기반 정밀 억제/흥분 분기 적용">
+            <input id="chk-receptor-polarity" type="checkbox" checked />
+            <span>수용체 정밀 극성 (GluCl·ACh·5-HT)</span>
+          </label>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">가시화 레이어 · 시냅스 필터</div>
+          <div class="layer-grid">
+            <label class="check-item"><input id="chk-chemical" type="checkbox" checked /><span>화학 시냅스</span></label>
+            <label class="check-item"><input id="chk-electrical" type="checkbox" checked /><span>갭 정션(전기)</span></label>
+            <label class="check-item"><input id="chk-pulses" type="checkbox" checked /><span>신호 펄스 입자</span></label>
+            <label class="check-item"><input id="chk-muscles" type="checkbox" /><span>체벽 근육 · NMJ</span></label>
+            <label class="check-item"><input id="chk-body" type="checkbox" checked /><span>선충 체형 윤곽</span></label>
+            <label class="check-item"><input id="chk-undulation" type="checkbox" checked /><span>체형 굽힘 연동</span></label>
+          </div>
+          <div class="slider-row" style="margin-top: 8px;">
+            <label>최소 시냅스 가중치 (표시 필터) <span id="val-min-weight">3</span></label>
+            <input id="sl-min-weight" type="range" min="1" max="25" step="1" value="3" />
+          </div>
+          <div class="role-filters">
+            <button class="role-pill active" data-role="sensory"><i class="dot dot-sensory"></i>감각</button>
+            <button class="role-pill active" data-role="interneuron"><i class="dot dot-interneuron"></i>개재</button>
+            <button class="role-pill active" data-role="motor"><i class="dot dot-motor"></i>운동</button>
+            <button class="role-pill active" data-role="pharyngeal"><i class="dot dot-pharyngeal"></i>인두</button>
+            <button class="role-pill active" data-role="unknown"><i class="dot dot-unknown"></i>CAN</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">최단 시냅스 경로 · 멀티 오실로스코프</div>
+          <div class="path-inputs">
+            <input id="path-src" type="text" value="ALML" placeholder="출발" aria-label="출발 뉴런" />
+            <span class="path-arrow">→</span>
+            <input id="path-dst" type="text" value="DA1" placeholder="도착" aria-label="도착 뉴런" />
+            <button id="btn-find-path" class="btn-primary path-go">탐색</button>
+          </div>
+          <div class="path-actions">
+            <label class="toggle-inline">
+              <input id="chk-path-gap" type="checkbox" checked />
+              <span>갭 정션 포함</span>
+            </label>
+            <button id="btn-stim-path" class="btn-mini">출발 자극</button>
+            <button id="btn-clear-path" class="btn-mini">해제</button>
+          </div>
+          <div id="path-result" class="path-result">출발·도착 뉴런을 입력하고 탐색을 누르세요.</div>
+          <canvas id="multi-scope" width="240" height="72"></canvas>
+          <div id="multi-scope-legend" class="scope-legend"></div>
+        </section>
+
+        <section class="panel-section">
+          <div class="section-title">체벽 근육 파동 모니터 (24 체절 · 등/배)</div>
+          <canvas id="muscle-heatmap" width="240" height="54"></canvas>
+          <div class="muscle-legend">
+            <span>머리 (01)</span>
+            <span>D: 등쪽 · V: 배쪽 수축</span>
+            <span>꼬리 (24)</span>
+          </div>
+        </section>
+
+        <section class="panel-section compact-meta">
+          <div class="section-title">디지털 커넥톰 요약 (OpenWorm)</div>
+          <div id="dataset-stats" class="stats-grid"></div>
+        </section>
+      </aside>
+
+      <!-- 우측 뉴런 인스펙터 패널 -->
+      <aside id="inspector" class="hud-panel hud-right hidden">
+        <div class="inspector-header">
+          <div>
+            <div class="inspector-id-row">
+              <h2 id="insp-id">AVAL</h2>
+              <span id="insp-role-badge" class="badge">Interneuron</span>
+              <span id="insp-pol-badge" class="badge">Excitatory</span>
+            </div>
+            <p id="insp-system" class="insp-sub">체성 신경계 (Somatic)</p>
+          </div>
+          <button id="btn-close-inspector" class="btn-icon" title="닫기">✕</button>
+        </div>
+
+        <div class="inspector-actions">
+          <button id="btn-stimulate-node" class="btn-primary">이 뉴런 자극 주입</button>
+          <button id="btn-focus-node" class="btn-secondary">카메라 포커스</button>
+        </div>
+
+        <div class="inspector-block">
+          <div class="block-label">실시간 막전위 (Graded Potential) <span id="insp-activity-val">0.00</span></div>
+          <canvas id="activity-chart" width="280" height="70"></canvas>
+        </div>
+
+        <div class="inspector-block">
+          <div class="block-label">생물학적 메타데이터</div>
+          <dl id="insp-meta" class="meta-dl"></dl>
+        </div>
+
+        <div class="inspector-block">
+          <div class="block-label">상위 시냅스 연결 (클릭하여 이동)</div>
+          <div class="conn-tabs">
+            <button class="conn-tab active" data-tab="out">출력 (<span id="cnt-out">0</span>)</button>
+            <button class="conn-tab" data-tab="in">입력 (<span id="cnt-in">0</span>)</button>
+            <button class="conn-tab" data-tab="gap">갭 정션 (<span id="cnt-gap">0</span>)</button>
+          </div>
+          <ul id="insp-connections" class="conn-list"></ul>
+        </div>
+      </aside>
+
+      <!-- 호버 툴팁 -->
+      <div id="hover-tooltip" class="hover-tooltip hidden"></div>
+
+      <!-- 하단 실시간 텔레메트리 바 -->
+      <footer class="hud-footer">
+        <div class="telemetry-item">
+          <span class="t-label">SIM TIME</span>
+          <span id="tel-time" class="t-val">0.00 s</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">ACTIVE NEURONS (&gt;0.15)</span>
+          <span id="tel-active" class="t-val">0 / 302</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="t-label">MEAN POTENTIAL</span>
+          <span id="tel-mean" class="t-val">0.000</span>
+        </div>
+        <div class="telemetry-top">
+          <span class="t-label">TOP FIRING</span>
+          <div id="tel-top-list" class="top-tags"></div>
+        </div>
+        <div class="axis-hint">
+          좌클릭: 선택 · 더블클릭: 자극 · 드래그: 회전 · 휠: 줌
+        </div>
+      </footer>
+
+      <!-- 2D 인접 행렬 모달 -->
+      <div id="matrix-modal" class="modal-backdrop hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <div>
+              <h2>302×302 커넥톰 인접 행렬 (Adjacency Matrix)</h2>
+              <p class="insp-sub">행(Source) → 열(Target) · 해부학적 역할 블록 × 전후축(머리→꼬리) 정렬 · 실시간 발화 오버레이</p>
+            </div>
+            <div class="modal-controls">
+              <button class="btn-chip active" data-mfilter="all">전체</button>
+              <button class="btn-chip" data-mfilter="chemical">화학</button>
+              <button class="btn-chip" data-mfilter="electrical">갭 정션</button>
+              <button id="btn-close-matrix" class="btn-icon" title="닫기">✕</button>
+            </div>
+          </div>
+          <div id="matrix-summary" class="matrix-summary"></div>
+          <div class="matrix-body">
+            <canvas id="matrix-canvas"></canvas>
+            <div class="matrix-legend">
+              <span><i class="swatch" style="background:#38bdf8"></i>화학 흥분</span>
+              <span><i class="swatch" style="background:#f43f5e"></i>화학 억제(수용체/GABA)</span>
+              <span><i class="swatch" style="background:#2dd4bf"></i>갭 정션(전기)</span>
+              <span><i class="swatch" style="background:#fef08a"></i>실시간 활성 시냅스</span>
+            </div>
+          </div>
+          <div id="matrix-hover-info" class="matrix-hover-info">
+            행렬 셀에 마우스를 올리면 시냅스 정보를 확인하고, 클릭하면 3D 최단 경로로 이동합니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 로딩 오버레이 -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <p>OpenWorm 302-뉴런 커넥톰 디지털 데이터 로딩 중...</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
