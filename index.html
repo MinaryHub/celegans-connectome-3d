@@ -117,6 +117,8 @@
             <label class="check-item"><input id="chk-muscles" type="checkbox" /><span data-i18n="layerMuscles">Muscles · NMJ</span></label>
             <label class="check-item"><input id="chk-body" type="checkbox" checked /><span data-i18n="layerBody">Worm Cuticle</span></label>
             <label class="check-item"><input id="chk-undulation" type="checkbox" checked /><span data-i18n="layerUndulation">Body Undulation</span></label>
+            <label class="check-item"><input id="chk-roam" type="checkbox" checked /><span data-i18n="layerFreeRoam">3D Free Swim</span></label>
+            <label class="check-item"><input id="chk-follow" type="checkbox" checked /><span data-i18n="layerFollowWorm">Follow Camera</span></label>
             <label class="check-item"><input id="chk-curved" type="checkbox" checked /><span data-i18n="layerCurved">Curved Axons</span></label>
             <label class="check-item"><input id="chk-labels" type="checkbox" checked /><span data-i18n="layerLabels">3D Anatomy Labels</span></label>
           </div>
@@ -231,6 +233,10 @@
         <div class="telemetry-item telemetry-mean">
           <span class="t-label" data-i18n="telMeanPotential">MEAN POT.</span>
           <span id="tel-mean" class="t-val">0.000</span>
+        </div>
+        <div class="telemetry-item telemetry-behavior">
+          <span class="t-label" data-i18n="telBehavior">LOCOMOTION</span>
+          <span id="tel-behavior" class="behavior-pill forward">SWIM · FWD</span>
         </div>
         <div class="telemetry-top">
           <span class="t-label" data-i18n="telTopFiring">TOP FIRING</span>

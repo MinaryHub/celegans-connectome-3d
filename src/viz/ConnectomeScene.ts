@@ -16,6 +16,8 @@ export interface VisibilityOptions {
   showMuscles: boolean;
   showBody: boolean;
   enableUndulation: boolean;
+  freeRoam: boolean;
+  followWorm: boolean;
   curvedEdges: boolean;
   showLabels: boolean;
   minWeight: number;
@@ -24,6 +26,7 @@ export interface VisibilityOptions {
 
 export type CameraPreset = "lateral" | "head" | "dorsal" | "tail";
 export type VisualTheme = "darkfield" | "cyber" | "biolab";
+export type LocomotionState = "forward" | "reversal" | "omega" | "foraging" | "stationary";
 
 const ROLE_COLORS: Record<PrimaryRole, THREE.Color> = {
   sensory: new THREE.Color("#38bdf8"),     // Cyan
@@ -73,6 +76,7 @@ interface AnatomicalLabel {
  * - InstancedMesh + MeshPhysicalMaterial + RoomEnvironment PBR 렌더링
  * - 2차 베지어 곡선 축삭(Curved Axons) + 방향성 활성 그라데이션
  * - 커스텀 셰이더 기반 GCaMP 형광 코로나, Fresnel 큐티클·인두 외피, 암시야 현미경 스테이지
+ * - 지령 뉴런(AVB/PVC/AVA/AVD) 연동 3D 자유 유영(전진·후진 회피·오메가 회전) 및 생체 발광 항적
  * - HalfFloat MSAA + UnrealBloomPass 선택적 HDR 발광 파이프라인
  */
 export class ConnectomeScene {
@@ -135,10 +139,53 @@ export class ConnectomeScene {
   private readonly waveGeo: THREE.RingGeometry;
   private readonly stimulusWaves: StimulusWave[] = [];
 
-  // 체형 굽힘(Body Undulation) 연동용 버퍼
+  // 3D 등-배/좌-우 유연 척추(49 샘플) & 자유 유영 운동학 버퍼
   private bodyMinX = -70;
   private bodyMaxX = 70;
-  private readonly spineDispY = new Float32Array(24);
+  private readonly spineSamples = 49;
+  private readonly spinePos: THREE.Vector3[] = [];
+  private readonly spineT: THREE.Vector3[] = [];
+  private readonly spineN: THREE.Vector3[] = [];
+  private readonly spineB: THREE.Vector3[] = [];
+  private readonly localSpinePos: THREE.Vector3[] = [];
+  private readonly localSpineT: THREE.Vector3[] = [];
+  private readonly localSpineN: THREE.Vector3[] = [];
+  private readonly localSpineB: THREE.Vector3[] = [];
+
+  // 지령 뉴런 인덱스 그룹 (커넥톰 발화 -> 실제 유영 행동 연동)
+  private readonly fwdNeuronIndices: number[] = [];
+  private readonly revNeuronIndices: number[] = [];
+  private readonly leftSteerIndices: number[] = [];
+  private readonly rightSteerIndices: number[] = [];
+  private readonly chemoNeuronIndices: number[] = [];
+
+  // 3D 자유 유영 상태 머신
+  private readonly wormPos = new THREE.Vector3(0, 6, 0);
+  private readonly prevWormPos = new THREE.Vector3(0, 6, 0);
+  private wormYaw = 0;
+  private wormPitch = 0;
+  private wormRoll = 0;
+  private readonly wormQuat = new THREE.Quaternion();
+  private readonly wormEuler = new THREE.Euler(0, 0, 0, "YXZ");
+  private wavePhase = 0;
+  private smoothedTurnRate = 0;
+  private smoothedPitchRate = 0;
+  private currentSpeed = 0;
+  private behaviorTimer = 0;
+  private reversalCooldown = 0;
+  private omegaDirection = 1;
+  private wanderSeed = Math.random() * 100;
+  public locomotionState: LocomotionState = "forward";
+
+  // 생체 발광 유영 항적(Wake Trail)
+  private readonly trailMaxPoints = 160;
+  private readonly trailHistory: THREE.Vector3[] = [];
+  private readonly trailGeo: THREE.BufferGeometry;
+  private readonly trailPosAttr: THREE.BufferAttribute;
+  private readonly trailColAttr: THREE.BufferAttribute;
+  private readonly swimTrailLine: THREE.Line;
+  private trailSampleAccum = 0;
+
   private bodyShellGeo!: THREE.BufferGeometry;
   private bodyShellRestPos!: Float32Array;
   private pharynxGeo!: THREE.BufferGeometry;
@@ -150,6 +197,7 @@ export class ConnectomeScene {
   private ventralCordGeo!: THREE.BufferGeometry;
   private ventralCordRestPos!: Float32Array;
   private nerveRingMesh!: THREE.Mesh;
+  private nerveRingRestX = -50;
   private nerveRingRestY = 5.5;
   private wasDeformed = false;
 
@@ -198,6 +246,8 @@ export class ConnectomeScene {
     showMuscles: false,
     showBody: true,
     enableUndulation: true,
+    freeRoam: true,
+    followWorm: true,
     curvedEdges: true,
     showLabels: true,
     minWeight: 3,
@@ -210,6 +260,11 @@ export class ConnectomeScene {
   private readonly dummy = new THREE.Object3D();
   private readonly tempColor = new THREE.Color();
   private readonly tempCtrl = new THREE.Vector3();
+  private readonly tempVecA = new THREE.Vector3();
+  private readonly tempVecB = new THREE.Vector3();
+  private readonly tempVecC = new THREE.Vector3();
+  private readonly tempVecD = new THREE.Vector3();
+  private readonly tempMat4 = new THREE.Matrix4();
 
   private onSelectCallback?: (nodeIdx: number | null) => void;
   private onHoverCallback?: (nodeIdx: number | null, clientX: number, clientY: number) => void;
@@ -224,13 +279,13 @@ export class ConnectomeScene {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color("#040812");
-    this.scene.fog = new THREE.FogExp2("#040812", 0.0018);
+    this.scene.fog = new THREE.FogExp2("#040812", 0.00135);
 
     const w = Math.max(container.clientWidth, 1);
     const h = Math.max(container.clientHeight, 1);
-    this.camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 1200);
+    this.camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 1600);
     const initDistScale = w / h < 0.85 ? 1.55 : w / h < 1.15 ? 1.22 : 1.0;
-    this.camera.position.set(-10, 26 * initDistScale, 155 * initDistScale);
+    this.camera.position.set(-10, 34 * initDistScale, 165 * initDistScale);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     const dpr = Math.min(window.devicePixelRatio, 2);
@@ -269,8 +324,54 @@ export class ConnectomeScene {
     this.controls.autoRotate = false;
     this.controls.autoRotateSpeed = 0.65;
     this.controls.minDistance = 8;
-    this.controls.maxDistance = 380;
-    this.controls.target.set(-10, 0, 0);
+    this.controls.maxDistance = 560;
+    this.controls.target.set(-10, 6, 0);
+
+    // 척추 샘플 벡터 사전 할당
+    for (let s = 0; s < this.spineSamples; s++) {
+      this.spinePos.push(new THREE.Vector3());
+      this.spineT.push(new THREE.Vector3(1, 0, 0));
+      this.spineN.push(new THREE.Vector3(0, 1, 0));
+      this.spineB.push(new THREE.Vector3(0, 0, 1));
+      this.localSpinePos.push(new THREE.Vector3());
+      this.localSpineT.push(new THREE.Vector3(1, 0, 0));
+      this.localSpineN.push(new THREE.Vector3(0, 1, 0));
+      this.localSpineB.push(new THREE.Vector3(0, 0, 1));
+    }
+
+    // 유영 지령 뉴런 인덱스 매핑
+    const collectIdx = (ids: string[], dest: number[]) => {
+      for (const id of ids) {
+        const idx = simulator.indexById.get(id);
+        if (idx !== undefined) dest.push(idx);
+      }
+    };
+    collectIdx(["AVBL", "AVBR", "PVCL", "PVCR", "DB1", "VB2", "DB2", "VB3"], this.fwdNeuronIndices);
+    collectIdx(["AVAL", "AVAR", "AVDL", "AVDR", "AVEL", "AVER", "DA1", "VA1"], this.revNeuronIndices);
+    collectIdx(["AIYL", "AIBL", "AIZL", "SMDDL", "SMDVL", "RMDVL", "RMDDL", "ASEL", "AWCL"], this.leftSteerIndices);
+    collectIdx(["AIYR", "AIBR", "AIZR", "SMDDR", "SMDVR", "RMDVR", "RMDDR", "ASER", "AWCR"], this.rightSteerIndices);
+    collectIdx(["ASEL", "ASER", "AWCL", "AWCR", "AIYL", "AIYR", "AIBL", "AIBR"], this.chemoNeuronIndices);
+
+    // 생체 발광 유영 항적 라인 초기화
+    const trailPositions = new Float32Array(this.trailMaxPoints * 3);
+    const trailColors = new Float32Array(this.trailMaxPoints * 3);
+    this.trailPosAttr = new THREE.BufferAttribute(trailPositions, 3);
+    this.trailColAttr = new THREE.BufferAttribute(trailColors, 3);
+    this.trailGeo = new THREE.BufferGeometry();
+    this.trailGeo.setAttribute("position", this.trailPosAttr);
+    this.trailGeo.setAttribute("color", this.trailColAttr);
+    this.trailGeo.setDrawRange(0, 0);
+    const trailMat = new THREE.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false,
+    });
+    this.swimTrailLine = new THREE.Line(this.trailGeo, trailMat);
+    this.swimTrailLine.frustumCulled = false;
+    this.scene.add(this.swimTrailLine);
 
     // 다층 암시야 현미경(Dark-field Microscopy) 조명 설정
     this.hemiLight = new THREE.HemisphereLight("#bae6fd", "#090d1a", 0.55);
@@ -549,7 +650,7 @@ export class ConnectomeScene {
 
   /** 심해/암시야 현미경 느낌의 깊이감 있는 방사형 그라데이션 배경 돔 */
   private buildBackdropDome(): THREE.Mesh {
-    const geo = new THREE.SphereGeometry(540, 32, 24);
+    const geo = new THREE.SphereGeometry(780, 32, 24);
     this.backdropUniforms = {
       uTopColor: { value: new THREE.Color("#061022") },
       uMidColor: { value: new THREE.Color("#0b1830") },
@@ -588,7 +689,7 @@ export class ConnectomeScene {
 
   /** 현미경 시야 깊이감을 더하는 은은한 부유 미세입자 보케 */
   private buildAmbientDust(): THREE.Points {
-    const count = 220;
+    const count = 340;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const palette = [
@@ -597,11 +698,11 @@ export class ConnectomeScene {
       new THREE.Color("#64748b"),
     ];
     for (let i = 0; i < count; i++) {
-      const r = 70 + Math.random() * 190;
+      const r = 65 + Math.random() * 290;
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
       positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.cos(phi) * 0.65;
+      positions[i * 3 + 1] = r * Math.cos(phi) * 0.55 + 10;
       positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
       const c = palette[i % palette.length];
@@ -614,11 +715,11 @@ export class ConnectomeScene {
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const mat = new THREE.PointsMaterial({
-      size: 2.2,
+      size: 2.3,
       map: this.glowTexture,
       vertexColors: true,
       transparent: true,
-      opacity: 0.35,
+      opacity: 0.36,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
       sizeAttenuation: true,
@@ -626,9 +727,9 @@ export class ConnectomeScene {
     return new THREE.Points(geo, mat);
   }
 
-  /** 암시야 현미경 슬라이드 스테이지(원형 페이드 격자 + 동심원 스케일 링) */
+  /** 암시야 현미경 슬라이드 스테이지(원형 페이드 격자 + 동심원 스케일 링 + 3D 유영 아레나 경계) */
   private buildMicroscopeStage(): THREE.Mesh {
-    const geo = new THREE.PlaneGeometry(360, 220);
+    const geo = new THREE.PlaneGeometry(560, 420);
     geo.rotateX(-Math.PI / 2);
     this.stageUniforms = {
       uGridColor: { value: new THREE.Color("#38bdf8") },
@@ -655,24 +756,25 @@ export class ConnectomeScene {
         void main() {
           vec2 p = vWorldPos.xz;
           // 타원형 가장자리 부드러운 페이드 아웃
-          vec2 normP = vec2(p.x / 160.0, p.y / 95.0);
+          vec2 normP = vec2(p.x / 255.0, p.y / 190.0);
           float dist = length(normP);
           float fade = smoothstep(1.0, 0.25, dist);
           if (fade <= 0.001) discard;
 
-          // 미세 격자(5 unit) + 주 격자(20 unit)
-          vec2 minorG = abs(fract(p / 5.0 - 0.5) - 0.5) / max(fwidth(p / 5.0), 0.001);
+          // 미세 격자(8 unit) + 주 격자(32 unit)
+          vec2 minorG = abs(fract(p / 8.0 - 0.5) - 0.5) / max(fwidth(p / 8.0), 0.001);
           float minorLine = 1.0 - min(min(minorG.x, minorG.y), 1.0);
-          vec2 majorG = abs(fract(p / 20.0 - 0.5) - 0.5) / max(fwidth(p / 20.0), 0.001);
+          vec2 majorG = abs(fract(p / 32.0 - 0.5) - 0.5) / max(fwidth(p / 32.0), 0.001);
           float majorLine = 1.0 - min(min(majorG.x, majorG.y), 1.0);
 
-          // 중심축 십자선 + 동심원 스케일 링
+          // 동심원 스케일 링 + 부드러운 유영 아레나 외곽 링
           float r = length(p);
-          float ringDist = abs(fract(r / 35.0 - 0.5) - 0.5) / max(fwidth(r / 35.0), 0.001);
+          float ringDist = abs(fract(r / 48.0 - 0.5) - 0.5) / max(fwidth(r / 48.0), 0.001);
           float ringLine = (1.0 - min(ringDist, 1.0)) * 0.45;
-          float axisLine = (1.0 - smoothstep(0.0, 0.45, abs(p.y))) * 0.55;
+          float arenaRing = (1.0 - smoothstep(0.0, 0.015, abs(length(vec2(p.x / 170.0, p.y / 122.0)) - 1.0))) * 0.85;
+          float axisLine = (1.0 - smoothstep(0.0, 0.5, abs(p.y))) * 0.4;
 
-          float intensity = max(max(minorLine * 0.24, majorLine * 0.72), max(ringLine, axisLine));
+          float intensity = max(max(minorLine * 0.22, majorLine * 0.68), max(max(ringLine, axisLine), arenaRing));
           float alpha = intensity * fade * uOpacity;
           if (alpha < 0.004) discard;
           gl_FragColor = vec4(uGridColor, alpha);
@@ -680,7 +782,7 @@ export class ConnectomeScene {
       `,
     });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(-8, -22, 0);
+    mesh.position.set(0, -28, 0);
     mesh.renderOrder = -2;
     return mesh;
   }
@@ -945,7 +1047,8 @@ export class ConnectomeScene {
       depthWrite: false,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    ringMesh.position.set(minX + 12, this.nerveRingRestY, 0);
+    this.nerveRingRestX = minX + 12;
+    ringMesh.position.set(this.nerveRingRestX, this.nerveRingRestY, 0);
     this.nerveRingMesh = ringMesh;
     group.add(ringMesh);
 
@@ -978,72 +1081,480 @@ export class ConnectomeScene {
     }
     this.labelGroup.visible = this.visibility.showLabels;
 
+    // 초기 척추 프레임(직선 휴식 상태) 초기화
+    this.resetSpineToRest();
+
     return group;
   }
 
-  /** 시뮬레이터의 24-체절 근육 곡률로 등-배 굽힘 중심선(spineDispY)을 적분 */
-  private computeSpineDisplacement(): boolean {
-    if (!this.visibility.enableUndulation) {
-      this.spineDispY.fill(0);
-      return false;
+  /** 척추 49개 샘플을 휴식 직선 자세로 초기화 */
+  private resetSpineToRest(): void {
+    const n = this.spineSamples;
+    const len = this.bodyMaxX - this.bodyMinX;
+    for (let s = 0; s < n; s++) {
+      const x = this.bodyMinX + (s / (n - 1)) * len;
+      this.spinePos[s].set(x, 0, 0);
+      this.spineT[s].set(1, 0, 0);
+      this.spineN[s].set(0, 1, 0);
+      this.spineB[s].set(0, 0, 1);
     }
-
-    const curv = this.simulator.segmentCurvature;
-    let maxCurv = 0;
-    for (let s = 0; s < 24; s++) {
-      const a = Math.abs(curv[s]);
-      if (a > maxCurv) maxCurv = a;
-    }
-    if (maxCurv < 0.002) {
-      this.spineDispY.fill(0);
-      return false;
-    }
-
-    // 1차 적분(기울기) -> 2차 적분(등-배 변위 Y)
-    const slope = new Float32Array(24);
-    const rawY = new Float32Array(24);
-    const gain = 1.9; // 생물학적 굽힘 진폭 스케일 (최대 ~14 world units)
-    for (let s = 1; s < 24; s++) {
-      slope[s] = slope[s - 1] + (curv[s - 1] + curv[s]) * 0.5 * gain;
-      rawY[s] = rawY[s - 1] + slope[s];
-    }
-
-    // 선충이 화면 중심을 벗어나 표류하지 않도록 평균 변위 및 1차 기울기(rigid-body drift) 제거
-    let sumY = 0;
-    let sumXY = 0;
-    const meanX = 11.5;
-    let sumXX = 0;
-    for (let s = 0; s < 24; s++) {
-      const dx = s - meanX;
-      sumY += rawY[s];
-      sumXY += dx * rawY[s];
-      sumXX += dx * dx;
-    }
-    const avgY = sumY / 24;
-    const tilt = sumXY / sumXX;
-
-    let maxDisp = 0;
-    for (let s = 0; s < 24; s++) {
-      const d = rawY[s] - avgY - tilt * (s - meanX);
-      // 과도한 극단 꺾임 방지 소프트 클램핑
-      const clamped = Math.tanh(d / 16) * 16;
-      this.spineDispY[s] = clamped;
-      if (Math.abs(clamped) > maxDisp) maxDisp = Math.abs(clamped);
-    }
-    return maxDisp > 0.02;
   }
 
-  /** 전후 좌표 x에 대한 등-배 굽힘 변위 Δy 선형 보간 */
-  private sampleSpineOffsetY(x: number): number {
-    const u = Math.max(0, Math.min(1, (x - this.bodyMinX) / Math.max(1, this.bodyMaxX - this.bodyMinX)));
-    const f = u * 23;
+  /** 지령 뉴런 그룹의 평균 활성도 조회 */
+  private meanGroupActivity(indices: number[]): number {
+    if (indices.length === 0) return 0;
+    let sum = 0;
+    for (let i = 0; i < indices.length; i++) {
+      sum += this.simulator.activity[indices[i]];
+    }
+    return sum / indices.length;
+  }
+
+  /** 시뮬레이터의 24-체절 근육 곡률을 u ∈ [0, 1]에서 선형 보간 */
+  private sampleSimCurvature(u: number): number {
+    const f = Math.max(0, Math.min(1, u)) * 23;
     const i0 = Math.min(23, Math.floor(f));
     const i1 = Math.min(23, i0 + 1);
     const t = f - i0;
-    return this.spineDispY[i0] * (1 - t) + this.spineDispY[i1] * t;
+    return this.simulator.segmentCurvature[i0] * (1 - t) + this.simulator.segmentCurvature[i1] * t;
   }
 
-  /** 시냅스 엣지의 유기적 곡선(2차 베지어) 제어점 계산 (선충 원통 단면을 따라 바깥쪽으로 자연스럽게 아치 형성) */
+  /** 로컬 휴식 좌표 (rx, ry, rz)를 살아 움직이는 3D 척추 프레임의 월드 좌표로 매핑 */
+  private mapRestToWorld(rx: number, ry: number, rz: number, out: THREE.Vector3): THREE.Vector3 {
+    const len = Math.max(1, this.bodyMaxX - this.bodyMinX);
+    const u = Math.max(0, Math.min(1, (rx - this.bodyMinX) / len));
+    const f = u * (this.spineSamples - 1);
+    const i0 = Math.min(this.spineSamples - 1, Math.floor(f));
+    const i1 = Math.min(this.spineSamples - 1, i0 + 1);
+    const t = f - i0;
+
+    const p0 = this.spinePos[i0];
+    const p1 = this.spinePos[i1];
+    const n0 = this.spineN[i0];
+    const n1 = this.spineN[i1];
+    const b0 = this.spineB[i0];
+    const b1 = this.spineB[i1];
+
+    const px = p0.x + (p1.x - p0.x) * t;
+    const py = p0.y + (p1.y - p0.y) * t;
+    const pz = p0.z + (p1.z - p0.z) * t;
+
+    const nx = n0.x + (n1.x - n0.x) * t;
+    const ny = n0.y + (n1.y - n0.y) * t;
+    const nz = n0.z + (n1.z - n0.z) * t;
+
+    const bx = b0.x + (b1.x - b0.x) * t;
+    const by = b0.y + (b1.y - b0.y) * t;
+    const bz = b0.z + (b1.z - b0.z) * t;
+
+    return out.set(
+      px + ry * nx + rz * bx,
+      py + ry * ny + rz * by,
+      pz + ry * nz + rz * bz
+    );
+  }
+
+  /** 전후 좌표 x에 대한 국소 척추 직교 기저 (T, N, B) 및 중심점 샘플링 */
+  private sampleSpineBasis(
+    rx: number,
+    outPos: THREE.Vector3,
+    outT: THREE.Vector3,
+    outN: THREE.Vector3,
+    outB: THREE.Vector3
+  ): void {
+    const len = Math.max(1, this.bodyMaxX - this.bodyMinX);
+    const u = Math.max(0, Math.min(1, (rx - this.bodyMinX) / len));
+    const f = u * (this.spineSamples - 1);
+    const i0 = Math.min(this.spineSamples - 1, Math.floor(f));
+    const i1 = Math.min(this.spineSamples - 1, i0 + 1);
+    const t = f - i0;
+
+    outPos.lerpVectors(this.spinePos[i0], this.spinePos[i1], t);
+    outT.lerpVectors(this.spineT[i0], this.spineT[i1], t).normalize();
+    outN.lerpVectors(this.spineN[i0], this.spineN[i1], t).normalize();
+    outB.lerpVectors(this.spineB[i0], this.spineB[i1], t).normalize();
+  }
+
+  /**
+   * 커넥톰 지령 뉴런(AVB/PVC/AVA/AVD/AIY/AIB) 발화와 CPG 사인파를 결합해
+   * 실제 살아있는 예쁜 꼬마선충의 3D 자유 유영(전진·후진 회피·오메가 회전·탐색) 및 척추 굴곡을 갱신
+   */
+  private updateLivingLocomotion(dtSec: number): boolean {
+    const undulate = this.visibility.enableUndulation;
+    const roam = this.visibility.freeRoam;
+
+    if (!undulate && !roam) {
+      this.locomotionState = "stationary";
+      // 원점 직선 자세로 부드럽게 복귀
+      const settle = Math.min(1, dtSec * 5.0);
+      this.prevWormPos.copy(this.wormPos);
+      this.wormPos.lerp(this.tempVecA.set(0, 0, 0), settle);
+      this.wormYaw *= 1 - settle;
+      this.wormPitch *= 1 - settle;
+      this.wormRoll *= 1 - settle;
+      this.wormEuler.set(this.wormRoll, this.wormYaw, -this.wormPitch, "YXZ");
+      this.wormQuat.setFromEuler(this.wormEuler);
+      this.swimTrailLine.visible = false;
+
+      if (this.wormPos.lengthSq() < 0.01 && Math.abs(this.wormYaw) < 0.005) {
+        this.wormPos.set(0, 0, 0);
+        this.wormYaw = 0;
+        this.wormPitch = 0;
+        this.wormRoll = 0;
+        this.wormQuat.identity();
+        this.resetSpineToRest();
+        return false;
+      }
+      this.resetSpineToRest();
+      for (let s = 0; s < this.spineSamples; s++) {
+        this.spinePos[s].applyQuaternion(this.wormQuat).add(this.wormPos);
+        this.spineT[s].applyQuaternion(this.wormQuat);
+        this.spineN[s].applyQuaternion(this.wormQuat);
+        this.spineB[s].applyQuaternion(this.wormQuat);
+      }
+      return true;
+    }
+
+    const simActive = this.simulator.running;
+    const stepDt = simActive ? dtSec : 0;
+
+    // 1. 커넥톰 지령 뉴런 및 체벽 근육 에너지 판독
+    const fwdDrive = this.meanGroupActivity(this.fwdNeuronIndices);
+    const revDrive = this.meanGroupActivity(this.revNeuronIndices);
+    const leftAct = this.meanGroupActivity(this.leftSteerIndices);
+    const rightAct = this.meanGroupActivity(this.rightSteerIndices);
+    const chemoAct = this.meanGroupActivity(this.chemoNeuronIndices);
+
+    let muscleEnergy = 0;
+    for (let s = 0; s < 24; s++) {
+      muscleEnergy += this.simulator.dorsalMuscleWave[s] + this.simulator.ventralMuscleWave[s];
+    }
+    muscleEnergy /= 48;
+
+    // 2. 행동 상태 머신 (Forward / Reversal / Omega Turn / Foraging)
+    this.behaviorTimer += stepDt;
+    if (this.reversalCooldown > 0) this.reversalCooldown = Math.max(0, this.reversalCooldown - stepDt);
+
+    if (simActive) {
+      if (this.locomotionState === "reversal") {
+        // 1.35초 후진 회피 후 오메가 회전(Omega Turn)으로 방향 전환
+        if (this.behaviorTimer > 1.35 || (this.behaviorTimer > 0.65 && revDrive < 0.1)) {
+          this.locomotionState = "omega";
+          this.behaviorTimer = 0;
+          this.omegaDirection = rightAct >= leftAct ? (Math.random() < 0.7 ? 1 : -1) : -1;
+        }
+      } else if (this.locomotionState === "omega") {
+        // 1.55초 오메가 턴 수행 후 새로운 방향으로 전진 도피
+        if (this.behaviorTimer > 1.55) {
+          this.locomotionState = "forward";
+          this.behaviorTimer = 0;
+          this.reversalCooldown = 3.2;
+        }
+      } else {
+        // 전방 촉각/유해 자극으로 AVA/AVD 후진 지령이 우세하면 즉각 후진 회피 점화
+        if (this.reversalCooldown <= 0 && revDrive > fwdDrive + 0.12 && revDrive > 0.16) {
+          this.locomotionState = "reversal";
+          this.behaviorTimer = 0;
+        } else if (chemoAct > 0.18 && fwdDrive < 0.25) {
+          this.locomotionState = "foraging";
+        } else {
+          this.locomotionState = "forward";
+        }
+      }
+    }
+
+    // 3. 진행 방향, 유영 속도, CPG 파동 주파수 및 조향률 계산
+    const t = this.elapsedTime + this.wanderSeed;
+    const wanderYaw =
+      0.34 * Math.sin(t * 0.29) + 0.22 * Math.sin(t * 0.67 + 1.4) + (rightAct - leftAct) * 1.1;
+    const wanderPitch = 0.2 * Math.sin(t * 0.41 + 0.7) + 0.11 * Math.cos(t * 0.83);
+
+    let waveDir = 1.0; // +1: 머리->꼬리 (전진), -1: 꼬리->머리 (후진)
+    let waveFreq = 0.78 + fwdDrive * 0.45 + muscleEnergy * 0.35; // Hz
+    let waveAmp = 0.44 + Math.min(0.24, fwdDrive * 0.22 + muscleEnergy * 0.2);
+    let targetSpeed = 18.0 + fwdDrive * 20.0 + muscleEnergy * 12.0;
+    let targetTurnRate = wanderYaw;
+    let targetPitchRate = wanderPitch;
+
+    if (this.locomotionState === "reversal") {
+      waveDir = -1.0;
+      waveFreq = 1.05 + revDrive * 0.4;
+      waveAmp = 0.56;
+      targetSpeed = -(15.5 + revDrive * 14.0);
+      targetTurnRate = wanderYaw * 0.35;
+      targetPitchRate = -0.1 * this.wormPitch;
+    } else if (this.locomotionState === "omega") {
+      waveDir = 1.0;
+      waveFreq = 0.92;
+      waveAmp = 0.62;
+      targetSpeed = 10.5;
+      targetTurnRate = this.omegaDirection * 1.45;
+      targetPitchRate = 0.14 * Math.sin(t * 0.9);
+    } else if (this.locomotionState === "foraging") {
+      waveDir = 1.0;
+      waveFreq = 0.66 + chemoAct * 0.3;
+      waveAmp = 0.48;
+      targetSpeed = 13.5 + chemoAct * 9.0;
+      targetTurnRate = wanderYaw * 1.45;
+      targetPitchRate = wanderPitch * 1.25;
+    }
+
+    // 4. 3D 아레나 경계 부드러운 내부 유도 조향 (타원형 수조 rx=155, rz=112, y ∈ [-4, 40])
+    this.prevWormPos.copy(this.wormPos);
+    if (roam) {
+      const rx = 152;
+      const rz = 108;
+      const nx = this.wormPos.x / rx;
+      const nz = this.wormPos.z / rz;
+      const radial = Math.hypot(nx, nz);
+
+      if (radial > 0.68) {
+        // 현재 진행 방향 (-cos(yaw), +sin(yaw))을 원점 내부 방향으로 부드럽게 선회
+        const toCenterAngle = Math.atan2(this.wormPos.z, -this.wormPos.x);
+        const curHeadingAngle = Math.atan2(Math.sin(this.wormYaw), -Math.cos(this.wormYaw));
+        let diff = toCenterAngle - curHeadingAngle;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        const urgency = Math.min(1.6, (radial - 0.68) * 3.4);
+        // 후진 중에는 경계 조향을 부드럽게 완화
+        const steerSign = targetSpeed >= 0 ? 1 : -0.3;
+        targetTurnRate = targetTurnRate * Math.max(0.15, 1 - urgency * 0.6) + Math.sign(diff) * Math.min(1.5, Math.abs(diff) * 1.4) * urgency * steerSign;
+      }
+
+      // 수직 고도 소프트 경계 (스테이지 위 y ∈ [-4, 38])
+      if (this.wormPos.y < -1) {
+        targetPitchRate += (-1 - this.wormPos.y) * 0.16;
+      } else if (this.wormPos.y > 34) {
+        targetPitchRate -= (this.wormPos.y - 34) * 0.16;
+      }
+
+      const smoothAlpha = Math.min(1, stepDt * 3.2);
+      this.smoothedTurnRate += (targetTurnRate - this.smoothedTurnRate) * smoothAlpha;
+      this.smoothedPitchRate += (targetPitchRate - this.smoothedPitchRate) * smoothAlpha;
+      this.currentSpeed += (targetSpeed - this.currentSpeed) * Math.min(1, stepDt * 4.0);
+
+      // 오일러 각 갱신 (자연스러운 3D 유영 + 선회 시 미세한 바디 뱅킹 롤)
+      this.wormYaw += this.smoothedTurnRate * stepDt;
+      this.wormPitch = Math.max(-0.42, Math.min(0.42, this.wormPitch + this.smoothedPitchRate * stepDt - this.wormPitch * 0.45 * stepDt));
+      const targetRoll = Math.max(-0.36, Math.min(0.36, -this.smoothedTurnRate * 0.24));
+      this.wormRoll += (targetRoll - this.wormRoll) * Math.min(1, stepDt * 3.5);
+
+      this.wormEuler.set(this.wormRoll, this.wormYaw, -this.wormPitch, "YXZ");
+      this.wormQuat.setFromEuler(this.wormEuler);
+
+      // 전방 추진 벡터 (-1, 0, 0)를 현재 3D 방향으로 회전시켜 공간 이동
+      const fwd = this.tempVecA.set(-1, 0, 0).applyQuaternion(this.wormQuat);
+      this.wormPos.addScaledVector(fwd, this.currentSpeed * stepDt);
+      this.wormPos.y = Math.max(-7, Math.min(44, this.wormPos.y));
+    } else {
+      // 자유 유영 OFF(제자리 관찰 모드): 원점 정자세로 부드럽게 수렴시키며 제자리 유영 파동만 유지
+      const ease = Math.min(1, dtSec * 4.5);
+      this.wormPos.lerp(this.tempVecA.set(0, 0, 0), ease);
+      this.wormYaw *= 1 - ease;
+      this.wormPitch *= 1 - ease;
+      this.wormRoll *= 1 - ease;
+      this.smoothedTurnRate *= 1 - ease;
+      this.wormEuler.set(this.wormRoll, this.wormYaw, -this.wormPitch, "YXZ");
+      this.wormQuat.setFromEuler(this.wormEuler);
+    }
+
+    // 5. 진행 파동 위상 적분
+    if (undulate && simActive) {
+      this.wavePhase += waveDir * waveFreq * Math.PI * 2 * stepDt;
+    }
+
+    // 6. 49-샘플 호길이 보존 3D 유연 척추 적분 (S자 추진 파동 + 시뮬레이터 근육 곡률 + 선회/오메가 굽힘 + 머리 탐색 스윕)
+    const n = this.spineSamples;
+    const mid = (n - 1) >> 1;
+    const bodyLen = this.bodyMaxX - this.bodyMinX;
+    const ds = bodyLen / (n - 1);
+    const kWave = Math.PI * 2 * 1.18; // 몸통 전체에 ~1.18 파장 (실제 C. elegans 수영 S-곡선 비율)
+    const turnBendGain = this.locomotionState === "omega" ? 1.55 : 0.72;
+
+    const evalLocalCurvatures = (sIdx: number): { dDV: number; dLR: number } => {
+      const u = sIdx / (n - 1); // 0=머리, 1=꼬리
+      // 머리~꼬리 진폭 포락선 (머리가 민첩하게 선도하고 꼬리가 부드럽게 채찍질)
+      const env = 0.82 + 0.34 * Math.sin(u * Math.PI) + 0.14 * Math.exp(-u * 4.0);
+      const cpgDV = undulate ? Math.sin(u * kWave - this.wavePhase) * waveAmp * env : 0;
+      const neuralDV = undulate ? this.sampleSimCurvature(u) * 0.95 : 0;
+
+      // 선회/오메가 턴 시 앞몸통이 안쪽으로 크게 휘고, 머리 끝은 미세하게 좌우 탐색(head-casting)
+      const headWeight = 1.15 - u * 0.65;
+      const steerLR = roam ? this.smoothedTurnRate * 0.52 * turnBendGain * headWeight : 0;
+      const headCastLR =
+        undulate ? Math.exp(-u * 4.5) * Math.sin(this.elapsedTime * 2.3 + 0.5) * 0.24 : 0;
+
+      // 호길이 스텝당 회전 각도 (라디안)
+      const radPerUnit = 2.65 / (n - 1);
+      return {
+        dDV: (cpgDV + neuralDV) * radPerUnit,
+        dLR: (steerLR + headCastLR) * radPerUnit,
+      };
+    };
+
+    const rotateFrame = (
+      T: THREE.Vector3,
+      N: THREE.Vector3,
+      B: THREE.Vector3,
+      dDV: number,
+      dLR: number
+    ) => {
+      // 등-배 굽힘: B축 주위로 (T, N) 회전
+      if (dDV !== 0) {
+        const c = Math.cos(dDV);
+        const s = Math.sin(dDV);
+        const tx = T.x * c + N.x * s;
+        const ty = T.y * c + N.y * s;
+        const tz = T.z * c + N.z * s;
+        const nx = -T.x * s + N.x * c;
+        const ny = -T.y * s + N.y * c;
+        const nz = -T.z * s + N.z * c;
+        T.set(tx, ty, tz);
+        N.set(nx, ny, nz);
+      }
+      // 좌-우 선회 굽힘: N축 주위로 (T, B) 회전
+      if (dLR !== 0) {
+        const c = Math.cos(dLR);
+        const s = Math.sin(dLR);
+        const tx = T.x * c + B.x * s;
+        const ty = T.y * c + B.y * s;
+        const tz = T.z * c + B.z * s;
+        const bx = -T.x * s + B.x * c;
+        const by = -T.y * s + B.y * c;
+        const bz = -T.z * s + B.z * c;
+        T.set(tx, ty, tz);
+        B.set(bx, by, bz);
+      }
+      // 정규직교 재보정 (수치 오차 누적 방지)
+      T.normalize();
+      B.crossVectors(T, N).normalize();
+      N.crossVectors(B, T).normalize();
+    };
+
+    // 중앙(mid)에서 양방향 적분
+    this.localSpinePos[mid].set(0, 0, 0);
+    this.localSpineT[mid].set(1, 0, 0);
+    this.localSpineN[mid].set(0, 1, 0);
+    this.localSpineB[mid].set(0, 0, 1);
+
+    // 중앙 -> 꼬리 (+X 방향)
+    for (let s = mid + 1; s < n; s++) {
+      const T = this.localSpineT[s].copy(this.localSpineT[s - 1]);
+      const N = this.localSpineN[s].copy(this.localSpineN[s - 1]);
+      const B = this.localSpineB[s].copy(this.localSpineB[s - 1]);
+      const { dDV, dLR } = evalLocalCurvatures(s);
+      rotateFrame(T, N, B, dDV, dLR);
+      this.localSpinePos[s].copy(this.localSpinePos[s - 1]).addScaledVector(T, ds);
+    }
+
+    // 중앙 -> 머리 (-X 방향)
+    for (let s = mid - 1; s >= 0; s--) {
+      const T = this.localSpineT[s].copy(this.localSpineT[s + 1]);
+      const N = this.localSpineN[s].copy(this.localSpineN[s + 1]);
+      const B = this.localSpineB[s].copy(this.localSpineB[s + 1]);
+      const { dDV, dLR } = evalLocalCurvatures(s);
+      rotateFrame(T, N, B, -dDV, -dLR);
+      this.localSpinePos[s].copy(this.localSpinePos[s + 1]).addScaledVector(T, -ds);
+    }
+
+    // 로컬 중심점 편차를 제거해 질량 중심이 wormPos와 일치하도록 정렬 후 월드 좌표로 변환
+    const centroid = this.tempVecB.set(0, 0, 0);
+    for (let s = 0; s < n; s++) {
+      centroid.add(this.localSpinePos[s]);
+    }
+    centroid.multiplyScalar(1 / n);
+
+    for (let s = 0; s < n; s++) {
+      this.spinePos[s]
+        .copy(this.localSpinePos[s])
+        .sub(centroid)
+        .applyQuaternion(this.wormQuat)
+        .add(this.wormPos);
+      this.spineT[s].copy(this.localSpineT[s]).applyQuaternion(this.wormQuat).normalize();
+      this.spineN[s].copy(this.localSpineN[s]).applyQuaternion(this.wormQuat).normalize();
+      this.spineB[s].copy(this.localSpineB[s]).applyQuaternion(this.wormQuat).normalize();
+    }
+
+    // 7. 카메라 추적(Follow Worm) — 사용자의 궤도 회전/줌을 유지한 채 선충의 이동량만 부드럽게 반영
+    if (roam && this.visibility.followWorm && !this.cameraLerpTargetPos) {
+      const delta = this.tempVecC.subVectors(this.wormPos, this.prevWormPos);
+      this.controls.target.add(delta);
+      this.camera.position.add(delta);
+    }
+
+    // 8. 생체 발광 유영 항적(Wake Trail) 갱신
+    this.updateSwimTrail(stepDt, roam);
+
+    return true;
+  }
+
+  /** 선충 꼬리 뒤로 은은하게 남는 생체 발광 유영 항적 기록 */
+  private updateSwimTrail(dtSec: number, active: boolean): void {
+    this.swimTrailLine.visible = active && this.visibility.showBody;
+    if (!active) {
+      if (this.trailHistory.length > 0) {
+        this.trailHistory.length = 0;
+        this.trailGeo.setDrawRange(0, 0);
+      }
+      return;
+    }
+
+    this.trailSampleAccum += dtSec;
+    if (this.trailSampleAccum >= 0.045) {
+      this.trailSampleAccum = 0;
+      const tailPt = this.spinePos[this.spineSamples - 1].clone();
+      this.trailHistory.push(tailPt);
+      if (this.trailHistory.length > this.trailMaxPoints) {
+        this.trailHistory.shift();
+      }
+    }
+
+    const count = this.trailHistory.length;
+    if (count < 2) {
+      this.trailGeo.setDrawRange(0, 0);
+      return;
+    }
+
+    const posArr = this.trailPosAttr.array as Float32Array;
+    const colArr = this.trailColAttr.array as Float32Array;
+
+    // 상태별 항적 색감 (전진: 시안, 후진: 로즈, 오메가: 앰버 골드, 탐색: 바이올렛)
+    let cr = 0.22;
+    let cg = 0.85;
+    let cb = 1.15;
+    if (this.locomotionState === "reversal") {
+      cr = 1.15;
+      cg = 0.28;
+      cb = 0.48;
+    } else if (this.locomotionState === "omega") {
+      cr = 1.15;
+      cg = 0.78;
+      cb = 0.2;
+    } else if (this.locomotionState === "foraging") {
+      cr = 0.68;
+      cg = 0.52;
+      cb = 1.15;
+    }
+
+    for (let i = 0; i < count; i++) {
+      const p = this.trailHistory[i];
+      const u = i / (count - 1); // 0=가장 오래됨, 1=꼬리 직후
+      const fade = u * u * 0.75;
+      const o = i * 3;
+      posArr[o] = p.x;
+      posArr[o + 1] = p.y;
+      posArr[o + 2] = p.z;
+      colArr[o] = cr * fade;
+      colArr[o + 1] = cg * fade;
+      colArr[o + 2] = cb * fade;
+    }
+
+    this.trailGeo.setDrawRange(0, count);
+    this.trailPosAttr.needsUpdate = true;
+    this.trailColAttr.needsUpdate = true;
+  }
+
+  /** 시냅스 엣지의 유기적 곡선(2차 베지어) 제어점 계산 (3D 선충 국소 척추 단면을 따라 바깥쪽으로 아치 형성) */
   private computeEdgeControlPoint(
     sp: THREE.Vector3,
     dp: THREE.Vector3,
@@ -1055,9 +1566,22 @@ export class ConnectomeScene {
     const mz = (sp.z + dp.z) * 0.5;
     const len = sp.distanceTo(dp);
 
-    const spineY = this.wasDeformed ? this.sampleSpineOffsetY(mx) : 0;
-    let ry = my - spineY;
-    let rz = mz;
+    const e = this.dataset.edges[edgeIdx];
+    const sIdx = this.simulator.indexById.get(e.source)!;
+    const dIdx = this.simulator.indexById.get(e.target)!;
+    const midRestX = (this.basePositions[sIdx].x + this.basePositions[dIdx].x) * 0.5;
+
+    // 국소 척추 중심점과 (N, B) 단면 기저에서 바깥쪽 방사 방향 산출
+    this.sampleSpineBasis(midRestX, this.tempVecA, this.tempVecB, this.tempVecC, this.tempVecD);
+    const spineCenter = this.tempVecA;
+    const spineN = this.tempVecC;
+    const spineB = this.tempVecD;
+
+    const dx = mx - spineCenter.x;
+    const dy = my - spineCenter.y;
+    const dz = mz - spineCenter.z;
+    let ry = dx * spineN.x + dy * spineN.y + dz * spineN.z;
+    let rz = dx * spineB.x + dy * spineB.y + dz * spineB.z;
     const rLen = Math.hypot(ry, rz);
 
     // 황금각(golden angle) 기반 결정론적 분산으로 겹치는 시냅스 다발을 입체적으로 분리
@@ -1077,7 +1601,11 @@ export class ConnectomeScene {
     }
 
     const bulge = Math.min(5.2, len * 0.14 + 0.45);
-    return out.set(mx, my + ry * bulge, mz + rz * bulge);
+    return out.set(
+      mx + (spineN.x * ry + spineB.x * rz) * bulge,
+      my + (spineN.y * ry + spineB.y * rz) * bulge,
+      mz + (spineN.z * ry + spineB.z * rz) * bulge
+    );
   }
 
   /** 단일 엣지(직선 또는 2차 베지어 곡선)의 LineSegments 정점 기록 */
@@ -1127,30 +1655,39 @@ export class ConnectomeScene {
     }
   }
 
-  /** 근육 굽힘 변위를 노드·체형 윤곽·인두·신경삭·라벨·시냅스 곡선 전체에 동기화 */
-  private applyBodyDeformation(): void {
-    const deformed = this.computeSpineDisplacement();
+  /** 살아있는 3D 유영 및 굴곡 변위를 노드·체형 윤곽·인두·신경삭·신경환·라벨·시냅스 곡선 전체에 동기화 */
+  private applyBodyDeformation(dtSec: number): void {
+    const deformed = this.updateLivingLocomotion(dtSec);
     if (!deformed && !this.wasDeformed) return;
 
     this.wasDeformed = deformed;
 
-    // 1. 모든 뉴런/근육 동적 위치 갱신
+    // 1. 모든 302 뉴런 + 95 체벽 근육 월드 좌표 갱신
     for (let i = 0; i < this.basePositions.length; i++) {
       const bp = this.basePositions[i];
-      const dy = deformed ? this.sampleSpineOffsetY(bp.x) : 0;
-      this.nodePositions[i].set(bp.x, bp.y + dy, bp.z);
+      if (deformed) {
+        this.mapRestToWorld(bp.x, bp.y, bp.z, this.nodePositions[i]);
+      } else {
+        this.nodePositions[i].copy(bp);
+      }
     }
 
-    // 2. 체형 윤곽(Lathe), 인두, 신경삭, 중심축, 라벨 버텍스 갱신
+    // 2. 체형 윤곽(Lathe), 인두, 신경삭, 중심축 버텍스 갱신
     const deformBuffer = (geo: THREE.BufferGeometry, rest: Float32Array) => {
       const attr = geo.getAttribute("position") as THREE.BufferAttribute;
       const arr = attr.array as Float32Array;
+      const tmp = this.tempVecA;
       for (let i = 0; i < arr.length; i += 3) {
-        const rx = rest[i];
-        const ry = rest[i + 1];
-        arr[i] = rx;
-        arr[i + 1] = ry + (deformed ? this.sampleSpineOffsetY(rx) : 0);
-        arr[i + 2] = rest[i + 2];
+        if (deformed) {
+          this.mapRestToWorld(rest[i], rest[i + 1], rest[i + 2], tmp);
+          arr[i] = tmp.x;
+          arr[i + 1] = tmp.y;
+          arr[i + 2] = tmp.z;
+        } else {
+          arr[i] = rest[i];
+          arr[i + 1] = rest[i + 1];
+          arr[i + 2] = rest[i + 2];
+        }
       }
       attr.needsUpdate = true;
     };
@@ -1161,11 +1698,25 @@ export class ConnectomeScene {
     deformBuffer(this.bodyAxisGeo, this.bodyAxisRestPos);
     deformBuffer(this.dorsalCordGeo, this.dorsalCordRestPos);
     deformBuffer(this.ventralCordGeo, this.ventralCordRestPos);
-    this.nerveRingMesh.position.y =
-      this.nerveRingRestY + (deformed ? this.sampleSpineOffsetY(this.nerveRingMesh.position.x) : 0);
 
+    // 신경환(Nerve Ring) 위치 + 3D 척추 접선 방향 동기화
+    if (deformed) {
+      this.mapRestToWorld(this.nerveRingRestX, this.nerveRingRestY, 0, this.nerveRingMesh.position);
+      this.sampleSpineBasis(this.nerveRingRestX, this.tempVecA, this.tempVecB, this.tempVecC, this.tempVecD);
+      this.tempMat4.makeBasis(this.tempVecB, this.tempVecC, this.tempVecD);
+      this.nerveRingMesh.quaternion.setFromRotationMatrix(this.tempMat4);
+    } else {
+      this.nerveRingMesh.position.set(this.nerveRingRestX, this.nerveRingRestY, 0);
+      this.nerveRingMesh.quaternion.identity();
+    }
+
+    // 3D 해부학 오리엔테이션 라벨 동기화
     for (const lbl of this.anatomicalLabels) {
-      lbl.sprite.position.y = lbl.restY + (deformed ? this.sampleSpineOffsetY(lbl.restX) : 0);
+      if (deformed) {
+        this.mapRestToWorld(lbl.restX, lbl.restY, 0, lbl.sprite.position);
+      } else {
+        lbl.sprite.position.set(lbl.restX, lbl.restY, 0);
+      }
     }
 
     // 3. 시냅스 곡선 축삭 버텍스 갱신
@@ -1381,6 +1932,7 @@ export class ConnectomeScene {
       else if (focusMode && !isNeighbor) scale *= 0.65;
 
       this.dummy.position.copy(pos);
+      this.dummy.quaternion.identity();
       this.dummy.scale.setScalar(scale);
       this.dummy.updateMatrix();
       this.neuronMesh.setMatrixAt(i, this.dummy.matrix);
@@ -1438,15 +1990,23 @@ export class ConnectomeScene {
     (this.auraGeo.getAttribute("aColor") as THREE.BufferAttribute).needsUpdate = true;
     (this.auraGeo.getAttribute("aSize") as THREE.BufferAttribute).needsUpdate = true;
 
-    // 체벽 근육 갱신
+    // 체벽 근육 갱신 (국소 척추 접선 방향에 맞춰 근육 캡슐 자연스럽게 회전)
     this.muscleMesh.visible = this.visibility.showMuscles;
     if (this.visibility.showMuscles) {
       for (let i = 0; i < this.muscleIndices.length; i++) {
         const nodeIdx = this.muscleIndices[i];
         const pos = this.nodePositions[nodeIdx];
+        const bp = this.basePositions[nodeIdx];
         const act = this.simulator.activity[nodeIdx];
 
         this.dummy.position.copy(pos);
+        if (this.wasDeformed) {
+          this.sampleSpineBasis(bp.x, this.tempVecA, this.tempVecB, this.tempVecC, this.tempVecD);
+          this.tempMat4.makeBasis(this.tempVecB, this.tempVecC, this.tempVecD);
+          this.dummy.quaternion.setFromRotationMatrix(this.tempMat4);
+        } else {
+          this.dummy.quaternion.identity();
+        }
         const s = 0.85 + act * 0.75;
         this.dummy.scale.set(s, s, s);
         this.dummy.updateMatrix();
@@ -1823,21 +2383,30 @@ export class ConnectomeScene {
     return 1.0;
   }
 
-  /** 해부학적 카메라 프리셋 이동 */
+  /** 해부학적 카메라 프리셋 이동 (자유 유영 중인 선충의 실시간 위치·방향 기준으로 포커스) */
   public setCameraPreset(preset: CameraPreset): void {
     const scale = this.getPortraitDistanceScale();
+    const q = this.wormQuat;
+    const center = this.wormPos;
+
     if (preset === "lateral") {
-      this.cameraLerpLookAt = new THREE.Vector3(-8, 0, 0);
-      this.cameraLerpTargetPos = new THREE.Vector3(-8, 22 * scale, 155 * scale);
+      this.cameraLerpLookAt = center.clone();
+      const offset = new THREE.Vector3(0, 26 * scale, 160 * scale).applyQuaternion(q);
+      this.cameraLerpTargetPos = center.clone().add(offset);
     } else if (preset === "head") {
-      this.cameraLerpLookAt = new THREE.Vector3(-58, 6, 0);
-      this.cameraLerpTargetPos = new THREE.Vector3(-56, 14, 42 * Math.min(1.25, scale));
+      const headPt = this.spinePos[4].clone();
+      this.cameraLerpLookAt = headPt;
+      const offset = new THREE.Vector3(-8, 12, 42 * Math.min(1.25, scale)).applyQuaternion(q);
+      this.cameraLerpTargetPos = headPt.clone().add(offset);
     } else if (preset === "dorsal") {
-      this.cameraLerpLookAt = new THREE.Vector3(-8, 0, 0);
-      this.cameraLerpTargetPos = new THREE.Vector3(-8, 165 * scale, 8);
+      this.cameraLerpLookAt = center.clone();
+      const offset = new THREE.Vector3(0, 172 * scale, 12).applyQuaternion(q);
+      this.cameraLerpTargetPos = center.clone().add(offset);
     } else if (preset === "tail") {
-      this.cameraLerpLookAt = new THREE.Vector3(58, 0, 0);
-      this.cameraLerpTargetPos = new THREE.Vector3(66, 12, 46 * Math.min(1.25, scale));
+      const tailPt = this.spinePos[this.spineSamples - 5].clone();
+      this.cameraLerpLookAt = tailPt;
+      const offset = new THREE.Vector3(10, 12, 46 * Math.min(1.25, scale)).applyQuaternion(q);
+      this.cameraLerpTargetPos = tailPt.clone().add(offset);
     }
   }
 
@@ -1926,6 +2495,7 @@ export class ConnectomeScene {
     this.bodyGroup.visible = this.visibility.showBody;
     this.labelGroup.visible = this.visibility.showLabels;
     this.stageMesh.visible = this.visibility.showBody;
+    this.swimTrailLine.visible = this.visibility.freeRoam && this.visibility.showBody;
     this.muscleMesh.visible = this.visibility.showMuscles;
     this.buildEdgeLayers();
     this.updateNodesVisual();
@@ -1934,7 +2504,10 @@ export class ConnectomeScene {
   public renderFrame(dtSec: number): void {
     this.elapsedTime += dtSec;
 
-    // 부드러운 카메라 프리셋 보간
+    // 1. 살아있는 3D 유영 + 척추 굴곡 + 카메라 추적 먼저 갱신
+    this.applyBodyDeformation(dtSec);
+
+    // 2. 부드러운 카메라 프리셋 보간
     if (this.cameraLerpTargetPos && this.cameraLerpLookAt) {
       const alpha = Math.min(1, dtSec * 6.5);
       this.camera.position.lerp(this.cameraLerpTargetPos, alpha);
@@ -1953,7 +2526,6 @@ export class ConnectomeScene {
     this.ambientDust.rotation.x = Math.sin(this.elapsedTime * 0.06) * 0.03;
 
     this.controls.update();
-    this.applyBodyDeformation();
     this.updateNodesVisual();
     this.updateEdgeColors();
     this.updatePulses(dtSec);
@@ -2055,6 +2627,8 @@ export class ConnectomeScene {
       this.scene.remove(w.mesh);
       w.mat.dispose();
     }
+    this.trailGeo.dispose();
+    (this.swimTrailLine.material as THREE.Material).dispose();
     this.waveGeo.dispose();
     this.auraGeo.dispose();
     this.auraMat.dispose();

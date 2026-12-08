@@ -69,6 +69,8 @@ export interface TranslationBundle {
   layerMuscles: string;
   layerBody: string;
   layerUndulation: string;
+  layerFreeRoam: string;
+  layerFollowWorm: string;
   layerCurved: string;
   layerLabels: string;
   bloomIntensity: string;
@@ -120,6 +122,7 @@ export interface TranslationBundle {
   telSimTime: string;
   telActiveNeurons: string;
   telMeanPotential: string;
+  telBehavior: string;
   telTopFiring: string;
   telRestingHint: string;
   axisHintDesktop: string;
@@ -147,6 +150,7 @@ export interface TranslationBundle {
   matrixRoleShort: Record<PrimaryRole, string>;
   systemLabels: Record<ConnectomeNode["system"], string>;
   circuits: Record<string, { name: string; description: string }>;
+  behaviorLabels: Record<"forward" | "reversal" | "omega" | "foraging" | "stationary", string>;
   labels3d: {
     anteriorSub: string;
     nerveRingSub: string;
@@ -202,6 +206,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     layerMuscles: "Muscles · NMJ",
     layerBody: "Worm Cuticle",
     layerUndulation: "Body Undulation",
+    layerFreeRoam: "3D Free Swim",
+    layerFollowWorm: "Follow Camera",
     layerCurved: "Curved Axons",
     layerLabels: "3D Anatomy Labels",
     bloomIntensity: "Bloom Glow Intensity",
@@ -253,6 +259,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     telSimTime: "SIM TIME",
     telActiveNeurons: "ACTIVE (>0.15)",
     telMeanPotential: "MEAN POT.",
+    telBehavior: "LOCOMOTION",
     telTopFiring: "TOP FIRING",
     telRestingHint: "Resting (pick a circuit or double-click a neuron)",
     axisHintDesktop: "Click: Select · Dbl-Click: Stimulate · Drag: Orbit · Scroll: Zoom",
@@ -323,6 +330,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         description: "Command (AVBL/R, PVCL/R) & motor (DB1, VB2) → dorsal/ventral body wall undulation",
       },
     },
+    behaviorLabels: {
+      forward: "SWIM · FWD",
+      reversal: "REVERSAL",
+      omega: "OMEGA TURN",
+      foraging: "FORAGING",
+      stationary: "FIXED",
+    },
     labels3d: {
       anteriorSub: "Head · Sensory Organs",
       nerveRingSub: "Central Ring · Pharynx",
@@ -376,6 +390,8 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     layerMuscles: "체벽 근육 · NMJ",
     layerBody: "선충 체형 윤곽",
     layerUndulation: "체형 굽힘 연동",
+    layerFreeRoam: "3D 자유 유영",
+    layerFollowWorm: "카메라 추적",
     layerCurved: "곡선 축삭 섬유",
     layerLabels: "3D 해부학 라벨",
     bloomIntensity: "발광(Bloom) 강도",
@@ -427,6 +443,7 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
     telSimTime: "SIM TIME",
     telActiveNeurons: "ACTIVE (>0.15)",
     telMeanPotential: "MEAN POT.",
+    telBehavior: "유영 상태",
     telTopFiring: "TOP FIRING",
     telRestingHint: "안정 상태 (회로 프리셋 또는 뉴런 더블클릭으로 자극)",
     axisHintDesktop: "좌클릭: 선택 · 더블클릭: 자극 · 드래그: 회전 · 휠: 줌",
@@ -496,6 +513,13 @@ export const TRANSLATIONS: Record<Locale, TranslationBundle> = {
         name: "전진 유영 · 근육 파동 (Locomotion)",
         description: "전진 지령 개재뉴런(AVBL/R, PVCL/R) 및 운동뉴런(DB1, VB2) 자극 → 등/배 체벽 근육 굽힘 파동",
       },
+    },
+    behaviorLabels: {
+      forward: "전진 유영",
+      reversal: "후진 회피",
+      omega: "오메가 회전",
+      foraging: "탐색 유영",
+      stationary: "정지 고정",
     },
     labels3d: {
       anteriorSub: "머리 · 감각기관",

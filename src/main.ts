@@ -254,6 +254,8 @@ async function bootstrap(): Promise<void> {
   bindLayer("chk-muscles", (v) => (scene.visibility.showMuscles = v));
   bindLayer("chk-body", (v) => (scene.visibility.showBody = v));
   bindLayer("chk-undulation", (v) => (scene.visibility.enableUndulation = v));
+  bindLayer("chk-roam", (v) => (scene.visibility.freeRoam = v));
+  bindLayer("chk-follow", (v) => (scene.visibility.followWorm = v));
   bindLayer("chk-curved", (v) => (scene.visibility.curvedEdges = v));
   bindLayer("chk-labels", (v) => (scene.visibility.showLabels = v));
 
@@ -832,12 +834,21 @@ async function bootstrap(): Promise<void> {
 
   // 한영 언어 전환 핸들러 (기본값: 영어)
   const langButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-lang]"));
+  // 실시간 유영 상태 배지 갱신
+  const telBehavior = mustEl<HTMLElement>("tel-behavior");
+  const updateBehaviorBadge = () => {
+    const st = scene.locomotionState;
+    telBehavior.textContent = tr().behaviorLabels[st];
+    telBehavior.className = `behavior-pill ${st}`;
+  };
+
   const setLocale = (next: Locale) => {
     locale = next;
     persistLocale(next);
     langButtons.forEach((b) => b.classList.toggle("active", b.dataset.lang === next));
     applyStaticDomTranslations();
     updatePlayPauseLabel();
+    updateBehaviorBadge();
     renderDatasetStats();
     renderCircuitList();
     renderPathResult();
@@ -858,8 +869,9 @@ async function bootstrap(): Promise<void> {
     });
   });
 
-  // 초기 데모 자극: 전방 촉각 회피(Anterior Touch) 회로를 지속 모드로 점화
-  const defaultCircuit = dataset.circuits[0];
+  // 초기 데모 자극: 전진 유영 · 근육 파동(Locomotion) 회로를 지속 점화하여 즉시 살아있는 3D 유영 시연
+  const defaultCircuit =
+    dataset.circuits.find((c) => c.id === "locomotion") ?? dataset.circuits[0];
   if (defaultCircuit) {
     activeCircuitId = defaultCircuit.id;
     sustainedChk.checked = true;
@@ -891,6 +903,7 @@ async function bootstrap(): Promise<void> {
       telTime.textContent = `${simulator.simTime.toFixed(2)} s`;
       telActive.textContent = `${tel.activeCount} / ${dataset.meta.counts.neurons}`;
       telMean.textContent = tel.meanActivity.toFixed(3);
+      updateBehaviorBadge();
 
       const top = simulator.getTopActiveNeurons(5, 0.08);
       telTopList.innerHTML =
