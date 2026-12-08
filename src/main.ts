@@ -1,38 +1,59 @@
 import "./ui/styles.css";
 import type { ConnectomeDataset, ConnectomeEdge, ConnectomeNode, PrimaryRole } from "./types/connectome.ts";
 import { ConnectomeSimulator } from "./sim/ConnectomeSimulator.ts";
-import { SynapticPathFinder } from "./sim/PathFinder.ts";
-import { ConnectomeScene, type CameraPreset } from "./viz/ConnectomeScene.ts";
+import { SynapticPathFinder, type SynapticPathResult } from "./sim/PathFinder.ts";
+import { ConnectomeScene, type CameraPreset, type VisualTheme } from "./viz/ConnectomeScene.ts";
 import { MatrixModal } from "./viz/MatrixModal.ts";
-
-const ROLE_LABELS: Record<PrimaryRole, string> = {
-  sensory: "감각 (Sensory)",
-  interneuron: "개재 (Interneuron)",
-  motor: "운동 (Motor)",
-  pharyngeal: "인두 (Pharyngeal)",
-  unknown: "미분류 (CAN)",
-  muscle: "체벽 근육 (Muscle)",
-};
-
-const SYSTEM_LABELS: Record<ConnectomeNode["system"], string> = {
-  somatic: "체성 신경계 (Somatic Nervous System)",
-  pharyngeal: "인두 신경계 (Pharyngeal Nervous System)",
-  muscular: "체벽 근육계 (Body Wall Muscle)",
-};
+import { getInitialLocale, persistLocale, TRANSLATIONS, type Locale, type TranslationBundle } from "./ui/i18n.ts";
 
 function mustEl<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
-  if (!el) throw new Error(`필수 DOM 요소 누락: #${id}`);
+  if (!el) throw new Error(`Missing required DOM element: #${id}`);
   return el as T;
 }
 
+const isCompactViewport = (): boolean => window.innerWidth <= 960;
+
 async function bootstrap(): Promise<void> {
+  let locale: Locale = getInitialLocale();
+  const tr = (): TranslationBundle => TRANSLATIONS[locale];
+
   const loadingOverlay = mustEl<HTMLDivElement>("loading-overlay");
+
+  // Apply initial static text immediately so loading overlay matches active locale
+  const applyStaticDomTranslations = () => {
+    const t = tr();
+    document.documentElement.lang = locale;
+    document.title = t.pageTitle;
+
+    document.querySelectorAll<HTMLElement>("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n as keyof TranslationBundle;
+      const val = t[key];
+      if (typeof val === "string") {
+        el.textContent = val;
+      }
+    });
+    document.querySelectorAll<HTMLInputElement>("[data-i18n-placeholder]").forEach((el) => {
+      const key = el.dataset.i18nPlaceholder as keyof TranslationBundle;
+      const val = t[key];
+      if (typeof val === "string") {
+        el.placeholder = val;
+      }
+    });
+    document.querySelectorAll<HTMLElement>("[data-i18n-title]").forEach((el) => {
+      const key = el.dataset.i18nTitle as keyof TranslationBundle;
+      const val = t[key];
+      if (typeof val === "string") {
+        el.title = val;
+      }
+    });
+  };
+  applyStaticDomTranslations();
 
   const dataUrl = `${import.meta.env.BASE_URL}data/connectome.json`;
   const res = await fetch(dataUrl);
   if (!res.ok) {
-    loadingOverlay.innerHTML = `<p style="color:#fda4af">커넥톰 데이터 로드 실패 (HTTP ${res.status})</p>`;
+    loadingOverlay.innerHTML = `<p style="color:#fda4af">${tr().loadError(res.status)}</p>`;
     return;
   }
   const dataset = (await res.json()) as ConnectomeDataset;
@@ -46,7 +67,8 @@ async function bootstrap(): Promise<void> {
     mustEl<HTMLDivElement>("matrix-hover-info"),
     mustEl<HTMLDivElement>("matrix-summary"),
     dataset,
-    simulator
+    simulator,
+    locale
   );
 
   // 인접 리스트 캐시 (인스펙터용)
@@ -69,53 +91,95 @@ async function bootstrap(): Promise<void> {
     }
   }
 
+  // 모바일 좌측 드로어 제어
+  const leftPanel = mustEl<HTMLElement>("left-panel");
+  const mobileBackdrop = mustEl<HTMLDivElement>("mobile-backdrop");
+  const mobileControlsBtn = mustEl<HTMLButtonElement>("btn-mobile-controls");
+  const closeLeftBtn = mustEl<HTMLButtonElement>("btn-close-left");
+  let leftDrawerOpen = false;
+
+  const setLeftDrawerOpen = (open: boolean) => {
+    leftDrawerOpen = open;
+    leftPanel.classList.toggle("mobile-open", open);
+    mobileBackdrop.classList.toggle("hidden", !open);
+    mobileControlsBtn.classList.toggle("active", open);
+  };
+
+  mobileControlsBtn.addEventListener("click", () => {
+    if (!leftDrawerOpen && isCompactViewport() && scene.selectedNodeIdx !== null) {
+      scene.selectNode(null);
+    }
+    setLeftDrawerOpen(!leftDrawerOpen);
+  });
+  closeLeftBtn.addEventListener("click", () => setLeftDrawerOpen(false));
+  mobileBackdrop.addEventListener("click", () => setLeftDrawerOpen(false));
+
   // 요약 통계 렌더링
   const statsEl = mustEl<HTMLDivElement>("dataset-stats");
-  const c = dataset.meta.counts;
-  statsEl.innerHTML = `
-    <div class="stat-card"><div class="k">뉴런 · 근육</div><div class="v">${c.neurons} / ${c.muscles}</div></div>
-    <div class="stat-card"><div class="k">화학 · 갭·NMJ</div><div class="v">${c.chemicalSynapses.toLocaleString()} / ${(c.gapJunctions + c.nmjSynapses).toLocaleString()}</div></div>
-    <div class="stat-card"><div class="k">수용체 매칭 극성</div><div class="v">${c.receptorMatchedSynapses}</div></div>
-    <div class="stat-card"><div class="k">억제 시냅스 (총)</div><div class="v">${c.totalChemicalInhibitory}</div></div>
-  `;
-
-  // 행동 회로 프리셋 버튼 구성
-  const circuitList = mustEl<HTMLDivElement>("circuit-list");
-  let activeCircuitId: string | null = null;
-
-  for (const circuit of dataset.circuits) {
-    const btn = document.createElement("button");
-    btn.className = "circuit-btn";
-    btn.dataset.circuitId = circuit.id;
-    btn.innerHTML = `
-      <div class="circuit-name">
-        <span>${circuit.name}</span>
-        <span style="font-size:10px;color:#38bdf8">${circuit.stimulate.length} 뉴런</span>
-      </div>
-      <div class="circuit-desc">${circuit.description}</div>
+  const renderDatasetStats = () => {
+    const t = tr();
+    const c = dataset.meta.counts;
+    statsEl.innerHTML = `
+      <div class="stat-card"><div class="k">${t.statNeuronsMuscles}</div><div class="v">${c.neurons} / ${c.muscles}</div></div>
+      <div class="stat-card"><div class="k">${t.statSynapses}</div><div class="v">${c.chemicalSynapses.toLocaleString()} / ${(c.gapJunctions + c.nmjSynapses).toLocaleString()}</div></div>
+      <div class="stat-card"><div class="k">${t.statReceptorMatched}</div><div class="v">${c.receptorMatchedSynapses}</div></div>
+      <div class="stat-card"><div class="k">${t.statInhibitory}</div><div class="v">${c.totalChemicalInhibitory}</div></div>
     `;
-    btn.addEventListener("click", () => {
-      activeCircuitId = circuit.id;
-      circuitList.querySelectorAll(".circuit-btn").forEach((el) => {
-        el.classList.toggle("active", (el as HTMLElement).dataset.circuitId === activeCircuitId);
-      });
-      simulator.stimulate(circuit.stimulate, 1.85, 0.9, true);
-      if (!simulator.running) {
-        simulator.running = true;
-        playPauseBtn.textContent = "일시정지";
-      }
-    });
-    circuitList.appendChild(btn);
-  }
+  };
 
   // 시뮬레이션 제어 바인딩
   const playPauseBtn = mustEl<HTMLButtonElement>("btn-play-pause");
   const resetBtn = mustEl<HTMLButtonElement>("btn-reset-sim");
   const sustainedChk = mustEl<HTMLInputElement>("chk-sustained");
 
+  const updatePlayPauseLabel = () => {
+    playPauseBtn.textContent = simulator.running ? tr().pause : tr().play;
+  };
+
+  // 행동 회로 프리셋 버튼 구성
+  const circuitList = mustEl<HTMLDivElement>("circuit-list");
+  let activeCircuitId: string | null = null;
+
+  const renderCircuitList = () => {
+    const t = tr();
+    circuitList.innerHTML = "";
+    for (const circuit of dataset.circuits) {
+      const localized = t.circuits[circuit.id];
+      const name = localized?.name ?? circuit.name;
+      const desc = localized?.description ?? circuit.description;
+      const btn = document.createElement("button");
+      btn.className = "circuit-btn";
+      if (circuit.id === activeCircuitId) btn.classList.add("active");
+      btn.dataset.circuitId = circuit.id;
+      btn.innerHTML = `
+        <div class="circuit-name">
+          <span>${name}</span>
+          <span style="font-size:10px;color:#38bdf8;white-space:nowrap">${circuit.stimulate.length} ${t.neuronCountUnit}</span>
+        </div>
+        <div class="circuit-desc">${desc}</div>
+      `;
+      btn.addEventListener("click", () => {
+        activeCircuitId = circuit.id;
+        circuitList.querySelectorAll(".circuit-btn").forEach((el) => {
+          el.classList.toggle("active", (el as HTMLElement).dataset.circuitId === activeCircuitId);
+        });
+        simulator.stimulate(circuit.stimulate, 1.85, 0.9, true);
+        scene.triggerStimulusWave(circuit.stimulate);
+        if (!simulator.running) {
+          simulator.running = true;
+          updatePlayPauseLabel();
+        }
+        if (isCompactViewport()) {
+          setLeftDrawerOpen(false);
+        }
+      });
+      circuitList.appendChild(btn);
+    }
+  };
+
   playPauseBtn.addEventListener("click", () => {
     simulator.running = !simulator.running;
-    playPauseBtn.textContent = simulator.running ? "일시정지" : "재생";
+    updatePlayPauseLabel();
   });
 
   resetBtn.addEventListener("click", () => {
@@ -143,6 +207,7 @@ async function bootstrap(): Promise<void> {
   bindSlider("sl-gap-gain", "val-gap-gain", (v) => (simulator.params.gapGain = v));
   bindSlider("sl-inh-scale", "val-inh-scale", (v) => (simulator.params.inhibitionScale = v));
   bindSlider("sl-decay", "val-decay", (v) => (simulator.params.decayRate = v));
+  bindSlider("sl-bloom", "val-bloom", (v) => scene.setBloomStrength(v));
   bindSlider(
     "sl-min-weight",
     "val-min-weight",
@@ -152,6 +217,20 @@ async function bootstrap(): Promise<void> {
     },
     0
   );
+
+  // 그래픽 테마 프리셋 전환
+  const bloomInput = mustEl<HTMLInputElement>("sl-bloom");
+  const bloomValLabel = mustEl<HTMLSpanElement>("val-bloom");
+  const themeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-theme]"));
+  themeButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const theme = btn.dataset.theme as VisualTheme;
+      themeButtons.forEach((b) => b.classList.toggle("active", b === btn));
+      const nextBloom = scene.setVisualTheme(theme);
+      bloomInput.value = nextBloom.toFixed(2);
+      bloomValLabel.textContent = nextBloom.toFixed(2);
+    });
+  });
 
   const receptorPolChk = mustEl<HTMLInputElement>("chk-receptor-polarity");
   receptorPolChk.addEventListener("change", () => {
@@ -175,6 +254,8 @@ async function bootstrap(): Promise<void> {
   bindLayer("chk-muscles", (v) => (scene.visibility.showMuscles = v));
   bindLayer("chk-body", (v) => (scene.visibility.showBody = v));
   bindLayer("chk-undulation", (v) => (scene.visibility.enableUndulation = v));
+  bindLayer("chk-curved", (v) => (scene.visibility.curvedEdges = v));
+  bindLayer("chk-labels", (v) => (scene.visibility.showLabels = v));
 
   // 뉴런 역할 필터
   document.querySelectorAll<HTMLButtonElement>(".role-pill").forEach((btn) => {
@@ -191,7 +272,7 @@ async function bootstrap(): Promise<void> {
     });
   });
 
-  // 카메라 프리셋
+  // 카메라 프리셋 + 자동 회전 + 시네마 모드(HUD 숨김)
   const camButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-cam]"));
   camButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -201,12 +282,44 @@ async function bootstrap(): Promise<void> {
     });
   });
 
+  let autoRotateOn = false;
+  const autoRotateBtn = mustEl<HTMLButtonElement>("btn-auto-rotate");
+  autoRotateBtn.addEventListener("click", () => {
+    autoRotateOn = !autoRotateOn;
+    autoRotateBtn.classList.toggle("active", autoRotateOn);
+    scene.setAutoRotate(autoRotateOn);
+  });
+
+  const appRoot = mustEl<HTMLDivElement>("app");
+  const cinemaBtn = mustEl<HTMLButtonElement>("btn-cinema-mode");
+  const restoreHudBtn = mustEl<HTMLButtonElement>("btn-restore-hud");
+  let cinemaMode = false;
+  const setCinemaMode = (enabled: boolean) => {
+    cinemaMode = enabled;
+    if (enabled && leftDrawerOpen) setLeftDrawerOpen(false);
+    appRoot.classList.toggle("cinema-mode", cinemaMode);
+    cinemaBtn.classList.toggle("active", cinemaMode);
+    restoreHudBtn.classList.toggle("hidden", !cinemaMode);
+  };
+  cinemaBtn.addEventListener("click", () => setCinemaMode(!cinemaMode));
+  restoreHudBtn.addEventListener("click", () => setCinemaMode(false));
+  window.addEventListener("keydown", (e) => {
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "h" || e.key === "H") {
+      setCinemaMode(!cinemaMode);
+    } else if (e.key === "Escape" && leftDrawerOpen) {
+      setLeftDrawerOpen(false);
+    }
+  });
+
   // 뉴런 검색 자동완성
   const searchInput = mustEl<HTMLInputElement>("neuron-search");
   const searchResults = mustEl<HTMLDivElement>("search-results");
   const neuronNodes = dataset.nodes.filter((n) => n.kind === "neuron");
 
   const renderSearch = (query: string) => {
+    const t = tr();
     const q = query.trim().toUpperCase();
     if (!q) {
       searchResults.classList.add("hidden");
@@ -216,14 +329,14 @@ async function bootstrap(): Promise<void> {
       .filter((n) => n.id.toUpperCase().includes(q) || n.neurotransmitters.some((nt) => nt.toUpperCase().includes(q)))
       .slice(0, 12);
     if (matches.length === 0) {
-      searchResults.innerHTML = `<div class="search-item"><span>일치하는 뉴런 없음</span></div>`;
+      searchResults.innerHTML = `<div class="search-item"><span>${t.searchNoMatch}</span></div>`;
     } else {
       searchResults.innerHTML = matches
         .map(
           (n) => `
           <div class="search-item" data-nid="${n.id}">
             <strong>${n.id}</strong>
-            <span>${ROLE_LABELS[n.primaryRole]} · ${n.neurotransmitters.join(", ") || "N/A"}</span>
+            <span>${t.roleLabels[n.primaryRole]} · ${n.neurotransmitters.join(", ") || "N/A"}</span>
           </div>`
         )
         .join("");
@@ -242,6 +355,7 @@ async function bootstrap(): Promise<void> {
           scene.focusNode(idx);
           searchResults.classList.add("hidden");
           searchInput.value = first.dataset.nid;
+          searchInput.blur();
         }
       }
     } else if (e.key === "Escape") {
@@ -278,11 +392,11 @@ async function bootstrap(): Promise<void> {
   const cntIn = mustEl<HTMLElement>("cnt-in");
   const cntGap = mustEl<HTMLElement>("cnt-gap");
   const chartCanvas = mustEl<HTMLCanvasElement>("activity-chart");
-  const chartCtx = chartCanvas.getContext("2d")!;
 
   let activeConnTab: "out" | "in" | "gap" = "out";
 
   const renderConnections = (node: ConnectomeNode) => {
+    const t = tr();
     const outs = outEdgesByNode.get(node.id) ?? [];
     const ins = inEdgesByNode.get(node.id) ?? [];
     const gaps = gapEdgesByNode.get(node.id) ?? [];
@@ -292,7 +406,7 @@ async function bootstrap(): Promise<void> {
 
     const list = activeConnTab === "out" ? outs : activeConnTab === "in" ? ins : gaps;
     if (list.length === 0) {
-      inspConns.innerHTML = `<li class="conn-item"><span style="color:#94a3b8">연결 없음</span></li>`;
+      inspConns.innerHTML = `<li class="conn-item"><span style="color:#94a3b8">${t.noConnections}</span></li>`;
       return;
     }
 
@@ -329,20 +443,24 @@ async function bootstrap(): Promise<void> {
       inspector.classList.add("hidden");
       return;
     }
+    if (isCompactViewport() && leftDrawerOpen) {
+      setLeftDrawerOpen(false);
+    }
+    const t = tr();
     const node = scene.getNodeByIndex(nodeIdx);
     inspector.classList.remove("hidden");
     inspId.textContent = node.id;
-    inspRole.textContent = ROLE_LABELS[node.primaryRole];
-    inspPol.textContent = node.polarity === "inhibitory" ? "억제성 (GABA)" : "흥분성";
+    inspRole.textContent = t.roleLabels[node.primaryRole];
+    inspPol.textContent = node.polarity === "inhibitory" ? t.polInhibitory : t.polExcitatory;
     inspPol.className = `badge ${node.polarity}`;
-    inspSystem.textContent = SYSTEM_LABELS[node.system];
+    inspSystem.textContent = t.systemLabels[node.system];
 
     inspMeta.innerHTML = `
-      <dt>신경전달물질</dt><dd>${node.neurotransmitters.join(", ") || "미확인"}</dd>
-      <dt>해부학 역할</dt><dd>${node.roles.join(", ")}</dd>
-      <dt>3D 좌표 (µm)</dt><dd>x=${node.rawPosition.x}, y=${node.rawPosition.y}, z=${node.rawPosition.z}</dd>
-      <dt>시냅스 차수</dt><dd>In ${node.inDegree} · Out ${node.outDegree} · Gap ${node.gapDegree}</dd>
-      <dt>주요 수용체</dt><dd>${node.receptors.slice(0, 6).join(", ") || "—"}</dd>
+      <dt>${t.metaNT}</dt><dd>${node.neurotransmitters.join(", ") || t.metaUnknown}</dd>
+      <dt>${t.metaRoles}</dt><dd>${node.roles.join(", ")}</dd>
+      <dt>${t.metaPos}</dt><dd>x=${node.rawPosition.x}, y=${node.rawPosition.y}, z=${node.rawPosition.z}</dd>
+      <dt>${t.metaDegree}</dt><dd>In ${node.inDegree} · Out ${node.outDegree} · Gap ${node.gapDegree}</dd>
+      <dt>${t.metaReceptors}</dt><dd>${node.receptors.slice(0, 6).join(", ") || "—"}</dd>
     `;
 
     renderConnections(node);
@@ -375,6 +493,7 @@ async function bootstrap(): Promise<void> {
     if (scene.selectedNodeIdx === null) return;
     const node = scene.getNodeByIndex(scene.selectedNodeIdx);
     simulator.stimulate([node.id], 1.9, 0.85, false);
+    scene.triggerStimulusWave([node.id]);
   });
   mustEl<HTMLButtonElement>("btn-focus-node").addEventListener("click", () => {
     if (scene.selectedNodeIdx !== null) {
@@ -391,11 +510,12 @@ async function bootstrap(): Promise<void> {
         tooltip.classList.add("hidden");
         return;
       }
+      const t = tr();
       const n = scene.getNodeByIndex(nodeIdx);
       const act = simulator.activity[nodeIdx];
       tooltip.innerHTML = `
-        <strong>${n.id}</strong> <span style="color:#94a3b8">(${ROLE_LABELS[n.primaryRole]})</span><br/>
-        전달물질: ${n.neurotransmitters.join(", ") || "—"} · 활성도: <strong style="color:#38bdf8">${act.toFixed(2)}</strong>
+        <strong>${n.id}</strong> <span style="color:#94a3b8">(${t.roleLabels[n.primaryRole]})</span><br/>
+        ${t.tooltipNT}: ${n.neurotransmitters.join(", ") || "—"} · ${t.tooltipActivity}: <strong style="color:#38bdf8">${act.toFixed(2)}</strong>
       `;
       tooltip.style.left = `${cx + 14}px`;
       tooltip.style.top = `${cy + 14}px`;
@@ -404,6 +524,7 @@ async function bootstrap(): Promise<void> {
     onDoubleClick: (nodeIdx) => {
       const n = scene.getNodeByIndex(nodeIdx);
       simulator.stimulate([n.id], 1.9, 0.85, false);
+      scene.triggerStimulusWave([n.id]);
     },
   });
 
@@ -423,35 +544,69 @@ async function bootstrap(): Promise<void> {
     }
   });
 
+  // HiDPI 2D 캔버스 보정 유틸
+  const setupHiDpiCanvas = (canvas: HTMLCanvasElement, cssW: number, cssH: number) => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(cssW * dpr);
+    canvas.height = Math.round(cssH * dpr);
+    const ctx = canvas.getContext("2d")!;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, w: cssW, h: cssH };
+  };
+
+  const chartSetup = setupHiDpiCanvas(chartCanvas, 256, 70);
+
   const drawSparkline = (nodeIdx: number) => {
     const hist = simulator.getNodeHistory(nodeIdx);
-    const w = chartCanvas.width;
-    const h = chartCanvas.height;
-    chartCtx.clearRect(0, 0, w, h);
+    const { ctx, w, h } = chartSetup;
+    ctx.clearRect(0, 0, w, h);
 
-    // 기준선
-    chartCtx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-    chartCtx.lineWidth = 1;
-    chartCtx.beginPath();
-    chartCtx.moveTo(0, h * 0.5);
-    chartCtx.lineTo(w, h * 0.5);
-    chartCtx.stroke();
+    // 미세 오실로스코프 격자
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.12)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const frac of [0.25, 0.5, 0.75]) {
+      ctx.moveTo(0, h * frac);
+      ctx.lineTo(w, h * frac);
+    }
+    ctx.stroke();
 
-    // 파형
-    chartCtx.strokeStyle = "#38bdf8";
-    chartCtx.lineWidth = 2;
-    chartCtx.beginPath();
+    // 그라데이션 영역 채우기
+    const areaGrad = ctx.createLinearGradient(0, 4, 0, h);
+    areaGrad.addColorStop(0, "rgba(56, 189, 248, 0.34)");
+    areaGrad.addColorStop(1, "rgba(56, 189, 248, 0.0)");
+    ctx.beginPath();
     for (let i = 0; i < hist.length; i++) {
       const x = (i / (hist.length - 1)) * w;
       const y = h - 6 - hist[i] * (h - 12);
-      if (i === 0) chartCtx.moveTo(x, y);
-      else chartCtx.lineTo(x, y);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
     }
-    chartCtx.stroke();
+    ctx.lineTo(w, h);
+    ctx.lineTo(0, h);
+    ctx.closePath();
+    ctx.fillStyle = areaGrad;
+    ctx.fill();
+
+    // 발광 파형 선
+    ctx.save();
+    ctx.strokeStyle = "#38bdf8";
+    ctx.lineWidth = 2;
+    ctx.shadowColor = "rgba(56, 189, 248, 0.85)";
+    ctx.shadowBlur = 7;
+    ctx.beginPath();
+    for (let i = 0; i < hist.length; i++) {
+      const x = (i / (hist.length - 1)) * w;
+      const y = h - 6 - hist[i] * (h - 12);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.restore();
   };
 
   const muscleCanvas = mustEl<HTMLCanvasElement>("muscle-heatmap");
-  const muscleCtx = muscleCanvas.getContext("2d")!;
+  const muscleSetup = setupHiDpiCanvas(muscleCanvas, 242, 54);
 
   // 최단 시냅스 경로 탐색기 & 멀티-뉴런 동시 오실로스코프
   const SCOPE_COLORS = ["#38bdf8", "#fde047", "#34d399", "#f472b6", "#a78bfa", "#fb923c"];
@@ -460,9 +615,12 @@ async function bootstrap(): Promise<void> {
   const pathGapChk = mustEl<HTMLInputElement>("chk-path-gap");
   const pathResultEl = mustEl<HTMLDivElement>("path-result");
   const multiScopeCanvas = mustEl<HTMLCanvasElement>("multi-scope");
-  const multiScopeCtx = multiScopeCanvas.getContext("2d")!;
+  const multiScopeSetup = setupHiDpiCanvas(multiScopeCanvas, 242, 72);
   const multiScopeLegend = mustEl<HTMLDivElement>("multi-scope-legend");
   let scopeNodeIds: string[] = ["ALML", "AVDL", "AVAL", "DA1"];
+  let lastPathResult: SynapticPathResult | null = null;
+  let lastPathStatus: "idle" | "cleared" | "found" | "not_found" = "idle";
+  let lastPathQuery = { src: "", dst: "" };
 
   const renderScopeLegend = () => {
     multiScopeLegend.innerHTML = scopeNodeIds
@@ -471,55 +629,21 @@ async function bootstrap(): Promise<void> {
       .join("");
   };
 
-  const drawMultiScope = () => {
-    const w = multiScopeCanvas.width;
-    const h = multiScopeCanvas.height;
-    multiScopeCtx.clearRect(0, 0, w, h);
-
-    // 배경 격자선
-    multiScopeCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-    multiScopeCtx.lineWidth = 1;
-    multiScopeCtx.beginPath();
-    multiScopeCtx.moveTo(0, h * 0.5);
-    multiScopeCtx.lineTo(w, h * 0.5);
-    multiScopeCtx.stroke();
-
-    const list = scopeNodeIds.slice(0, SCOPE_COLORS.length);
-    for (let k = 0; k < list.length; k++) {
-      const idx = simulator.indexById.get(list[k]);
-      if (idx === undefined) continue;
-      const hist = simulator.getNodeHistory(idx);
-      multiScopeCtx.strokeStyle = SCOPE_COLORS[k];
-      multiScopeCtx.lineWidth = 1.65;
-      multiScopeCtx.beginPath();
-      for (let i = 0; i < hist.length; i++) {
-        const x = (i / (hist.length - 1)) * w;
-        const y = h - 5 - hist[i] * (h - 10);
-        if (i === 0) multiScopeCtx.moveTo(x, y);
-        else multiScopeCtx.lineTo(x, y);
-      }
-      multiScopeCtx.stroke();
-    }
-  };
-
-  const runPathSearch = (stimulateSource = false) => {
-    const src = pathSrcInput.value.trim();
-    const dst = pathDstInput.value.trim();
-    const res = pathFinder.findPath(src, dst, {
-      includeGapJunctions: pathGapChk.checked,
-      mode: "weighted",
-    });
-
-    if (!res) {
-      scene.setHighlightedPath([]);
-      pathResultEl.innerHTML = `<span style="color:#fda4af">경로를 찾을 수 없습니다 (${src || "?"} → ${dst || "?"}).</span>`;
+  const renderPathResult = () => {
+    const t = tr();
+    if (lastPathStatus === "idle") {
+      pathResultEl.textContent = t.pathIdleHint;
       return;
     }
-
-    scene.setHighlightedPath(res.nodes);
-    scopeNodeIds = res.nodes.slice(0, SCOPE_COLORS.length);
-    renderScopeLegend();
-
+    if (lastPathStatus === "cleared") {
+      pathResultEl.textContent = t.pathClearedHint;
+      return;
+    }
+    if (lastPathStatus === "not_found" || !lastPathResult) {
+      pathResultEl.innerHTML = `<span style="color:#fda4af">${t.pathNotFound(lastPathQuery.src, lastPathQuery.dst)}</span>`;
+      return;
+    }
+    const res = lastPathResult;
     const chainHtml = res.nodes
       .map((nid, idx) => {
         const color = SCOPE_COLORS[idx % SCOPE_COLORS.length];
@@ -532,15 +656,80 @@ async function bootstrap(): Promise<void> {
       .join("");
 
     pathResultEl.innerHTML = `
-      <div style="margin-bottom:4px;color:#e2e8f0"><strong>${res.hops}홉</strong> · 총 가중치 ${res.totalWeight}</div>
+      <div style="margin-bottom:4px;color:#e2e8f0">${t.pathSummary(res.hops, res.totalWeight)}</div>
       <div class="path-chain">${chainHtml}</div>
     `;
+  };
+
+  const drawMultiScope = () => {
+    const { ctx, w, h } = multiScopeSetup;
+    ctx.clearRect(0, 0, w, h);
+
+    // 배경 격자선
+    ctx.strokeStyle = "rgba(148, 163, 184, 0.11)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    for (const frac of [0.25, 0.5, 0.75]) {
+      ctx.moveTo(0, h * frac);
+      ctx.lineTo(w, h * frac);
+    }
+    ctx.stroke();
+
+    const list = scopeNodeIds.slice(0, SCOPE_COLORS.length);
+    for (let k = 0; k < list.length; k++) {
+      const idx = simulator.indexById.get(list[k]);
+      if (idx === undefined) continue;
+      const hist = simulator.getNodeHistory(idx);
+      ctx.save();
+      ctx.strokeStyle = SCOPE_COLORS[k];
+      ctx.shadowColor = SCOPE_COLORS[k];
+      ctx.shadowBlur = 5;
+      ctx.lineWidth = 1.65;
+      ctx.beginPath();
+      for (let i = 0; i < hist.length; i++) {
+        const x = (i / (hist.length - 1)) * w;
+        const y = h - 5 - hist[i] * (h - 10);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+  };
+
+  const runPathSearch = (stimulateSource = false) => {
+    const src = pathSrcInput.value.trim();
+    const dst = pathDstInput.value.trim();
+    lastPathQuery = { src, dst };
+    const res = pathFinder.findPath(src, dst, {
+      includeGapJunctions: pathGapChk.checked,
+      mode: "weighted",
+    });
+
+    if (!res) {
+      lastPathResult = null;
+      lastPathStatus = "not_found";
+      scene.setHighlightedPath([]);
+      renderPathResult();
+      return;
+    }
+
+    lastPathResult = res;
+    lastPathStatus = "found";
+    scene.setHighlightedPath(res.nodes);
+    scopeNodeIds = res.nodes.slice(0, SCOPE_COLORS.length);
+    renderScopeLegend();
+    renderPathResult();
 
     if (stimulateSource) {
       simulator.stimulate([res.nodes[0]], 2.15, 1.0, true);
+      scene.triggerStimulusWave([res.nodes[0]]);
       if (!simulator.running) {
         simulator.running = true;
-        playPauseBtn.textContent = "일시정지";
+        updatePlayPauseLabel();
+      }
+      if (isCompactViewport()) {
+        setLeftDrawerOpen(false);
       }
     }
   };
@@ -548,8 +737,10 @@ async function bootstrap(): Promise<void> {
   mustEl<HTMLButtonElement>("btn-find-path").addEventListener("click", () => runPathSearch(false));
   mustEl<HTMLButtonElement>("btn-stim-path").addEventListener("click", () => runPathSearch(true));
   mustEl<HTMLButtonElement>("btn-clear-path").addEventListener("click", () => {
+    lastPathResult = null;
+    lastPathStatus = "cleared";
     scene.setHighlightedPath([]);
-    pathResultEl.textContent = "경로 하이라이트가 해제되었습니다.";
+    renderPathResult();
   });
   pathResultEl.addEventListener("click", (e) => {
     const chip = (e.target as HTMLElement).closest<HTMLElement>("[data-nid]");
@@ -563,7 +754,10 @@ async function bootstrap(): Promise<void> {
   renderScopeLegend();
 
   // 2D 인접 행렬 모달 제어
-  mustEl<HTMLButtonElement>("btn-open-matrix").addEventListener("click", () => matrixModal.open());
+  mustEl<HTMLButtonElement>("btn-open-matrix").addEventListener("click", () => {
+    if (leftDrawerOpen) setLeftDrawerOpen(false);
+    matrixModal.open();
+  });
   mustEl<HTMLButtonElement>("btn-close-matrix").addEventListener("click", () => matrixModal.close());
   mustEl<HTMLDivElement>("matrix-modal").addEventListener("click", (e) => {
     if (e.target === e.currentTarget) matrixModal.close();
@@ -586,53 +780,96 @@ async function bootstrap(): Promise<void> {
   });
 
   const drawMuscleHeatmap = () => {
-    const w = muscleCanvas.width;
-    const h = muscleCanvas.height;
-    muscleCtx.clearRect(0, 0, w, h);
+    const { ctx, w, h } = muscleSetup;
+    ctx.clearRect(0, 0, w, h);
 
     const padL = 16;
     const cellW = (w - padL - 4) / 24;
-    const rowH = 16;
+    const rowH = 15;
 
-    muscleCtx.font = "600 9px ui-monospace, monospace";
-    muscleCtx.fillStyle = "#94a3b8";
-    muscleCtx.fillText("D", 4, 15);
-    muscleCtx.fillText("V", 4, 37);
+    ctx.font = "700 9px ui-monospace, monospace";
+    ctx.fillStyle = "#fb7185";
+    ctx.fillText("D", 4, 15);
+    ctx.fillStyle = "#38bdf8";
+    ctx.fillText("V", 4, 35);
 
     for (let s = 0; s < 24; s++) {
       const x = padL + s * cellW;
       const d = simulator.dorsalMuscleWave[s];
       const v = simulator.ventralMuscleWave[s];
 
-      // 등쪽(Dorsal): 딥네이비 -> 로즈/앰버 발광
-      const dAlpha = 0.14 + Math.min(1, d * 1.4) * 0.86;
-      muscleCtx.fillStyle = `rgba(251, 113, 133, ${dAlpha.toFixed(2)})`;
-      muscleCtx.fillRect(x + 1, 4, cellW - 2, rowH);
+      // 등쪽(Dorsal): 딥네이비 -> 로즈/앰버 발광 셀
+      const dNorm = Math.min(1, d * 1.4);
+      const dAlpha = 0.14 + dNorm * 0.86;
+      ctx.fillStyle =
+        dNorm > 0.65
+          ? `rgba(253, 224, 71, ${dAlpha.toFixed(2)})`
+          : `rgba(251, 113, 133, ${dAlpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.roundRect(x + 1, 4, cellW - 2, rowH, 2.5);
+      ctx.fill();
 
-      // 배쪽(Ventral): 딥네이비 -> 시안/에메랄드 발광
-      const vAlpha = 0.14 + Math.min(1, v * 1.4) * 0.86;
-      muscleCtx.fillStyle = `rgba(56, 189, 248, ${vAlpha.toFixed(2)})`;
-      muscleCtx.fillRect(x + 1, 24, cellW - 2, rowH);
+      // 배쪽(Ventral): 딥네이비 -> 시안/에메랄드 발광 셀
+      const vNorm = Math.min(1, v * 1.4);
+      const vAlpha = 0.14 + vNorm * 0.86;
+      ctx.fillStyle =
+        vNorm > 0.65
+          ? `rgba(110, 231, 183, ${vAlpha.toFixed(2)})`
+          : `rgba(56, 189, 248, ${vAlpha.toFixed(2)})`;
+      ctx.beginPath();
+      ctx.roundRect(x + 1, 23, cellW - 2, rowH, 2.5);
+      ctx.fill();
 
       // 하단 곡률 인디케이터(D-V 차이)
       const cVal = simulator.segmentCurvature[s];
       const barH = Math.min(8, Math.abs(cVal) * 24);
-      muscleCtx.fillStyle = cVal >= 0 ? "#fb7185" : "#38bdf8";
-      muscleCtx.fillRect(x + 2, 44, cellW - 4, Math.max(1.5, barH * 0.6));
+      ctx.fillStyle = cVal >= 0 ? "#fb7185" : "#38bdf8";
+      ctx.beginPath();
+      ctx.roundRect(x + 2, 43, cellW - 4, Math.max(2, barH * 0.7), 1.5);
+      ctx.fill();
     }
   };
 
-  // 초기 데모 자극: 전방 촉각 회피(Anterior Touch) 회로를 지속 모드로 점화하여 즉시 살아있는 신경망 파동 표시
+  // 한영 언어 전환 핸들러 (기본값: 영어)
+  const langButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-lang]"));
+  const setLocale = (next: Locale) => {
+    locale = next;
+    persistLocale(next);
+    langButtons.forEach((b) => b.classList.toggle("active", b.dataset.lang === next));
+    applyStaticDomTranslations();
+    updatePlayPauseLabel();
+    renderDatasetStats();
+    renderCircuitList();
+    renderPathResult();
+    matrixModal.setLocale(next);
+    scene.setLocale(next);
+    if (scene.selectedNodeIdx !== null) {
+      renderInspector(scene.selectedNodeIdx);
+    }
+    if (searchInput.value.trim()) {
+      renderSearch(searchInput.value);
+    }
+  };
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const next = btn.dataset.lang as Locale;
+      if (next !== locale) setLocale(next);
+    });
+  });
+
+  // 초기 데모 자극: 전방 촉각 회피(Anterior Touch) 회로를 지속 모드로 점화
   const defaultCircuit = dataset.circuits[0];
   if (defaultCircuit) {
     activeCircuitId = defaultCircuit.id;
-    const firstBtn = circuitList.querySelector<HTMLElement>(`[data-circuit-id="${defaultCircuit.id}"]`);
-    firstBtn?.classList.add("active");
     sustainedChk.checked = true;
     simulator.params.sustainedStimulus = true;
     simulator.stimulate(defaultCircuit.stimulate, 2.1, 1.0, true);
+    scene.triggerStimulusWave(defaultCircuit.stimulate);
   }
 
+  // 초기 언어 적용 (영어 기본, 저장된 설정이 있으면 복원)
+  setLocale(locale);
   loadingOverlay.classList.add("hidden");
 
   // 메인 애니메이션 루프
@@ -658,7 +895,7 @@ async function bootstrap(): Promise<void> {
       const top = simulator.getTopActiveNeurons(5, 0.08);
       telTopList.innerHTML =
         top.length === 0
-          ? `<span style="color:#64748b">안정 상태 (회로 프리셋 또는 뉴런 더블클릭으로 자극)</span>`
+          ? `<span style="color:#64748b">${tr().telRestingHint}</span>`
           : top
               .map(
                 (t) =>
@@ -683,9 +920,10 @@ async function bootstrap(): Promise<void> {
 }
 
 bootstrap().catch((err) => {
-  console.error("앱 초기화 오류:", err);
+  console.error("App initialization error:", err);
   const el = document.getElementById("loading-overlay");
   if (el) {
-    el.innerHTML = `<p style="color:#fda4af">초기화 오류: ${String(err)}</p>`;
+    const t = TRANSLATIONS[getInitialLocale()];
+    el.innerHTML = `<p style="color:#fda4af">${t.initError(String(err))}</p>`;
   }
 });

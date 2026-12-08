@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>C. elegans Connectome 3D — 예쁜 꼬마선충 신경망 디지털화 · 시뮬레이터</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>C. elegans Connectome 3D — Whole-Brain Neural Network &amp; Signal Simulator</title>
   </head>
   <body>
     <div id="app">
@@ -11,132 +11,172 @@
 
       <!-- 상단 헤더 -->
       <header class="hud-header">
-        <div class="brand">
-          <div class="brand-dot"></div>
-          <div>
-            <h1><em>C. elegans</em> Connectome 3D</h1>
-            <p class="subtitle">예쁜 꼬마선충 자웅동체 302-뉴런 디지털 커넥톰 · 실시간 신호 전파 시뮬레이터</p>
+        <div class="header-top-row">
+          <div class="brand">
+            <div class="brand-dot"></div>
+            <div>
+              <h1><em>C. elegans</em> Connectome 3D</h1>
+              <p class="subtitle" data-i18n="subtitle">302-Neuron Hermaphrodite Digital Connectome · Real-Time Signal Propagation</p>
+            </div>
+          </div>
+
+          <div class="header-utility">
+            <div class="lang-switch" role="group" aria-label="Language switch">
+              <button class="lang-btn active" data-lang="en">EN</button>
+              <button class="lang-btn" data-lang="ko">KO</button>
+            </div>
+            <button id="btn-mobile-controls" class="btn-chip btn-mobile-only" aria-label="Toggle controls">
+              <span class="mobile-icon">☰</span>
+              <span data-i18n="controlsBtn">Controls</span>
+            </button>
           </div>
         </div>
+
         <div class="search-box">
           <input
             id="neuron-search"
             type="text"
-            placeholder="뉴런 검색 (예: AVAL, ALML, ASHL, DA1...)"
+            placeholder="Search neuron (e.g. AVAL, ALML, ASHL, DA1...)"
+            data-i18n-placeholder="searchPlaceholder"
             autocomplete="off"
           />
           <div id="search-results" class="search-results hidden"></div>
         </div>
+
         <div class="camera-presets">
-          <button class="btn-chip active" data-cam="lateral" title="측면 전체 보기">측면 전체</button>
-          <button class="btn-chip" data-cam="head" title="머리 신경환(Nerve Ring) 클로즈업">머리 신경환</button>
-          <button class="btn-chip" data-cam="dorsal" title="등쪽(Dorsal) 위에서 보기">등쪽 조감</button>
-          <button class="btn-chip" data-cam="tail" title="꼬리 신경절(Tail Ganglion)">꼬리</button>
-          <button id="btn-open-matrix" class="btn-chip btn-matrix" title="302×302 커넥톰 2D 인접 행렬 열기">2D 행렬</button>
+          <button class="btn-chip active" data-cam="lateral" data-i18n="camLateral" data-i18n-title="camLateralTitle" title="Full lateral view">Lateral</button>
+          <button class="btn-chip" data-cam="head" data-i18n="camHead" data-i18n-title="camHeadTitle" title="Head nerve ring close-up">Head Ring</button>
+          <button class="btn-chip" data-cam="dorsal" data-i18n="camDorsal" data-i18n-title="camDorsalTitle" title="Dorsal top-down view">Dorsal</button>
+          <button class="btn-chip" data-cam="tail" data-i18n="camTail" data-i18n-title="camTailTitle" title="Tail ganglion close-up">Tail</button>
+          <button id="btn-auto-rotate" class="btn-chip" data-i18n="autoRotate" data-i18n-title="autoRotateTitle" title="Toggle camera auto-orbit">Auto Orbit</button>
+          <button id="btn-cinema-mode" class="btn-chip" data-i18n="cinemaMode" data-i18n-title="cinemaModeTitle" title="Hide HUD for full-screen 3D view (Shortcut: H)">Cinema</button>
+          <button id="btn-open-matrix" class="btn-chip btn-matrix" data-i18n="matrixBtn" data-i18n-title="matrixBtnTitle" title="Open 302×302 connectome adjacency matrix">2D Matrix</button>
         </div>
       </header>
 
-      <!-- 좌측 제어 패널 -->
-      <aside class="hud-panel hud-left">
+      <button id="btn-restore-hud" class="hud-restore hidden" data-i18n="restoreHud" data-i18n-title="restoreHudTitle" title="Restore HUD (Shortcut: H)">Show HUD (H)</button>
+
+      <!-- 모바일 드로어 백드롭 -->
+      <div id="mobile-backdrop" class="mobile-backdrop hidden"></div>
+
+      <!-- 좌측 제어 패널 (모바일: 슬라이드 드로어) -->
+      <aside id="left-panel" class="hud-panel hud-left">
+        <div class="mobile-drawer-header">
+          <span class="mobile-drawer-title" data-i18n="controlsDrawerTitle">Simulation &amp; Graphics</span>
+          <button id="btn-close-left" class="btn-icon" aria-label="Close">✕</button>
+        </div>
+
         <section class="panel-section">
-          <div class="section-title">행동 신경회로 자극 (Stimulus Presets)</div>
+          <div class="section-title" data-i18n="secStimulus">Behavioral Circuit Stimulus Presets</div>
           <div id="circuit-list" class="circuit-list"></div>
           <div class="sim-controls">
-            <button id="btn-play-pause" class="btn-primary">일시정지</button>
-            <button id="btn-reset-sim" class="btn-secondary">전위 리셋</button>
-            <label class="toggle-inline" title="체크 시 선택한 회로를 지속적으로 자극">
+            <button id="btn-play-pause" class="btn-primary" data-i18n="pause">Pause</button>
+            <button id="btn-reset-sim" class="btn-secondary" data-i18n="resetPotential">Reset</button>
+            <label class="toggle-inline" data-i18n-title="sustainedTitle" title="Continuously stimulate the selected behavioral circuit">
               <input id="chk-sustained" type="checkbox" />
-              <span>지속 자극</span>
+              <span data-i18n="sustained">Sustained</span>
             </label>
           </div>
         </section>
 
         <section class="panel-section">
-          <div class="section-title">시뮬레이션 동역학 파라미터</div>
+          <div class="section-title" data-i18n="secDynamics">Simulation Dynamics</div>
           <div class="slider-row">
-            <label>화학 시냅스 이득 <span id="val-chem-gain">1.45</span></label>
+            <label><em class="lbl-text" data-i18n="chemGain">Chemical Synapse Gain</em> <span id="val-chem-gain">1.45</span></label>
             <input id="sl-chem-gain" type="range" min="0.2" max="2.5" step="0.05" value="1.45" />
           </div>
           <div class="slider-row">
-            <label>갭 정션 결합 강도 <span id="val-gap-gain">0.60</span></label>
+            <label><em class="lbl-text" data-i18n="gapGain">Gap Junction Coupling</em> <span id="val-gap-gain">0.60</span></label>
             <input id="sl-gap-gain" type="range" min="0.0" max="2.0" step="0.05" value="0.60" />
           </div>
           <div class="slider-row">
-            <label>GABA 억제 배율 <span id="val-inh-scale">1.25</span></label>
+            <label><em class="lbl-text" data-i18n="inhScale">GABA Inhibition Scale</em> <span id="val-inh-scale">1.25</span></label>
             <input id="sl-inh-scale" type="range" min="0.0" max="3.0" step="0.05" value="1.25" />
           </div>
           <div class="slider-row">
-            <label>막전위 감쇠율 (Leak) <span id="val-decay">1.35</span></label>
+            <label><em class="lbl-text" data-i18n="decayRate">Membrane Leak Decay</em> <span id="val-decay">1.35</span></label>
             <input id="sl-decay" type="range" min="0.2" max="2.5" step="0.05" value="1.35" />
           </div>
-          <label class="check-item" style="margin-top: 8px;" title="시냅스후 수용체(GluCl, LGC-46, MOD-1, DOP-3, EXP-1 등 654개 매칭) 기반 정밀 억제/흥분 분기 적용">
+          <label class="check-item" style="margin-top: 8px;" data-i18n-title="receptorPolarityTitle" title="Apply postsynaptic receptor-matched inhibitory/excitatory polarity (654 matched synapses)">
             <input id="chk-receptor-polarity" type="checkbox" checked />
-            <span>수용체 정밀 극성 (GluCl·ACh·5-HT)</span>
+            <span data-i18n="receptorPolarity">Receptor-Specific Polarity (GluCl·ACh·5-HT)</span>
           </label>
         </section>
 
         <section class="panel-section">
-          <div class="section-title">가시화 레이어 · 시냅스 필터</div>
-          <div class="layer-grid">
-            <label class="check-item"><input id="chk-chemical" type="checkbox" checked /><span>화학 시냅스</span></label>
-            <label class="check-item"><input id="chk-electrical" type="checkbox" checked /><span>갭 정션(전기)</span></label>
-            <label class="check-item"><input id="chk-pulses" type="checkbox" checked /><span>신호 펄스 입자</span></label>
-            <label class="check-item"><input id="chk-muscles" type="checkbox" /><span>체벽 근육 · NMJ</span></label>
-            <label class="check-item"><input id="chk-body" type="checkbox" checked /><span>선충 체형 윤곽</span></label>
-            <label class="check-item"><input id="chk-undulation" type="checkbox" checked /><span>체형 굽힘 연동</span></label>
+          <div class="section-title" data-i18n="secVisualization">Visualization Layers · Graphics</div>
+          <div class="theme-pills">
+            <button class="theme-pill active" data-theme="darkfield" data-i18n="themeDarkfield">Dark-Field</button>
+            <button class="theme-pill" data-theme="cyber" data-i18n="themeCyber">Cyber Neon</button>
+            <button class="theme-pill" data-theme="biolab" data-i18n="themeBiolab">Bio Lab</button>
+          </div>
+          <div class="layer-grid" style="margin-top: 8px;">
+            <label class="check-item"><input id="chk-chemical" type="checkbox" checked /><span data-i18n="layerChemical">Chemical Synapses</span></label>
+            <label class="check-item"><input id="chk-electrical" type="checkbox" checked /><span data-i18n="layerElectrical">Gap Junctions</span></label>
+            <label class="check-item"><input id="chk-pulses" type="checkbox" checked /><span data-i18n="layerPulses">Signal Pulses</span></label>
+            <label class="check-item"><input id="chk-muscles" type="checkbox" /><span data-i18n="layerMuscles">Muscles · NMJ</span></label>
+            <label class="check-item"><input id="chk-body" type="checkbox" checked /><span data-i18n="layerBody">Worm Cuticle</span></label>
+            <label class="check-item"><input id="chk-undulation" type="checkbox" checked /><span data-i18n="layerUndulation">Body Undulation</span></label>
+            <label class="check-item"><input id="chk-curved" type="checkbox" checked /><span data-i18n="layerCurved">Curved Axons</span></label>
+            <label class="check-item"><input id="chk-labels" type="checkbox" checked /><span data-i18n="layerLabels">3D Anatomy Labels</span></label>
           </div>
           <div class="slider-row" style="margin-top: 8px;">
-            <label>최소 시냅스 가중치 (표시 필터) <span id="val-min-weight">3</span></label>
+            <label><em class="lbl-text" data-i18n="bloomIntensity">Bloom Glow Intensity</em> <span id="val-bloom">0.55</span></label>
+            <input id="sl-bloom" type="range" min="0.0" max="1.4" step="0.05" value="0.55" />
+          </div>
+          <div class="slider-row">
+            <label><em class="lbl-text" data-i18n="minWeight">Min Synapse Weight</em> <span id="val-min-weight">3</span></label>
             <input id="sl-min-weight" type="range" min="1" max="25" step="1" value="3" />
           </div>
           <div class="role-filters">
-            <button class="role-pill active" data-role="sensory"><i class="dot dot-sensory"></i>감각</button>
-            <button class="role-pill active" data-role="interneuron"><i class="dot dot-interneuron"></i>개재</button>
-            <button class="role-pill active" data-role="motor"><i class="dot dot-motor"></i>운동</button>
-            <button class="role-pill active" data-role="pharyngeal"><i class="dot dot-pharyngeal"></i>인두</button>
-            <button class="role-pill active" data-role="unknown"><i class="dot dot-unknown"></i>CAN</button>
+            <button class="role-pill active" data-role="sensory"><i class="dot dot-sensory"></i><span data-i18n="rolePillSensory">Sensory</span></button>
+            <button class="role-pill active" data-role="interneuron"><i class="dot dot-interneuron"></i><span data-i18n="rolePillInterneuron">Inter</span></button>
+            <button class="role-pill active" data-role="motor"><i class="dot dot-motor"></i><span data-i18n="rolePillMotor">Motor</span></button>
+            <button class="role-pill active" data-role="pharyngeal"><i class="dot dot-pharyngeal"></i><span data-i18n="rolePillPharyngeal">Pharynx</span></button>
+            <button class="role-pill active" data-role="unknown"><i class="dot dot-unknown"></i><span data-i18n="rolePillUnknown">CAN</span></button>
           </div>
         </section>
 
         <section class="panel-section">
-          <div class="section-title">최단 시냅스 경로 · 멀티 오실로스코프</div>
+          <div class="section-title" data-i18n="secPath">Shortest Synaptic Path · Multi-Scope</div>
           <div class="path-inputs">
-            <input id="path-src" type="text" value="ALML" placeholder="출발" aria-label="출발 뉴런" />
+            <input id="path-src" type="text" value="ALML" placeholder="From" data-i18n-placeholder="pathFromPlaceholder" aria-label="Source neuron" />
             <span class="path-arrow">→</span>
-            <input id="path-dst" type="text" value="DA1" placeholder="도착" aria-label="도착 뉴런" />
-            <button id="btn-find-path" class="btn-primary path-go">탐색</button>
+            <input id="path-dst" type="text" value="DA1" placeholder="To" data-i18n-placeholder="pathToPlaceholder" aria-label="Target neuron" />
+            <button id="btn-find-path" class="btn-primary path-go" data-i18n="pathFind">Find</button>
           </div>
           <div class="path-actions">
             <label class="toggle-inline">
               <input id="chk-path-gap" type="checkbox" checked />
-              <span>갭 정션 포함</span>
+              <span data-i18n="pathIncludeGap">Include Gap</span>
             </label>
-            <button id="btn-stim-path" class="btn-mini">출발 자극</button>
-            <button id="btn-clear-path" class="btn-mini">해제</button>
+            <button id="btn-stim-path" class="btn-mini" data-i18n="pathStimSource">Stim Source</button>
+            <button id="btn-clear-path" class="btn-mini" data-i18n="pathClear">Clear</button>
           </div>
-          <div id="path-result" class="path-result">출발·도착 뉴런을 입력하고 탐색을 누르세요.</div>
+          <div id="path-result" class="path-result" data-i18n="pathIdleHint">Enter source and target neurons, then click Find.</div>
           <canvas id="multi-scope" width="240" height="72"></canvas>
           <div id="multi-scope-legend" class="scope-legend"></div>
         </section>
 
         <section class="panel-section">
-          <div class="section-title">체벽 근육 파동 모니터 (24 체절 · 등/배)</div>
+          <div class="section-title" data-i18n="secMuscleWave">Body Wall Muscle Wave (24 Segments · D/V)</div>
           <canvas id="muscle-heatmap" width="240" height="54"></canvas>
           <div class="muscle-legend">
-            <span>머리 (01)</span>
-            <span>D: 등쪽 · V: 배쪽 수축</span>
-            <span>꼬리 (24)</span>
+            <span data-i18n="muscleHead">Head (01)</span>
+            <span data-i18n="muscleLegendMid">D: Dorsal · V: Ventral</span>
+            <span data-i18n="muscleTail">Tail (24)</span>
           </div>
         </section>
 
         <section class="panel-section compact-meta">
-          <div class="section-title">디지털 커넥톰 요약 (OpenWorm)</div>
+          <div class="section-title" data-i18n="secStats">Digital Connectome Summary (OpenWorm)</div>
           <div id="dataset-stats" class="stats-grid"></div>
         </section>
       </aside>
 
-      <!-- 우측 뉴런 인스펙터 패널 -->
+      <!-- 우측 뉴런 인스펙터 패널 (모바일: 바텀 시트) -->
       <aside id="inspector" class="hud-panel hud-right hidden">
+        <div class="sheet-handle" aria-hidden="true"></div>
         <div class="inspector-header">
           <div>
             <div class="inspector-id-row">
@@ -144,32 +184,32 @@
               <span id="insp-role-badge" class="badge">Interneuron</span>
               <span id="insp-pol-badge" class="badge">Excitatory</span>
             </div>
-            <p id="insp-system" class="insp-sub">체성 신경계 (Somatic)</p>
+            <p id="insp-system" class="insp-sub">Somatic Nervous System</p>
           </div>
-          <button id="btn-close-inspector" class="btn-icon" title="닫기">✕</button>
+          <button id="btn-close-inspector" class="btn-icon" aria-label="Close">✕</button>
         </div>
 
         <div class="inspector-actions">
-          <button id="btn-stimulate-node" class="btn-primary">이 뉴런 자극 주입</button>
-          <button id="btn-focus-node" class="btn-secondary">카메라 포커스</button>
+          <button id="btn-stimulate-node" class="btn-primary" data-i18n="stimulateNode">Inject Stimulus</button>
+          <button id="btn-focus-node" class="btn-secondary" data-i18n="focusNode">Focus Camera</button>
         </div>
 
         <div class="inspector-block">
-          <div class="block-label">실시간 막전위 (Graded Potential) <span id="insp-activity-val">0.00</span></div>
+          <div class="block-label"><span data-i18n="gradedPotential">Live Graded Potential</span> <span id="insp-activity-val">0.00</span></div>
           <canvas id="activity-chart" width="280" height="70"></canvas>
         </div>
 
         <div class="inspector-block">
-          <div class="block-label">생물학적 메타데이터</div>
+          <div class="block-label" data-i18n="bioMetadata">Biological Metadata</div>
           <dl id="insp-meta" class="meta-dl"></dl>
         </div>
 
         <div class="inspector-block">
-          <div class="block-label">상위 시냅스 연결 (클릭하여 이동)</div>
+          <div class="block-label" data-i18n="topConnections">Top Synaptic Connections (Tap to jump)</div>
           <div class="conn-tabs">
-            <button class="conn-tab active" data-tab="out">출력 (<span id="cnt-out">0</span>)</button>
-            <button class="conn-tab" data-tab="in">입력 (<span id="cnt-in">0</span>)</button>
-            <button class="conn-tab" data-tab="gap">갭 정션 (<span id="cnt-gap">0</span>)</button>
+            <button class="conn-tab active" data-tab="out"><span data-i18n="tabOut">Out</span> (<span id="cnt-out">0</span>)</button>
+            <button class="conn-tab" data-tab="in"><span data-i18n="tabIn">In</span> (<span id="cnt-in">0</span>)</button>
+            <button class="conn-tab" data-tab="gap"><span data-i18n="tabGap">Gap</span> (<span id="cnt-gap">0</span>)</button>
           </div>
           <ul id="insp-connections" class="conn-list"></ul>
         </div>
@@ -181,23 +221,23 @@
       <!-- 하단 실시간 텔레메트리 바 -->
       <footer class="hud-footer">
         <div class="telemetry-item">
-          <span class="t-label">SIM TIME</span>
+          <span class="t-label" data-i18n="telSimTime">SIM TIME</span>
           <span id="tel-time" class="t-val">0.00 s</span>
         </div>
         <div class="telemetry-item">
-          <span class="t-label">ACTIVE NEURONS (&gt;0.15)</span>
+          <span class="t-label" data-i18n="telActiveNeurons">ACTIVE (&gt;0.15)</span>
           <span id="tel-active" class="t-val">0 / 302</span>
         </div>
-        <div class="telemetry-item">
-          <span class="t-label">MEAN POTENTIAL</span>
+        <div class="telemetry-item telemetry-mean">
+          <span class="t-label" data-i18n="telMeanPotential">MEAN POT.</span>
           <span id="tel-mean" class="t-val">0.000</span>
         </div>
         <div class="telemetry-top">
-          <span class="t-label">TOP FIRING</span>
+          <span class="t-label" data-i18n="telTopFiring">TOP FIRING</span>
           <div id="tel-top-list" class="top-tags"></div>
         </div>
-        <div class="axis-hint">
-          좌클릭: 선택 · 더블클릭: 자극 · 드래그: 회전 · 휠: 줌
+        <div class="axis-hint axis-hint-desktop" data-i18n="axisHintDesktop">
+          Click: Select · Dbl-Click: Stimulate · Drag: Orbit · Scroll: Zoom
         </div>
       </footer>
 
@@ -206,28 +246,28 @@
         <div class="modal-card">
           <div class="modal-header">
             <div>
-              <h2>302×302 커넥톰 인접 행렬 (Adjacency Matrix)</h2>
-              <p class="insp-sub">행(Source) → 열(Target) · 해부학적 역할 블록 × 전후축(머리→꼬리) 정렬 · 실시간 발화 오버레이</p>
+              <h2 data-i18n="matrixTitle">302×302 Connectome Adjacency Matrix</h2>
+              <p class="insp-sub" data-i18n="matrixSubtitle">Row (Source) → Col (Target) · Sorted by Role × Anterior-Posterior Axis · Live Firing Overlay</p>
             </div>
             <div class="modal-controls">
-              <button class="btn-chip active" data-mfilter="all">전체</button>
-              <button class="btn-chip" data-mfilter="chemical">화학</button>
-              <button class="btn-chip" data-mfilter="electrical">갭 정션</button>
-              <button id="btn-close-matrix" class="btn-icon" title="닫기">✕</button>
+              <button class="btn-chip active" data-mfilter="all" data-i18n="matrixAll">All</button>
+              <button class="btn-chip" data-mfilter="chemical" data-i18n="matrixChem">Chemical</button>
+              <button class="btn-chip" data-mfilter="electrical" data-i18n="matrixGap">Gap Junction</button>
+              <button id="btn-close-matrix" class="btn-icon" aria-label="Close">✕</button>
             </div>
           </div>
           <div id="matrix-summary" class="matrix-summary"></div>
           <div class="matrix-body">
             <canvas id="matrix-canvas"></canvas>
             <div class="matrix-legend">
-              <span><i class="swatch" style="background:#38bdf8"></i>화학 흥분</span>
-              <span><i class="swatch" style="background:#f43f5e"></i>화학 억제(수용체/GABA)</span>
-              <span><i class="swatch" style="background:#2dd4bf"></i>갭 정션(전기)</span>
-              <span><i class="swatch" style="background:#fef08a"></i>실시간 활성 시냅스</span>
+              <span><i class="swatch" style="background:#38bdf8"></i><em class="lbl-text" data-i18n="matrixLegendExc">Chemical Excitatory</em></span>
+              <span><i class="swatch" style="background:#f43f5e"></i><em class="lbl-text" data-i18n="matrixLegendInh">Inhibitory (Receptor/GABA)</em></span>
+              <span><i class="swatch" style="background:#2dd4bf"></i><em class="lbl-text" data-i18n="matrixLegendGap">Gap Junction (Electrical)</em></span>
+              <span><i class="swatch" style="background:#fef08a"></i><em class="lbl-text" data-i18n="matrixLegendActive">Live Active Synapse</em></span>
             </div>
           </div>
-          <div id="matrix-hover-info" class="matrix-hover-info">
-            행렬 셀에 마우스를 올리면 시냅스 정보를 확인하고, 클릭하면 3D 최단 경로로 이동합니다.
+          <div id="matrix-hover-info" class="matrix-hover-info" data-i18n="matrixHoverDefault">
+            Hover a cell to inspect synapses, or click/tap to trace the shortest 3D path.
           </div>
         </div>
       </div>
@@ -235,7 +275,7 @@
       <!-- 로딩 오버레이 -->
       <div id="loading-overlay" class="loading-overlay">
         <div class="spinner"></div>
-        <p>OpenWorm 302-뉴런 커넥톰 디지털 데이터 로딩 중...</p>
+        <p data-i18n="loadingText">Loading OpenWorm 302-neuron digital connectome...</p>
       </div>
     </div>
 

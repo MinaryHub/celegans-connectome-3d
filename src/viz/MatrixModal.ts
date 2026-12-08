@@ -1,15 +1,8 @@
 import type { ConnectomeDataset, ConnectomeEdge, ConnectomeNode, PrimaryRole } from "../types/connectome.ts";
 import type { ConnectomeSimulator } from "../sim/ConnectomeSimulator.ts";
+import { TRANSLATIONS, type Locale } from "../ui/i18n.ts";
 
 const ROLE_ORDER: PrimaryRole[] = ["sensory", "interneuron", "motor", "pharyngeal", "unknown"];
-const ROLE_LABELS_KO: Record<PrimaryRole, string> = {
-  sensory: "감각 (Sensory)",
-  interneuron: "개재 (Interneuron)",
-  motor: "운동 (Motor)",
-  pharyngeal: "인두 (Pharyngeal)",
-  unknown: "CAN",
-  muscle: "근육",
-};
 
 interface RoleBlock {
   role: PrimaryRole;
@@ -38,7 +31,12 @@ export class MatrixModal {
   private readonly neuronEdges: Array<{ r: number; c: number; edgeIdx: number; edge: ConnectomeEdge }> = [];
 
   private readonly cellSize = 2; // 302 * 2 = 604 px
-  private readonly pad = 28;
+  private readonly pad = 32;
+  private readonly chemCount: number;
+  private readonly gapCount: number;
+  private readonly density: number;
+  private readonly meanOut: number;
+  private locale: Locale = "en";
   private filterMode: "all" | "chemical" | "electrical" = "all";
   private onSelectPair?: (srcId: string, dstId: string) => void;
 
@@ -50,7 +48,8 @@ export class MatrixModal {
     hoverInfoEl: HTMLElement,
     summaryEl: HTMLElement,
     dataset: ConnectomeDataset,
-    simulator: ConnectomeSimulator
+    simulator: ConnectomeSimulator,
+    initialLocale: Locale = "en"
   ) {
     this.modalEl = modalEl;
     this.canvas = canvas;
@@ -58,6 +57,7 @@ export class MatrixModal {
     this.hoverInfoEl = hoverInfoEl;
     this.summaryEl = summaryEl;
     this.simulator = simulator;
+    this.locale = initialLocale;
 
     // 역할 블록별 + 전후축(position.x) 오름차순 정렬
     const neurons = dataset.nodes.filter((n) => n.kind === "neuron");
@@ -108,15 +108,12 @@ export class MatrixModal {
     }
 
     const n = this.orderedNeurons.length;
-    const density = ((chemCount + gapCount * 2) / (n * (n - 1))) * 100;
-    const meanOut = totalDegreeSum / n;
+    this.chemCount = chemCount;
+    this.gapCount = gapCount;
+    this.density = ((chemCount + gapCount * 2) / (n * (n - 1))) * 100;
+    this.meanOut = totalDegreeSum / n;
 
-    this.summaryEl.innerHTML = `
-      <div class="m-stat"><span>정렬 노드</span><strong>${n} 뉴런 (역할 × 전후축)</strong></div>
-      <div class="m-stat"><span>네트워크 밀도</span><strong>${density.toFixed(2)}%</strong></div>
-      <div class="m-stat"><span>평균 연결 차수</span><strong>${meanOut.toFixed(1)}</strong></div>
-      <div class="m-stat"><span>화학 / 갭 정션</span><strong>${chemCount.toLocaleString()} / ${gapCount.toLocaleString()}</strong></div>
-    `;
+    this.renderSummary();
 
     const size = this.pad + n * this.cellSize + 8;
     this.canvas.width = size;
@@ -124,6 +121,24 @@ export class MatrixModal {
 
     this.canvas.addEventListener("mousemove", this.handleMouseMove);
     this.canvas.addEventListener("click", this.handleClick);
+  }
+
+  public setLocale(locale: Locale): void {
+    this.locale = locale;
+    this.renderSummary();
+    this.hoverInfoEl.textContent = TRANSLATIONS[this.locale].matrixHoverDefault;
+    if (this.isOpen) this.render();
+  }
+
+  private renderSummary(): void {
+    const t = TRANSLATIONS[this.locale];
+    const n = this.orderedNeurons.length;
+    this.summaryEl.innerHTML = `
+      <div class="m-stat"><span>${t.matrixStatNodes}</span><strong>${t.matrixStatNodesVal(n)}</strong></div>
+      <div class="m-stat"><span>${t.matrixStatDensity}</span><strong>${this.density.toFixed(2)}%</strong></div>
+      <div class="m-stat"><span>${t.matrixStatMeanDeg}</span><strong>${this.meanOut.toFixed(1)}</strong></div>
+      <div class="m-stat"><span>${t.matrixStatChemGap}</span><strong>${this.chemCount.toLocaleString()} / ${this.gapCount.toLocaleString()}</strong></div>
+    `;
   }
 
   public setOnSelectPair(cb: (srcId: string, dstId: string) => void): void {
@@ -149,6 +164,7 @@ export class MatrixModal {
   public render(): void {
     if (!this.isOpen) return;
     const ctx = this.ctx;
+    const t = TRANSLATIONS[this.locale];
     const n = this.orderedNeurons.length;
     const gridPx = n * this.cellSize;
 
@@ -178,13 +194,14 @@ export class MatrixModal {
       }
 
       if (blk.count >= 12) {
+        const lbl = t.matrixRoleShort[blk.role];
         ctx.fillStyle = "#94a3b8";
         ctx.textAlign = "center";
-        ctx.fillText(ROLE_LABELS_KO[blk.role].split(" ")[0], mid, 16);
+        ctx.fillText(lbl, mid, 18);
         ctx.save();
-        ctx.translate(14, mid);
+        ctx.translate(15, mid);
         ctx.rotate(-Math.PI / 2);
-        ctx.fillText(ROLE_LABELS_KO[blk.role].split(" ")[0], 0, 0);
+        ctx.fillText(lbl, 0, 0);
         ctx.restore();
       }
     }
@@ -234,16 +251,17 @@ export class MatrixModal {
   }
 
   private handleMouseMove = (e: MouseEvent): void => {
+    const t = TRANSLATIONS[this.locale];
     const cell = this.getCellFromEvent(e);
     if (!cell) {
-      this.hoverInfoEl.textContent = "행렬 셀에 마우스를 올리면 시냅스 정보를 확인하고, 클릭하면 3D 최단 경로로 이동합니다.";
+      this.hoverInfoEl.textContent = t.matrixHoverDefault;
       return;
     }
     const src = this.orderedNeurons[cell.r];
     const dst = this.orderedNeurons[cell.c];
     const edges = this.cellMap.get(`${cell.r}:${cell.c}`);
     if (!edges || edges.length === 0) {
-      this.hoverInfoEl.innerHTML = `<strong>${src.id}</strong> (${ROLE_LABELS_KO[src.primaryRole]}) → <strong>${dst.id}</strong> (${ROLE_LABELS_KO[dst.primaryRole]}) · 직접 시냅스 없음 (클릭하여 최단 경로 탐색)`;
+      this.hoverInfoEl.innerHTML = `<strong>${src.id}</strong> (${t.roleLabels[src.primaryRole]}) → <strong>${dst.id}</strong> (${t.roleLabels[dst.primaryRole]}) · ${t.matrixNoDirectEdge}`;
       return;
     }
     const desc = edges
