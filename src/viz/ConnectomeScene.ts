@@ -46,10 +46,10 @@ const DIM_COLOR = new THREE.Color("#1e293b");
 
 interface PulseParticle {
   edgeIdx: number;
+  srcIdx: number;
+  dstIdx: number;
   t: number;
   speed: number;
-  srcPos: THREE.Vector3;
-  dstPos: THREE.Vector3;
   isInhibitory: boolean;
   isElectrical: boolean;
 }
@@ -74,8 +74,8 @@ interface AnatomicalLabel {
 /**
  * Three.js 기반 C. elegans 302-뉴런 + 95-근육 3D 커넥톰 렌더러.
  * - InstancedMesh + MeshPhysicalMaterial + RoomEnvironment PBR 렌더링
- * - 2차 베지어 곡선 축삭(Curved Axons) + 방향성 활성 그라데이션
- * - 커스텀 셰이더 기반 GCaMP 형광 코로나, Fresnel 큐티클·인두 외피, 암시야 현미경 스테이지
+ * - 체내 해부학 좌표 기반 2차 베지어 축삭 라우팅 (굽힘 시 외피 밖 돌출 완전 방지)
+ * - 커스텀 셰이더 기반 GCaMP 형광 코로나, Fresnel 큐티클·인두 외피, 밀폐형 바이오 챔버 서식지
  * - 지령 뉴런(AVB/PVC/AVA/AVD) 연동 3D 자유 유영(전진·후진 회피·오메가 회전) 및 생체 발광 항적
  * - HalfFloat MSAA + UnrealBloomPass 선택적 HDR 발광 파이프라인
  */
@@ -107,9 +107,21 @@ export class ConnectomeScene {
   private stageUniforms!: {
     uGridColor: { value: THREE.Color };
     uOpacity: { value: number };
+    uWormPos: { value: THREE.Vector3 };
   };
+  private chamberWallUniforms!: {
+    uColor: { value: THREE.Color };
+    uOpacity: { value: number };
+  };
+  private chamberRimMats: THREE.MeshBasicMaterial[] = [];
   private readonly hemiLight: THREE.HemisphereLight;
   private readonly rimLight: THREE.DirectionalLight;
+  private readonly wormLight: THREE.PointLight;
+
+  // 제한된 3D 원통형 바이오 챔버(서식지) 상수
+  private readonly chamberRadius = 175;
+  private readonly chamberFloorY = -28;
+  private readonly chamberTopY = 56;
 
   private readonly neuronIndices: number[] = [];
   private readonly muscleIndices: number[] = [];
@@ -123,7 +135,7 @@ export class ConnectomeScene {
   private readonly bodyGroup: THREE.Group;
   private readonly labelGroup: THREE.Group;
   private readonly anatomicalLabels: AnatomicalLabel[] = [];
-  private readonly stageMesh: THREE.Mesh;
+  private readonly habitatGroup: THREE.Group;
   private readonly ambientDust: THREE.Points;
   private elapsedTime = 0;
 
@@ -160,8 +172,8 @@ export class ConnectomeScene {
   private readonly chemoNeuronIndices: number[] = [];
 
   // 3D 자유 유영 상태 머신
-  private readonly wormPos = new THREE.Vector3(0, 6, 0);
-  private readonly prevWormPos = new THREE.Vector3(0, 6, 0);
+  private readonly wormPos = new THREE.Vector3(0, 8, 0);
+  private readonly prevWormPos = new THREE.Vector3(0, 8, 0);
   private wormYaw = 0;
   private wormPitch = 0;
   private wormRoll = 0;
@@ -214,7 +226,10 @@ export class ConnectomeScene {
   private chemicalLines!: THREE.LineSegments;
   private electricalLines!: THREE.LineSegments;
   private nmjLines!: THREE.LineSegments;
-  private currentEdgeSegments = 6;
+  private chemicalRestPos!: Float32Array;
+  private electricalRestPos!: Float32Array;
+  private nmjRestPos!: Float32Array;
+  private currentEdgeSegments = 10;
 
   private chemicalEdgeIndices: number[] = [];
   private electricalEdgeIndices: number[] = [];
@@ -279,20 +294,20 @@ export class ConnectomeScene {
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color("#040812");
-    this.scene.fog = new THREE.FogExp2("#040812", 0.00135);
+    this.scene.fog = new THREE.FogExp2("#040812", 0.00048);
 
     const w = Math.max(container.clientWidth, 1);
     const h = Math.max(container.clientHeight, 1);
     this.camera = new THREE.PerspectiveCamera(45, w / h, 0.5, 1600);
     const initDistScale = w / h < 0.85 ? 1.55 : w / h < 1.15 ? 1.22 : 1.0;
-    this.camera.position.set(-10, 34 * initDistScale, 165 * initDistScale);
+    this.camera.position.set(-10, 38 * initDistScale, 172 * initDistScale);
 
     this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
     const dpr = Math.min(window.devicePixelRatio, 2);
     this.renderer.setPixelRatio(dpr);
     this.renderer.setSize(w, h);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.14;
     this.renderer.domElement.style.touchAction = "none";
     container.appendChild(this.renderer.domElement);
 
@@ -313,7 +328,7 @@ export class ConnectomeScene {
     this.pmremGenerator = new THREE.PMREMGenerator(this.renderer);
     this.envTexture = this.pmremGenerator.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environment = this.envTexture;
-    this.scene.environmentIntensity = 0.45;
+    this.scene.environmentIntensity = 0.55;
 
     // 부드러운 원형 글로우 스프라이트 텍스처
     this.glowTexture = this.createRadialGlowTexture();
@@ -325,7 +340,7 @@ export class ConnectomeScene {
     this.controls.autoRotateSpeed = 0.65;
     this.controls.minDistance = 8;
     this.controls.maxDistance = 560;
-    this.controls.target.set(-10, 6, 0);
+    this.controls.target.set(0, 8, 0);
 
     // 척추 샘플 벡터 사전 할당
     for (let s = 0; s < this.spineSamples; s++) {
@@ -373,22 +388,24 @@ export class ConnectomeScene {
     this.swimTrailLine.frustumCulled = false;
     this.scene.add(this.swimTrailLine);
 
-    // 다층 암시야 현미경(Dark-field Microscopy) 조명 설정
-    this.hemiLight = new THREE.HemisphereLight("#bae6fd", "#090d1a", 0.55);
-    const keyLight = new THREE.DirectionalLight("#e0f2fe", 1.45);
-    keyLight.position.set(45, 85, 95);
-    const fillLight = new THREE.DirectionalLight("#38bdf8", 0.55);
-    fillLight.position.set(-85, 25, 45);
-    this.rimLight = new THREE.DirectionalLight("#818cf8", 0.9);
-    this.rimLight.position.set(-70, -45, -75);
-    this.scene.add(this.hemiLight, keyLight, fillLight, this.rimLight);
+    // 균일 전방위 바이오 챔버 조명 + 선충 추적 스포트라이트 (어느 구역에서도 어두워지지 않도록 보장)
+    this.hemiLight = new THREE.HemisphereLight("#cbe8ff", "#111b33", 0.82);
+    const keyLight = new THREE.DirectionalLight("#e0f2fe", 1.35);
+    keyLight.position.set(95, 140, 110);
+    const fillLight = new THREE.DirectionalLight("#7dd3fc", 0.75);
+    fillLight.position.set(-110, 80, 95);
+    this.rimLight = new THREE.DirectionalLight("#818cf8", 0.95);
+    this.rimLight.position.set(-85, 45, -120);
+    this.wormLight = new THREE.PointLight("#e0f2fe", 2.1, 280, 1.0);
+    this.wormLight.position.set(0, 44, 0);
+    this.scene.add(this.hemiLight, keyLight, fillLight, this.rimLight, this.wormLight);
 
-    // 0. 심해/암시야 그라데이션 배경 돔 + 부유 미세입자 보케 + 암시야 현미경 좌표 스테이지
+    // 0. 심해/암시야 그라데이션 배경 돔 + 챔버 내부 미세입자 보케 + 밀폐형 3D 원통 바이오 챔버
     this.scene.add(this.buildBackdropDome());
     this.ambientDust = this.buildAmbientDust();
     this.scene.add(this.ambientDust);
-    this.stageMesh = this.buildMicroscopeStage();
-    this.scene.add(this.stageMesh);
+    this.habitatGroup = this.buildBioChamberHabitat();
+    this.scene.add(this.habitatGroup);
 
     // 노드 좌표 & 인덱스 분리 (원본 정적 좌표 + 동적 변형 좌표)
     for (let i = 0; i < dataset.nodes.length; i++) {
@@ -687,26 +704,28 @@ export class ConnectomeScene {
     return mesh;
   }
 
-  /** 현미경 시야 깊이감을 더하는 은은한 부유 미세입자 보케 */
+  /** 챔버 내부 유체 부유 미세입자 보케 (제한된 원통 공간 내부에 분포) */
   private buildAmbientDust(): THREE.Points {
-    const count = 340;
+    const count = 260;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const palette = [
       new THREE.Color("#38bdf8"),
       new THREE.Color("#818cf8"),
-      new THREE.Color("#64748b"),
+      new THREE.Color("#94a3b8"),
     ];
+    const maxR = this.chamberRadius - 10;
+    const minY = this.chamberFloorY + 4;
+    const maxY = this.chamberTopY - 4;
     for (let i = 0; i < count; i++) {
-      const r = 65 + Math.random() * 290;
+      const r = Math.sqrt(Math.random()) * maxR;
       const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(2 * Math.random() - 1);
-      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-      positions[i * 3 + 1] = r * Math.cos(phi) * 0.55 + 10;
-      positions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+      positions[i * 3] = r * Math.cos(theta);
+      positions[i * 3 + 1] = minY + Math.random() * (maxY - minY);
+      positions[i * 3 + 2] = r * Math.sin(theta);
 
       const c = palette[i % palette.length];
-      const dim = 0.25 + Math.random() * 0.4;
+      const dim = 0.25 + Math.random() * 0.42;
       colors[i * 3] = c.r * dim;
       colors[i * 3 + 1] = c.g * dim;
       colors[i * 3 + 2] = c.b * dim;
@@ -715,7 +734,7 @@ export class ConnectomeScene {
     geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const mat = new THREE.PointsMaterial({
-      size: 2.3,
+      size: 2.0,
       map: this.glowTexture,
       vertexColors: true,
       transparent: true,
@@ -727,15 +746,24 @@ export class ConnectomeScene {
     return new THREE.Points(geo, mat);
   }
 
-  /** 암시야 현미경 슬라이드 스테이지(원형 페이드 격자 + 동심원 스케일 링 + 3D 유영 아레나 경계) */
-  private buildMicroscopeStage(): THREE.Mesh {
-    const geo = new THREE.PlaneGeometry(560, 420);
-    geo.rotateX(-Math.PI / 2);
+  /** 밀폐형 3D 광학 페트리 디시 / 바이오 챔버 서식지 (바닥 격자+집광 풀 + 반투명 Fresnel 유리벽 + 상/하 림) */
+  private buildBioChamberHabitat(): THREE.Group {
+    const group = new THREE.Group();
+    const R = this.chamberRadius;
+    const floorY = this.chamberFloorY;
+    const topY = this.chamberTopY;
+    const height = topY - floorY;
+    const midY = (floorY + topY) * 0.5;
+
+    // 1. 광학 바닥 디시 플레이트 (미세 격자 + 동심원 + 선충 아래 은은한 발광 집광 풀)
+    const floorGeo = new THREE.CircleGeometry(R, 96);
+    floorGeo.rotateX(-Math.PI / 2);
     this.stageUniforms = {
       uGridColor: { value: new THREE.Color("#38bdf8") },
-      uOpacity: { value: 0.22 },
+      uOpacity: { value: 0.28 },
+      uWormPos: { value: new THREE.Vector3(0, 8, 0) },
     };
-    const mat = new THREE.ShaderMaterial({
+    const floorMat = new THREE.ShaderMaterial({
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
@@ -752,39 +780,127 @@ export class ConnectomeScene {
       fragmentShader: `
         uniform vec3 uGridColor;
         uniform float uOpacity;
+        uniform vec3 uWormPos;
         varying vec3 vWorldPos;
         void main() {
           vec2 p = vWorldPos.xz;
-          // 타원형 가장자리 부드러운 페이드 아웃
-          vec2 normP = vec2(p.x / 255.0, p.y / 190.0);
-          float dist = length(normP);
-          float fade = smoothstep(1.0, 0.25, dist);
-          if (fade <= 0.001) discard;
+          float r = length(p);
+          float normR = r / ${R.toFixed(1)};
+          if (normR > 1.0) discard;
 
-          // 미세 격자(8 unit) + 주 격자(32 unit)
-          vec2 minorG = abs(fract(p / 8.0 - 0.5) - 0.5) / max(fwidth(p / 8.0), 0.001);
+          // 미세 격자(10 unit) + 주 격자(35 unit)
+          vec2 minorG = abs(fract(p / 10.0 - 0.5) - 0.5) / max(fwidth(p / 10.0), 0.001);
           float minorLine = 1.0 - min(min(minorG.x, minorG.y), 1.0);
-          vec2 majorG = abs(fract(p / 32.0 - 0.5) - 0.5) / max(fwidth(p / 32.0), 0.001);
+          vec2 majorG = abs(fract(p / 35.0 - 0.5) - 0.5) / max(fwidth(p / 35.0), 0.001);
           float majorLine = 1.0 - min(min(majorG.x, majorG.y), 1.0);
 
-          // 동심원 스케일 링 + 부드러운 유영 아레나 외곽 링
-          float r = length(p);
-          float ringDist = abs(fract(r / 48.0 - 0.5) - 0.5) / max(fwidth(r / 48.0), 0.001);
+          // 동심원 스케일 링 + 외곽 챔버 테두리 링
+          float ringDist = abs(fract(r / 43.75 - 0.5) - 0.5) / max(fwidth(r / 43.75), 0.001);
           float ringLine = (1.0 - min(ringDist, 1.0)) * 0.45;
-          float arenaRing = (1.0 - smoothstep(0.0, 0.015, abs(length(vec2(p.x / 170.0, p.y / 122.0)) - 1.0))) * 0.85;
-          float axisLine = (1.0 - smoothstep(0.0, 0.5, abs(p.y))) * 0.4;
+          float outerRim = smoothstep(0.955, 1.0, normR) * 0.9;
 
-          float intensity = max(max(minorLine * 0.22, majorLine * 0.68), max(max(ringLine, axisLine), arenaRing));
-          float alpha = intensity * fade * uOpacity;
-          if (alpha < 0.004) discard;
-          gl_FragColor = vec4(uGridColor, alpha);
+          // 선충 바로 아래로 따라다니는 은은한 생체 발광 집광 풀
+          float dWorm = length(p - uWormPos.xz);
+          float wormGlow = exp(-(dWorm * dWorm) / 3800.0) * 0.42;
+
+          // 은은한 디시 베이스 틴트
+          float baseTint = 0.08 * (1.0 - normR * 0.45);
+          float grid = max(max(minorLine * 0.18, majorLine * 0.58), ringLine);
+          float alpha = (baseTint + grid * uOpacity + outerRim * 0.34 + wormGlow * 0.36);
+          gl_FragColor = vec4(uGridColor, clamp(alpha, 0.0, 0.55));
         }
       `,
     });
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(0, -28, 0);
-    mesh.renderOrder = -2;
-    return mesh;
+    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+    floorMesh.position.set(0, floorY, 0);
+    floorMesh.renderOrder = -3;
+    group.add(floorMesh);
+
+    // 2. 반투명 원통형 Fresnel 유리 챔버 벽 (정면에서는 투명하게, 가장자리 실루엣과 상하 메니스커스만 은은하게 발광)
+    const wallGeo = new THREE.CylinderGeometry(R, R, height, 80, 1, true);
+    this.chamberWallUniforms = {
+      uColor: { value: new THREE.Color("#38bdf8") },
+      uOpacity: { value: 0.2 },
+    };
+    const wallMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+      uniforms: this.chamberWallUniforms,
+      vertexShader: `
+        varying vec3 vNormalView;
+        varying vec3 vViewPos;
+        varying float vNormY;
+        void main() {
+          vNormY = (position.y + ${(height * 0.5).toFixed(1)}) / ${height.toFixed(1)};
+          vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+          vViewPos = -mvPosition.xyz;
+          vNormalView = normalize(normalMatrix * normal);
+          gl_Position = projectionMatrix * mvPosition;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColor;
+        uniform float uOpacity;
+        varying vec3 vNormalView;
+        varying vec3 vViewPos;
+        varying float vNormY;
+        void main() {
+          vec3 N = normalize(vNormalView);
+          vec3 V = normalize(vViewPos);
+          float fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.2);
+          float topEdge = smoothstep(0.84, 1.0, vNormY) * 0.45;
+          float botEdge = smoothstep(0.16, 0.0, vNormY) * 0.55;
+          float alpha = (fresnel * 0.65 + topEdge + botEdge + 0.03) * uOpacity;
+          gl_FragColor = vec4(uColor, clamp(alpha, 0.0, 0.28));
+        }
+      `,
+    });
+    const wallMesh = new THREE.Mesh(wallGeo, wallMat);
+    wallMesh.position.set(0, midY, 0);
+    wallMesh.renderOrder = -2;
+    group.add(wallMesh);
+
+    // 3. 상단 수면 메니스커스 링 & 하단 베이스 림 링
+    this.chamberRimMats = [];
+    const createRim = (y: number, tubeR: number, opacity: number) => {
+      const rimGeo = new THREE.TorusGeometry(R, tubeR, 10, 96);
+      rimGeo.rotateX(Math.PI / 2);
+      const rimMat = new THREE.MeshBasicMaterial({
+        color: "#38bdf8",
+        transparent: true,
+        opacity,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false,
+      });
+      this.chamberRimMats.push(rimMat);
+      const rim = new THREE.Mesh(rimGeo, rimMat);
+      rim.position.set(0, y, 0);
+      return rim;
+    };
+    group.add(createRim(floorY, 0.55, 0.45));
+    group.add(createRim(topY, 0.4, 0.26));
+
+    // 4. 4방위 수직 깊이 눈금 가이드 라인 (공간 입체감 보조)
+    const pillarPts: THREE.Vector3[] = [];
+    for (let k = 0; k < 8; k++) {
+      const ang = (k / 8) * Math.PI * 2;
+      const x = Math.cos(ang) * R;
+      const z = Math.sin(ang) * R;
+      pillarPts.push(new THREE.Vector3(x, floorY, z), new THREE.Vector3(x, topY, z));
+    }
+    const pillarGeo = new THREE.BufferGeometry().setFromPoints(pillarPts);
+    const pillarMat = new THREE.LineBasicMaterial({
+      color: "#38bdf8",
+      transparent: true,
+      opacity: 0.14,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    });
+    group.add(new THREE.LineSegments(pillarGeo, pillarMat));
+
+    return group;
   }
 
   /** 고해상도 캔버스 기반 3D 해부학 오리엔테이션 라벨 스프라이트 */
@@ -835,6 +951,14 @@ export class ConnectomeScene {
     return sprite;
   }
 
+  /** 선충 몸통 정규화 전후 위치 u ∈ [0, 1]에서의 외피 반경 (체형 쉘과 체내 신경 라우팅이 동일 기준 공유) */
+  private wormRadiusAtU(u: number): number {
+    const cu = Math.max(0, Math.min(1, u));
+    const taperHead = Math.pow(Math.sin(Math.min(1, cu * 4.5) * (Math.PI / 2)), 0.65);
+    const taperTail = Math.pow(Math.sin(Math.min(1, (1 - cu) * 3.8) * (Math.PI / 2)), 0.8);
+    return Math.max(0.35, 14.5 * taperHead * taperTail);
+  }
+
   /** 선충의 실제 전후/반경 비율을 반영한 반투명 Fresnel 큐티클 외피 + 인두 + 등/배 신경삭 + 해부학 라벨 */
   private buildWormBodyContour(): THREE.Group {
     const group = new THREE.Group();
@@ -854,19 +978,13 @@ export class ConnectomeScene {
     this.bodyMaxX = tailX;
     const length = tailX - headX;
 
-    const wormRadiusAtU = (u: number): number => {
-      const taperHead = Math.pow(Math.sin(Math.min(1, u * 4.5) * (Math.PI / 2)), 0.65);
-      const taperTail = Math.pow(Math.sin(Math.min(1, (1 - u) * 3.8) * (Math.PI / 2)), 0.8);
-      return Math.max(0.35, 14.5 * taperHead * taperTail);
-    };
-
     // 양 끝(입/꼬리)이 가늘어지는 고해상도 방추형 프로파일(LatheGeometry)
     const lathePts: THREE.Vector2[] = [];
     const segments = 64;
     for (let i = 0; i <= segments; i++) {
       const u = i / segments;
       const yPos = headX + u * length;
-      lathePts.push(new THREE.Vector2(wormRadiusAtU(u), yPos));
+      lathePts.push(new THREE.Vector2(this.wormRadiusAtU(u), yPos));
     }
 
     const shellGeo = new THREE.LatheGeometry(lathePts, 40);
@@ -990,7 +1108,7 @@ export class ConnectomeScene {
     for (let i = 0; i <= 48; i++) {
       const u = i / 48;
       const x = headX + u * length;
-      const r = wormRadiusAtU(u) * 0.86;
+      const r = this.wormRadiusAtU(u) * 0.86;
       axisPts.push(new THREE.Vector3(x, 0, 0));
       dorsalPts.push(new THREE.Vector3(x, r, 0));
       ventralPts.push(new THREE.Vector3(x, -r, 0));
@@ -1202,9 +1320,13 @@ export class ConnectomeScene {
         this.wormPitch = 0;
         this.wormRoll = 0;
         this.wormQuat.identity();
+        this.wormLight.position.set(0, 36, 0);
+        this.stageUniforms.uWormPos.value.set(0, 0, 0);
         this.resetSpineToRest();
         return false;
       }
+      this.wormLight.position.set(this.wormPos.x, this.wormPos.y + 36, this.wormPos.z);
+      this.stageUniforms.uWormPos.value.copy(this.wormPos);
       this.resetSpineToRest();
       for (let s = 0; s < this.spineSamples; s++) {
         this.spinePos[s].applyQuaternion(this.wormQuat).add(this.wormPos);
@@ -1299,44 +1421,54 @@ export class ConnectomeScene {
       targetPitchRate = wanderPitch * 1.25;
     }
 
-    // 4. 3D 아레나 경계 부드러운 내부 유도 조향 (타원형 수조 rx=155, rz=112, y ∈ [-4, 40])
+    // 4. 밀폐형 원통 바이오 챔버 내부 제한 유영 (머리·꼬리 포함 전신이 절대 유리벽 밖으로 나가지 않도록 제어)
     this.prevWormPos.copy(this.wormPos);
     if (roam) {
-      const rx = 152;
-      const rz = 108;
-      const nx = this.wormPos.x / rx;
-      const nz = this.wormPos.z / rz;
-      const radial = Math.hypot(nx, nz);
+      const halfBody = (this.bodyMaxX - this.bodyMinX) * 0.5; // ~70
+      const maxCenterR = Math.max(45, this.chamberRadius - halfBody - 6); // ~99 (전신 175 이내 보장)
+      const softStartR = maxCenterR * 0.58; // 부드러운 선회 시작 반경
 
-      if (radial > 0.68) {
-        // 현재 진행 방향 (-cos(yaw), +sin(yaw))을 원점 내부 방향으로 부드럽게 선회
-        const toCenterAngle = Math.atan2(this.wormPos.z, -this.wormPos.x);
-        const curHeadingAngle = Math.atan2(Math.sin(this.wormYaw), -Math.cos(this.wormYaw));
-        let diff = toCenterAngle - curHeadingAngle;
-        while (diff > Math.PI) diff -= Math.PI * 2;
-        while (diff < -Math.PI) diff += Math.PI * 2;
-        const urgency = Math.min(1.6, (radial - 0.68) * 3.4);
-        // 후진 중에는 경계 조향을 부드럽게 완화
-        const steerSign = targetSpeed >= 0 ? 1 : -0.3;
-        targetTurnRate = targetTurnRate * Math.max(0.15, 1 - urgency * 0.6) + Math.sign(diff) * Math.min(1.5, Math.abs(diff) * 1.4) * urgency * steerSign;
+      // 실제 머리 끝과 중심의 수평 거리를 함께 고려해 벽 접근 시 자연스럽게 내측 선회
+      const headPt = this.spinePos[0];
+      const headR = Math.hypot(headPt.x, headPt.z);
+      const centerR = Math.hypot(this.wormPos.x, this.wormPos.z);
+      const effR = Math.max(centerR, headR - halfBody * 0.88);
+
+      if (effR > softStartR) {
+        // 전방 벡터 fwd=(-cos(yaw), sin(yaw))의 +yaw 접선은 (+sin(yaw), +cos(yaw)) = (fwdZ, -fwdX)
+        const fwdX = -Math.cos(this.wormYaw);
+        const fwdZ = Math.sin(this.wormYaw);
+        const toX = -this.wormPos.x;
+        const toZ = -this.wormPos.z;
+        const diff = Math.atan2(fwdZ * toX - fwdX * toZ, fwdX * toX + fwdZ * toZ);
+        const tBound = Math.min(1.6, (effR - softStartR) / Math.max(12, maxCenterR - softStartR));
+        const steerSign = targetSpeed >= 0 ? 1 : -0.35;
+        targetTurnRate =
+          targetTurnRate * Math.max(0.1, 1 - tBound * 0.72) +
+          Math.sign(diff || 1) * Math.min(2.1, Math.abs(diff) * 1.8) * (0.65 + tBound) * steerSign;
       }
 
-      // 수직 고도 소프트 경계 (스테이지 위 y ∈ [-4, 38])
-      if (this.wormPos.y < -1) {
-        targetPitchRate += (-1 - this.wormPos.y) * 0.16;
-      } else if (this.wormPos.y > 34) {
-        targetPitchRate -= (this.wormPos.y - 34) * 0.16;
+      // 챔버 수직 고도 소프트 경계 (바닥 -28, 수면 +56 -> 중심 안전 범위 y ∈ [-10, +38])
+      const minY = this.chamberFloorY + 18;
+      const maxY = this.chamberTopY - 18;
+      if (this.wormPos.y < minY + 5) {
+        targetPitchRate += (minY + 5 - this.wormPos.y) * 0.22;
+      } else if (this.wormPos.y > maxY - 5) {
+        targetPitchRate -= (this.wormPos.y - (maxY - 5)) * 0.22;
       }
 
-      const smoothAlpha = Math.min(1, stepDt * 3.2);
+      const smoothAlpha = Math.min(1, stepDt * 3.4);
       this.smoothedTurnRate += (targetTurnRate - this.smoothedTurnRate) * smoothAlpha;
       this.smoothedPitchRate += (targetPitchRate - this.smoothedPitchRate) * smoothAlpha;
       this.currentSpeed += (targetSpeed - this.currentSpeed) * Math.min(1, stepDt * 4.0);
 
       // 오일러 각 갱신 (자연스러운 3D 유영 + 선회 시 미세한 바디 뱅킹 롤)
       this.wormYaw += this.smoothedTurnRate * stepDt;
-      this.wormPitch = Math.max(-0.42, Math.min(0.42, this.wormPitch + this.smoothedPitchRate * stepDt - this.wormPitch * 0.45 * stepDt));
-      const targetRoll = Math.max(-0.36, Math.min(0.36, -this.smoothedTurnRate * 0.24));
+      this.wormPitch = Math.max(
+        -0.38,
+        Math.min(0.38, this.wormPitch + this.smoothedPitchRate * stepDt - this.wormPitch * 0.5 * stepDt)
+      );
+      const targetRoll = Math.max(-0.34, Math.min(0.34, -this.smoothedTurnRate * 0.22));
       this.wormRoll += (targetRoll - this.wormRoll) * Math.min(1, stepDt * 3.5);
 
       this.wormEuler.set(this.wormRoll, this.wormYaw, -this.wormPitch, "YXZ");
@@ -1345,11 +1477,19 @@ export class ConnectomeScene {
       // 전방 추진 벡터 (-1, 0, 0)를 현재 3D 방향으로 회전시켜 공간 이동
       const fwd = this.tempVecA.set(-1, 0, 0).applyQuaternion(this.wormQuat);
       this.wormPos.addScaledVector(fwd, this.currentSpeed * stepDt);
-      this.wormPos.y = Math.max(-7, Math.min(44, this.wormPos.y));
+
+      // 하드 챔버 경계 투영 (어떠한 경우에도 유리벽·바닥·천장을 절대 이탈하지 않음)
+      const nextR = Math.hypot(this.wormPos.x, this.wormPos.z);
+      if (nextR > maxCenterR) {
+        const pull = maxCenterR / nextR;
+        this.wormPos.x *= pull;
+        this.wormPos.z *= pull;
+      }
+      this.wormPos.y = Math.max(minY, Math.min(maxY, this.wormPos.y));
     } else {
       // 자유 유영 OFF(제자리 관찰 모드): 원점 정자세로 부드럽게 수렴시키며 제자리 유영 파동만 유지
       const ease = Math.min(1, dtSec * 4.5);
-      this.wormPos.lerp(this.tempVecA.set(0, 0, 0), ease);
+      this.wormPos.lerp(this.tempVecA.set(0, 8, 0), ease);
       this.wormYaw *= 1 - ease;
       this.wormPitch *= 1 - ease;
       this.wormRoll *= 1 - ease;
@@ -1357,6 +1497,10 @@ export class ConnectomeScene {
       this.wormEuler.set(this.wormRoll, this.wormYaw, -this.wormPitch, "YXZ");
       this.wormQuat.setFromEuler(this.wormEuler);
     }
+
+    // 선충 추적 조명 & 바닥 집광 풀 동기화 (챔버 내 어디로 이동해도 선명한 조명 유지)
+    this.wormLight.position.set(this.wormPos.x, this.wormPos.y + 36, this.wormPos.z);
+    this.stageUniforms.uWormPos.value.copy(this.wormPos);
 
     // 5. 진행 파동 위상 적분
     if (undulate && simActive) {
@@ -1554,108 +1698,162 @@ export class ConnectomeScene {
     this.trailColAttr.needsUpdate = true;
   }
 
-  /** 시냅스 엣지의 유기적 곡선(2차 베지어) 제어점 계산 (3D 선충 국소 척추 단면을 따라 바깥쪽으로 아치 형성) */
-  private computeEdgeControlPoint(
-    sp: THREE.Vector3,
-    dp: THREE.Vector3,
+  /**
+   * 휴지 해부학 공간(rest space)에서 시냅스 축삭 위의 점 t ∈ [0, 1]을 샘플링.
+   * 모든 내부 정점(0 < t < 1)은 해당 전후 위치 u의 큐티클 반경(wormRadiusAtU * 0.84) 안쪽으로
+   * 엄격히 클램핑되어, 선충이 S자·오메가 턴으로 크게 휘어도 연결선이 절대 몸 밖을 뚫고 나오지 않음.
+   * (bpS ↔ bpD, t ↔ 1 - t 대칭을 유지해 전기 시냅스 양방향 펄스도 정확히 같은 곡선을 따라감)
+   */
+  private sampleRestEdgePoint(
+    bpS: THREE.Vector3,
+    bpD: THREE.Vector3,
     edgeIdx: number,
+    t: number,
+    curved: boolean,
     out: THREE.Vector3
   ): THREE.Vector3 {
-    const mx = (sp.x + dp.x) * 0.5;
-    const my = (sp.y + dp.y) * 0.5;
-    const mz = (sp.z + dp.z) * 0.5;
-    const len = sp.distanceTo(dp);
+    if (t <= 0) return out.copy(bpS);
+    if (t >= 1) return out.copy(bpD);
 
-    const e = this.dataset.edges[edgeIdx];
-    const sIdx = this.simulator.indexById.get(e.source)!;
-    const dIdx = this.simulator.indexById.get(e.target)!;
-    const midRestX = (this.basePositions[sIdx].x + this.basePositions[dIdx].x) * 0.5;
+    let rx: number;
+    let ry: number;
+    let rz: number;
 
-    // 국소 척추 중심점과 (N, B) 단면 기저에서 바깥쪽 방사 방향 산출
-    this.sampleSpineBasis(midRestX, this.tempVecA, this.tempVecB, this.tempVecC, this.tempVecD);
-    const spineCenter = this.tempVecA;
-    const spineN = this.tempVecC;
-    const spineB = this.tempVecD;
+    if (curved) {
+      const mx = (bpS.x + bpD.x) * 0.5;
+      const my = (bpS.y + bpD.y) * 0.5;
+      const mz = (bpS.z + bpD.z) * 0.5;
+      const dist = bpS.distanceTo(bpD);
 
-    const dx = mx - spineCenter.x;
-    const dy = my - spineCenter.y;
-    const dz = mz - spineCenter.z;
-    let ry = dx * spineN.x + dy * spineN.y + dz * spineN.z;
-    let rz = dx * spineB.x + dy * spineB.y + dz * spineB.z;
-    const rLen = Math.hypot(ry, rz);
+      // 황금각(golden angle) 기반 결정론적 단면 분산으로 겹치는 축삭 다발을 체내에서 입체적으로 분리
+      const angle = (edgeIdx * 2.3999632) % (Math.PI * 2);
+      const jY = Math.cos(angle);
+      const jZ = Math.sin(angle);
+      const rLen = Math.hypot(my, mz);
 
-    // 황금각(golden angle) 기반 결정론적 분산으로 겹치는 시냅스 다발을 입체적으로 분리
-    const angle = (edgeIdx * 2.3999632) % (Math.PI * 2);
-    const jY = Math.cos(angle);
-    const jZ = Math.sin(angle);
+      let dirY: number;
+      let dirZ: number;
+      if (rLen > 0.35) {
+        dirY = (my / rLen) * 0.55 + jY * 0.45;
+        dirZ = (mz / rLen) * 0.55 + jZ * 0.45;
+        const nLen = Math.hypot(dirY, dirZ) || 1;
+        dirY /= nLen;
+        dirZ /= nLen;
+      } else {
+        dirY = jY;
+        dirZ = jZ;
+      }
 
-    if (rLen > 0.35) {
-      ry = (ry / rLen) * 0.82 + jY * 0.18;
-      rz = (rz / rLen) * 0.82 + jZ * 0.18;
-      const nLen = Math.hypot(ry, rz) || 1;
-      ry /= nLen;
-      rz /= nLen;
-    } else {
-      ry = jY;
-      rz = jZ;
-    }
+      const bulge = Math.min(2.6, dist * 0.08);
+      const cx = mx;
+      const cy = my + dirY * bulge;
+      const cz = mz + dirZ * bulge;
 
-    const bulge = Math.min(5.2, len * 0.14 + 0.45);
-    return out.set(
-      mx + (spineN.x * ry + spineB.x * rz) * bulge,
-      my + (spineN.y * ry + spineB.y * rz) * bulge,
-      mz + (spineN.z * ry + spineB.z * rz) * bulge
-    );
-  }
-
-  /** 단일 엣지(직선 또는 2차 베지어 곡선)의 LineSegments 정점 기록 */
-  private writeEdgeGeometry(
-    arr: Float32Array,
-    edgeSlot: number,
-    edgeIdx: number,
-    sp: THREE.Vector3,
-    dp: THREE.Vector3,
-    segs: number
-  ): void {
-    const stride = segs * 6;
-    const base = edgeSlot * stride;
-    if (segs <= 1) {
-      arr[base] = sp.x;
-      arr[base + 1] = sp.y;
-      arr[base + 2] = sp.z;
-      arr[base + 3] = dp.x;
-      arr[base + 4] = dp.y;
-      arr[base + 5] = dp.z;
-      return;
-    }
-
-    const ctrl = this.computeEdgeControlPoint(sp, dp, edgeIdx, this.tempCtrl);
-    let px = sp.x;
-    let py = sp.y;
-    let pz = sp.z;
-    for (let s = 1; s <= segs; s++) {
-      const t = s / segs;
       const it = 1 - t;
       const w0 = it * it;
       const w1 = 2 * it * t;
       const w2 = t * t;
-      const nx = w0 * sp.x + w1 * ctrl.x + w2 * dp.x;
-      const ny = w0 * sp.y + w1 * ctrl.y + w2 * dp.y;
-      const nz = w0 * sp.z + w1 * ctrl.z + w2 * dp.z;
-      const o = base + (s - 1) * 6;
-      arr[o] = px;
-      arr[o + 1] = py;
-      arr[o + 2] = pz;
-      arr[o + 3] = nx;
-      arr[o + 4] = ny;
-      arr[o + 5] = nz;
-      px = nx;
-      py = ny;
-      pz = nz;
+      rx = w0 * bpS.x + w1 * cx + w2 * bpD.x;
+      ry = w0 * bpS.y + w1 * cy + w2 * bpD.y;
+      rz = w0 * bpS.z + w1 * cz + w2 * bpD.z;
+    } else {
+      rx = bpS.x + (bpD.x - bpS.x) * t;
+      ry = bpS.y + (bpD.y - bpS.y) * t;
+      rz = bpS.z + (bpD.z - bpS.z) * t;
+    }
+
+    // 전후 위치 u에서의 큐티클 내벽(84%) 안쪽으로 엄격히 수납
+    const bodyLen = Math.max(1e-4, this.bodyMaxX - this.bodyMinX);
+    const u = (rx - this.bodyMinX) / bodyLen;
+    const maxR = this.wormRadiusAtU(u) * 0.84;
+    const r = Math.hypot(ry, rz);
+    if (r > maxR && r > 1e-5) {
+      const scale = maxR / r;
+      ry *= scale;
+      rz *= scale;
+    }
+
+    return out.set(rx, ry, rz);
+  }
+
+  /** 단일 엣지의 휴지 해부학 공간 폴리라인 샘플 (segs + 1개 정점)을 사전 계산해 캐시 */
+  private writeRestEdgeSamples(
+    restArr: Float32Array,
+    edgeSlot: number,
+    edgeIdx: number,
+    bpS: THREE.Vector3,
+    bpD: THREE.Vector3,
+    segs: number,
+    curved: boolean
+  ): void {
+    const ptsPerEdge = segs + 1;
+    const base = edgeSlot * ptsPerEdge * 3;
+    const tmp = this.tempCtrl;
+    for (let s = 0; s <= segs; s++) {
+      const t = s / segs;
+      this.sampleRestEdgePoint(bpS, bpD, edgeIdx, t, curved, tmp);
+      const o = base + s * 3;
+      restArr[o] = tmp.x;
+      restArr[o + 1] = tmp.y;
+      restArr[o + 2] = tmp.z;
     }
   }
 
-  /** 살아있는 3D 유영 및 굴곡 변위를 노드·체형 윤곽·인두·신경삭·신경환·라벨·시냅스 곡선 전체에 동기화 */
+  /** 캐시된 휴지 공간 폴리라인을 현재 3D 굴곡 척추(mapRestToWorld)로 사상해 LineSegments 버퍼 갱신 */
+  private syncEdgeLayer(
+    lines: THREE.LineSegments,
+    restPts: Float32Array,
+    edgeCount: number,
+    segs: number,
+    deformed: boolean
+  ): void {
+    if (edgeCount === 0) return;
+    const posAttr = lines.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const arr = posAttr.array as Float32Array;
+    const ptsPerEdge = segs + 1;
+    const tmp = this.tempVecA;
+
+    for (let k = 0; k < edgeCount; k++) {
+      const rBase = k * ptsPerEdge * 3;
+      const wBase = k * segs * 6;
+
+      let px = restPts[rBase];
+      let py = restPts[rBase + 1];
+      let pz = restPts[rBase + 2];
+      if (deformed) {
+        this.mapRestToWorld(px, py, pz, tmp);
+        px = tmp.x;
+        py = tmp.y;
+        pz = tmp.z;
+      }
+
+      for (let s = 1; s <= segs; s++) {
+        const ro = rBase + s * 3;
+        let nx = restPts[ro];
+        let ny = restPts[ro + 1];
+        let nz = restPts[ro + 2];
+        if (deformed) {
+          this.mapRestToWorld(nx, ny, nz, tmp);
+          nx = tmp.x;
+          ny = tmp.y;
+          nz = tmp.z;
+        }
+        const wo = wBase + (s - 1) * 6;
+        arr[wo] = px;
+        arr[wo + 1] = py;
+        arr[wo + 2] = pz;
+        arr[wo + 3] = nx;
+        arr[wo + 4] = ny;
+        arr[wo + 5] = nz;
+        px = nx;
+        py = ny;
+        pz = nz;
+      }
+    }
+    posAttr.needsUpdate = true;
+  }
+
+  /** 살아있는 3D 유영 및 굴곡 변위를 노드·체형 윤곽·인두·신경삭·신경환·라벨·체내 시냅스 곡선 전체에 동기화 */
   private applyBodyDeformation(dtSec: number): void {
     const deformed = this.updateLivingLocomotion(dtSec);
     if (!deformed && !this.wasDeformed) return;
@@ -1719,24 +1917,11 @@ export class ConnectomeScene {
       }
     }
 
-    // 3. 시냅스 곡선 축삭 버텍스 갱신
+    // 3. 체내 라우팅된 시냅스 축삭 버텍스를 3D 굴곡 척추로 고속 사상 (O(V), 외피 이탈 0%)
     const segs = this.currentEdgeSegments;
-    const syncLines = (lines: THREE.LineSegments, edgeIndices: number[]) => {
-      if (edgeIndices.length === 0) return;
-      const posAttr = lines.geometry.getAttribute("position") as THREE.BufferAttribute;
-      const arr = posAttr.array as Float32Array;
-      for (let k = 0; k < edgeIndices.length; k++) {
-        const eIdx = edgeIndices[k];
-        const e = this.dataset.edges[eIdx];
-        const sp = this.nodePositions[this.simulator.indexById.get(e.source)!];
-        const dp = this.nodePositions[this.simulator.indexById.get(e.target)!];
-        this.writeEdgeGeometry(arr, k, eIdx, sp, dp, segs);
-      }
-      posAttr.needsUpdate = true;
-    };
-    syncLines(this.chemicalLines, this.chemicalEdgeIndices);
-    syncLines(this.electricalLines, this.electricalEdgeIndices);
-    syncLines(this.nmjLines, this.nmjEdgeIndices);
+    this.syncEdgeLayer(this.chemicalLines, this.chemicalRestPos, this.chemicalEdgeIndices.length, segs, deformed);
+    this.syncEdgeLayer(this.electricalLines, this.electricalRestPos, this.electricalEdgeIndices.length, segs, deformed);
+    this.syncEdgeLayer(this.nmjLines, this.nmjRestPos, this.nmjEdgeIndices.length, segs, deformed);
 
     if (this.pathNodeIndices.length >= 2) {
       this.syncPathGeometry();
@@ -1772,17 +1957,54 @@ export class ConnectomeScene {
   }
 
   private syncPathGeometry(): void {
-    const pts = new Float32Array(this.pathNodeIndices.length * 3);
-    const vecs: THREE.Vector3[] = [];
-    for (let i = 0; i < this.pathNodeIndices.length; i++) {
+    const n = this.pathNodeIndices.length;
+    const markerPts = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
       const p = this.nodePositions[this.pathNodeIndices[i]];
-      pts[i * 3] = p.x;
-      pts[i * 3 + 1] = p.y;
-      pts[i * 3 + 2] = p.z;
-      vecs.push(p.clone());
+      markerPts[i * 3] = p.x;
+      markerPts[i * 3 + 1] = p.y;
+      markerPts[i * 3 + 2] = p.z;
     }
-    this.pathLineGeo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
-    this.pathMarkersGeo.setAttribute("position", new THREE.BufferAttribute(pts.slice(), 3));
+    this.pathMarkersGeo.setAttribute("position", new THREE.BufferAttribute(markerPts, 3));
+
+    // 각 최단경로 구간도 휴지 해부학 공간에서 체내 클램핑 세분화 후 3D 척추로 사상
+    const subSteps = 8;
+    const vecs: THREE.Vector3[] = [];
+    const bodyLen = Math.max(1e-4, this.bodyMaxX - this.bodyMinX);
+    for (let i = 0; i < n - 1; i++) {
+      const bpS = this.basePositions[this.pathNodeIndices[i]];
+      const bpD = this.basePositions[this.pathNodeIndices[i + 1]];
+      const startStep = i === 0 ? 0 : 1;
+      for (let s = startStep; s <= subSteps; s++) {
+        const t = s / subSteps;
+        let rx = bpS.x + (bpD.x - bpS.x) * t;
+        let ry = bpS.y + (bpD.y - bpS.y) * t;
+        let rz = bpS.z + (bpD.z - bpS.z) * t;
+        if (s > 0 && s < subSteps) {
+          const u = (rx - this.bodyMinX) / bodyLen;
+          const maxR = this.wormRadiusAtU(u) * 0.84;
+          const r = Math.hypot(ry, rz);
+          if (r > maxR && r > 1e-5) {
+            const scale = maxR / r;
+            ry *= scale;
+            rz *= scale;
+          }
+        }
+        const wp = new THREE.Vector3(rx, ry, rz);
+        if (this.wasDeformed) {
+          this.mapRestToWorld(rx, ry, rz, wp);
+        }
+        vecs.push(wp);
+      }
+    }
+
+    const linePts = new Float32Array(vecs.length * 3);
+    for (let i = 0; i < vecs.length; i++) {
+      linePts[i * 3] = vecs[i].x;
+      linePts[i * 3 + 1] = vecs[i].y;
+      linePts[i * 3 + 2] = vecs[i].z;
+    }
+    this.pathLineGeo.setAttribute("position", new THREE.BufferAttribute(linePts, 3));
 
     if (this.pathTubeMesh) {
       this.scene.remove(this.pathTubeMesh);
@@ -1791,7 +2013,7 @@ export class ConnectomeScene {
     }
     if (vecs.length >= 2) {
       const curve = new THREE.CatmullRomCurve3(vecs, false, "catmullrom", 0.15);
-      const tubularSegments = Math.max(16, (vecs.length - 1) * 14);
+      const tubularSegments = Math.max(24, (vecs.length - 1) * 2);
       const tubeGeo = new THREE.TubeGeometry(curve, tubularSegments, 0.24, 8, false);
       this.pathTubeMesh = new THREE.Mesh(tubeGeo, this.pathTubeMat);
       this.pathTubeMesh.renderOrder = 9;
@@ -1799,7 +2021,7 @@ export class ConnectomeScene {
     }
   }
 
-  /** 시냅스 타입별 곡선(또는 직선) LineSegments 버퍼 생성 */
+  /** 시냅스 타입별 체내 라우팅 LineSegments 버퍼 및 휴지 공간 폴리라인 캐시 생성 */
   public buildEdgeLayers(): void {
     if (this.chemicalLines) {
       this.scene.remove(this.chemicalLines);
@@ -1817,9 +2039,10 @@ export class ConnectomeScene {
     this.chemicalEdgeIndices = [];
     this.electricalEdgeIndices = [];
     this.nmjEdgeIndices = [];
-    this.currentEdgeSegments = this.visibility.curvedEdges ? 6 : 1;
+    // 직선/곡선 모드 모두 체내 척추 굴곡을 정밀 추적하도록 10분할 폴리라인 유지
+    this.currentEdgeSegments = 10;
 
-    const { minWeight, visibleRoles } = this.visibility;
+    const { minWeight, visibleRoles, curvedEdges } = this.visibility;
     const focusMode = this.selectedNodeIdx !== null;
 
     for (let i = 0; i < this.dataset.edges.length; i++) {
@@ -1856,17 +2079,30 @@ export class ConnectomeScene {
     }
 
     const segs = this.currentEdgeSegments;
-    const createLineLayer = (edgeIndices: number[], opacity: number): THREE.LineSegments => {
-      const floatCount = edgeIndices.length * segs * 6;
-      const positions = new Float32Array(floatCount);
-      const colors = new Float32Array(floatCount);
+    const createLineLayer = (
+      edgeIndices: number[],
+      opacity: number
+    ): { lines: THREE.LineSegments; restPts: Float32Array } => {
+      const restPts = new Float32Array(edgeIndices.length * (segs + 1) * 3);
       for (let k = 0; k < edgeIndices.length; k++) {
         const eIdx = edgeIndices[k];
         const e = this.dataset.edges[eIdx];
         const sIdx = this.simulator.indexById.get(e.source)!;
         const dIdx = this.simulator.indexById.get(e.target)!;
-        this.writeEdgeGeometry(positions, k, eIdx, this.nodePositions[sIdx], this.nodePositions[dIdx], segs);
+        this.writeRestEdgeSamples(
+          restPts,
+          k,
+          eIdx,
+          this.basePositions[sIdx],
+          this.basePositions[dIdx],
+          segs,
+          curvedEdges
+        );
       }
+
+      const floatCount = edgeIndices.length * segs * 6;
+      const positions = new Float32Array(floatCount);
+      const colors = new Float32Array(floatCount);
       const geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
       geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
@@ -1877,12 +2113,22 @@ export class ConnectomeScene {
         blending: THREE.AdditiveBlending,
         depthWrite: false,
       });
-      return new THREE.LineSegments(geo, mat);
+      const lines = new THREE.LineSegments(geo, mat);
+      this.syncEdgeLayer(lines, restPts, edgeIndices.length, segs, this.wasDeformed);
+      return { lines, restPts };
     };
 
-    this.chemicalLines = createLineLayer(this.chemicalEdgeIndices, 0.56);
-    this.electricalLines = createLineLayer(this.electricalEdgeIndices, 0.52);
-    this.nmjLines = createLineLayer(this.nmjEdgeIndices, 0.44);
+    const chem = createLineLayer(this.chemicalEdgeIndices, 0.56);
+    this.chemicalLines = chem.lines;
+    this.chemicalRestPos = chem.restPts;
+
+    const elec = createLineLayer(this.electricalEdgeIndices, 0.52);
+    this.electricalLines = elec.lines;
+    this.electricalRestPos = elec.restPts;
+
+    const nmj = createLineLayer(this.nmjEdgeIndices, 0.44);
+    this.nmjLines = nmj.lines;
+    this.nmjRestPos = nmj.restPts;
 
     this.chemicalLines.visible = this.visibility.showChemical;
     this.electricalLines.visible = this.visibility.showElectrical;
@@ -2218,8 +2464,8 @@ export class ConnectomeScene {
             edgeIdx: eIdx,
             t: 0,
             speed: 1.2 + flow * 1.6,
-            srcPos: this.nodePositions[srcIdx],
-            dstPos: this.nodePositions[dstIdx],
+            srcIdx,
+            dstIdx,
             isInhibitory: this.simulator.getEffectivePolarity(e) === "inhibitory",
             isElectrical: e.type === "electrical",
           });
@@ -2228,15 +2474,14 @@ export class ConnectomeScene {
       }
     }
 
-    // 3. 버퍼 기록 (곡선 축삭을 정확히 따라가는 유성형 3단 트레일 + HDR 발광)
+    // 3. 버퍼 기록 (체내 굴곡 축삭을 정확히 따라가는 유성형 3단 트레일 + HDR 발광)
     const steps = this.pulseTrailSteps;
     const curved = this.visibility.curvedEdges;
     let vertIdx = 0;
     for (let i = 0; i < this.pulses.length; i++) {
       const p = this.pulses[i];
-      const sp = p.srcPos;
-      const dp = p.dstPos;
-      const ctrl = curved ? this.computeEdgeControlPoint(sp, dp, p.edgeIdx, this.tempCtrl) : null;
+      const bpS = this.basePositions[p.srcIdx];
+      const bpD = this.basePositions[p.dstIdx];
 
       let br: number;
       let bg: number;
@@ -2261,20 +2506,15 @@ export class ConnectomeScene {
         const falloff = s === 0 ? 1.0 : s === 1 ? 0.52 : 0.24;
         const gain = env * falloff;
 
+        const restPt = this.sampleRestEdgePoint(bpS, bpD, p.edgeIdx, ts, curved, this.tempCtrl);
+        const worldPt = this.wasDeformed
+          ? this.mapRestToWorld(restPt.x, restPt.y, restPt.z, this.tempVecA)
+          : restPt;
+
         const o = vertIdx * 3;
-        if (ctrl) {
-          const it = 1 - ts;
-          const w0 = it * it;
-          const w1 = 2 * it * ts;
-          const w2 = ts * ts;
-          this.pulsePositions[o] = w0 * sp.x + w1 * ctrl.x + w2 * dp.x;
-          this.pulsePositions[o + 1] = w0 * sp.y + w1 * ctrl.y + w2 * dp.y;
-          this.pulsePositions[o + 2] = w0 * sp.z + w1 * ctrl.z + w2 * dp.z;
-        } else {
-          this.pulsePositions[o] = sp.x + (dp.x - sp.x) * ts;
-          this.pulsePositions[o + 1] = sp.y + (dp.y - sp.y) * ts;
-          this.pulsePositions[o + 2] = sp.z + (dp.z - sp.z) * ts;
-        }
+        this.pulsePositions[o] = worldPt.x;
+        this.pulsePositions[o + 1] = worldPt.y;
+        this.pulsePositions[o + 2] = worldPt.z;
 
         this.pulseColors[o] = br * gain;
         this.pulseColors[o + 1] = bg * gain;
@@ -2452,6 +2692,9 @@ export class ConnectomeScene {
       this.cuticleUniforms.uCoreColor.value.set("#1e0b36");
       this.stageUniforms.uGridColor.value.set("#a855f7");
       this.stageUniforms.uOpacity.value = 0.25;
+      this.chamberWallUniforms.uColor.value.set("#a855f7");
+      for (const m of this.chamberRimMats) m.color.set("#c084fc");
+      this.wormLight.color.set("#f5d0fe");
       this.hemiLight.color.set("#e9d5ff");
       this.rimLight.color.set("#f43f5e");
       this.bloomPass.strength = 0.78;
@@ -2468,6 +2711,9 @@ export class ConnectomeScene {
       this.cuticleUniforms.uCoreColor.value.set("#122b4a");
       this.stageUniforms.uGridColor.value.set("#94a3b8");
       this.stageUniforms.uOpacity.value = 0.26;
+      this.chamberWallUniforms.uColor.value.set("#94a3b8");
+      for (const m of this.chamberRimMats) m.color.set("#bae6fd");
+      this.wormLight.color.set("#f0f9ff");
       this.hemiLight.color.set("#e0f2fe");
       this.rimLight.color.set("#38bdf8");
       this.bloomPass.strength = 0.3;
@@ -2484,6 +2730,9 @@ export class ConnectomeScene {
     this.cuticleUniforms.uCoreColor.value.set("#0c2444");
     this.stageUniforms.uGridColor.value.set("#38bdf8");
     this.stageUniforms.uOpacity.value = 0.22;
+    this.chamberWallUniforms.uColor.value.set("#38bdf8");
+    for (const m of this.chamberRimMats) m.color.set("#38bdf8");
+    this.wormLight.color.set("#e0f2fe");
     this.hemiLight.color.set("#bae6fd");
     this.rimLight.color.set("#818cf8");
     this.bloomPass.strength = 0.55;
@@ -2494,7 +2743,7 @@ export class ConnectomeScene {
   public applyVisibility(): void {
     this.bodyGroup.visible = this.visibility.showBody;
     this.labelGroup.visible = this.visibility.showLabels;
-    this.stageMesh.visible = this.visibility.showBody;
+    this.habitatGroup.visible = this.visibility.showBody;
     this.swimTrailLine.visible = this.visibility.freeRoam && this.visibility.showBody;
     this.muscleMesh.visible = this.visibility.showMuscles;
     this.buildEdgeLayers();
@@ -2626,6 +2875,9 @@ export class ConnectomeScene {
     for (const w of this.stimulusWaves) {
       this.scene.remove(w.mesh);
       w.mat.dispose();
+    }
+    for (const m of this.chamberRimMats) {
+      m.dispose();
     }
     this.trailGeo.dispose();
     (this.swimTrailLine.material as THREE.Material).dispose();
