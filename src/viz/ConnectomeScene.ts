@@ -202,6 +202,8 @@ export class ConnectomeScene {
   private bodyShellRestPos!: Float32Array;
   private pharynxGeo!: THREE.BufferGeometry;
   private pharynxRestPos!: Float32Array;
+  private pharynxStartX = -80;
+  private pharynxLen = 20;
   private bodyAxisGeo!: THREE.BufferGeometry;
   private bodyAxisRestPos!: Float32Array;
   private dorsalCordGeo!: THREE.BufferGeometry;
@@ -209,8 +211,8 @@ export class ConnectomeScene {
   private ventralCordGeo!: THREE.BufferGeometry;
   private ventralCordRestPos!: Float32Array;
   private nerveRingMesh!: THREE.Mesh;
-  private nerveRingRestX = -50;
-  private nerveRingRestY = 5.5;
+  private nerveRingRestX = -68;
+  private nerveRingRestY = 0;
   private wasDeformed = false;
 
   // 최단 시냅스 경로 3D 하이라이트 오버레이
@@ -234,6 +236,7 @@ export class ConnectomeScene {
   private chemicalEdgeIndices: number[] = [];
   private electricalEdgeIndices: number[] = [];
   private nmjEdgeIndices: number[] = [];
+  private readonly pharyngealEdgeMask: Uint8Array;
 
   // 신호 펄스 파티클 풀 (각 펄스당 헤드 + 2개 꼬리 스파크로 유성형 전파 표현)
   private readonly maxPulses = 900;
@@ -552,7 +555,21 @@ export class ConnectomeScene {
 
     this.waveGeo = new THREE.RingGeometry(0.86, 1.05, 48);
 
-    // 5. 시냅스 곡선 축삭 세그먼트 초기화
+    // 5. 인두 내부 시냅스 마스크 사전 계산 + 시냅스 곡선 축삭 세그먼트 초기화
+    this.pharyngealEdgeMask = new Uint8Array(dataset.edges.length);
+    for (let i = 0; i < dataset.edges.length; i++) {
+      const e = dataset.edges[i];
+      const sIdx = simulator.indexById.get(e.source);
+      const dIdx = simulator.indexById.get(e.target);
+      if (
+        sIdx !== undefined &&
+        dIdx !== undefined &&
+        dataset.nodes[sIdx].system === "pharyngeal" &&
+        dataset.nodes[dIdx].system === "pharyngeal"
+      ) {
+        this.pharyngealEdgeMask[i] = 1;
+      }
+    }
     this.buildEdgeLayers();
 
     // 6. 실시간 신호 펄스 파티클 레이어 (부드러운 원형 발광 스프라이트 + 트레일)
@@ -956,23 +973,38 @@ export class ConnectomeScene {
     const cu = Math.max(0, Math.min(1, u));
     const taperHead = Math.pow(Math.sin(Math.min(1, cu * 4.5) * (Math.PI / 2)), 0.65);
     const taperTail = Math.pow(Math.sin(Math.min(1, (1 - cu) * 3.8) * (Math.PI / 2)), 0.8);
-    return Math.max(0.35, 14.5 * taperHead * taperTail);
+    return Math.max(0.35, 10.5 * taperHead * taperTail);
+  }
+
+  /** 인두 전후 위치 rx에서의 이중 구근(전방 corpus/metacorpus + 좁은 isthmus + 후방 terminal bulb) 반경 */
+  private pharynxRadiusAtX(rx: number): number {
+    const u = Math.max(0, Math.min(1, (rx - this.pharynxStartX) / Math.max(1e-4, this.pharynxLen)));
+    const bulb1 = 2.1 * Math.exp(-Math.pow((u - 0.28) / 0.19, 2));
+    const bulb2 = 2.2 * Math.exp(-Math.pow((u - 0.78) / 0.15, 2));
+    const tube = 1.05 * Math.pow(Math.sin(u * Math.PI), 0.55);
+    return Math.max(0.25, tube + bulb1 + bulb2);
   }
 
   /** 선충의 실제 전후/반경 비율을 반영한 반투명 Fresnel 큐티클 외피 + 인두 + 등/배 신경삭 + 해부학 라벨 */
   private buildWormBodyContour(): THREE.Group {
     const group = new THREE.Group();
 
-    // 실제 뉴런 좌표 X 범위(전후축) 계산
+    // 실제 뉴런 및 인두 뉴런 좌표 X 범위(전후축) 계산
     let minX = Infinity;
     let maxX = -Infinity;
+    let phMinX = Infinity;
+    let phMaxX = -Infinity;
     for (const idx of this.neuronIndices) {
       const p = this.nodePositions[idx];
       if (p.x < minX) minX = p.x;
       if (p.x > maxX) maxX = p.x;
+      if (this.dataset.nodes[idx].system === "pharyngeal") {
+        if (p.x < phMinX) phMinX = p.x;
+        if (p.x > phMaxX) phMaxX = p.x;
+      }
     }
 
-    const headX = minX - 10;
+    const headX = minX - 8;
     const tailX = maxX + 10;
     this.bodyMinX = headX;
     this.bodyMaxX = tailX;
@@ -1050,22 +1082,20 @@ export class ConnectomeScene {
     const wireMesh = new THREE.Mesh(shellGeo, wireMat);
     group.add(wireMesh);
 
-    // 3) 인두(Pharynx) 이중 구근 해부학 실루엣 (전방 corpus + 좁은 isthmus + terminal bulb)
-    const phStart = minX - 2;
-    const phLen = 25;
+    // 3) 인두(Pharynx) 이중 구근 해부학 실루엣 — 실제 20개 인두 뉴런의 전후 구간에 중심축(Y=0, Z=0) 정합
+    const phStart = Number.isFinite(phMinX) ? phMinX - 3.2 : minX - 3.2;
+    const phEnd = Number.isFinite(phMaxX) ? phMaxX + 3.4 : phStart + 21;
+    const phLen = Math.max(12, phEnd - phStart);
+    this.pharynxStartX = phStart;
+    this.pharynxLen = phLen;
     const phPts: THREE.Vector2[] = [];
-    for (let i = 0; i <= 32; i++) {
-      const u = i / 32;
+    for (let i = 0; i <= 40; i++) {
+      const u = i / 40;
       const yPos = phStart + u * phLen;
-      const bulb1 = 2.9 * Math.exp(-Math.pow((u - 0.32) / 0.18, 2));
-      const bulb2 = 4.2 * Math.exp(-Math.pow((u - 0.82) / 0.13, 2));
-      const tube = 1.6 * Math.sin(u * Math.PI);
-      const r = Math.max(0.25, tube + bulb1 + bulb2);
-      phPts.push(new THREE.Vector2(r, yPos));
+      phPts.push(new THREE.Vector2(this.pharynxRadiusAtX(yPos), yPos));
     }
-    const phGeo = new THREE.LatheGeometry(phPts, 24);
+    const phGeo = new THREE.LatheGeometry(phPts, 28);
     phGeo.rotateZ(-Math.PI / 2);
-    phGeo.translate(0, 4.2, 0);
     phGeo.computeVertexNormals();
     this.pharynxGeo = phGeo;
     this.pharynxRestPos = new Float32Array((phGeo.getAttribute("position") as THREE.BufferAttribute).array);
@@ -1154,18 +1184,19 @@ export class ConnectomeScene {
       )
     );
 
-    // 5) 신경환(Nerve Ring) 발광 토러스 (머리쪽 anterior 구간)
-    const ringGeo = new THREE.TorusGeometry(10.5, 0.14, 14, 64);
+    // 5) 신경환(Nerve Ring) 발광 토러스 — 인두 협부(isthmus) 외곽을 감싸며 큐티클 내부에 수납
+    const ringGeo = new THREE.TorusGeometry(4.6, 0.12, 14, 64);
     ringGeo.rotateY(Math.PI / 2);
     const ringMat = new THREE.MeshBasicMaterial({
       color: "#f59e0b",
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.32,
       blending: THREE.AdditiveBlending,
       depthWrite: false,
     });
     const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-    this.nerveRingRestX = minX + 12;
+    this.nerveRingRestX = phStart + phLen * 0.54;
+    this.nerveRingRestY = 0;
     ringMesh.position.set(this.nerveRingRestX, this.nerveRingRestY, 0);
     this.nerveRingMesh = ringMesh;
     group.add(ringMesh);
@@ -1180,9 +1211,9 @@ export class ConnectomeScene {
       x: number;
       y: number;
     }> = [
-      { key: "anterior", text: "ANTERIOR", sub: defaultLabels.anteriorSub, color: "#38bdf8", x: headX + 4, y: 18.5 },
-      { key: "nerveRing", text: "NERVE RING", sub: defaultLabels.nerveRingSub, color: "#f59e0b", x: minX + 12, y: -17.5 },
-      { key: "posterior", text: "POSTERIOR", sub: defaultLabels.posteriorSub, color: "#10b981", x: tailX - 8, y: 17.0 },
+      { key: "anterior", text: "ANTERIOR", sub: defaultLabels.anteriorSub, color: "#38bdf8", x: headX + 4, y: 14.5 },
+      { key: "nerveRing", text: "NERVE RING", sub: defaultLabels.nerveRingSub, color: "#f59e0b", x: this.nerveRingRestX, y: -14.0 },
+      { key: "posterior", text: "POSTERIOR", sub: defaultLabels.posteriorSub, color: "#10b981", x: tailX - 8, y: 13.5 },
     ];
     for (const spec of labelSpecs) {
       const sprite = this.createLabelSprite(spec.text, spec.sub, spec.color);
@@ -1762,10 +1793,13 @@ export class ConnectomeScene {
       rz = bpS.z + (bpD.z - bpS.z) * t;
     }
 
-    // 전후 위치 u에서의 큐티클 내벽(84%) 안쪽으로 엄격히 수납
+    // 전후 위치 u에서의 큐티클 내벽(84%) 안쪽으로 엄격히 수납 (+ 인두 내부 시냅스는 인두 벽 86% 내로 라우팅)
     const bodyLen = Math.max(1e-4, this.bodyMaxX - this.bodyMinX);
     const u = (rx - this.bodyMinX) / bodyLen;
-    const maxR = this.wormRadiusAtU(u) * 0.84;
+    let maxR = this.wormRadiusAtU(u) * 0.84;
+    if (this.pharyngealEdgeMask[edgeIdx] === 1) {
+      maxR = Math.min(maxR, this.pharynxRadiusAtX(rx) * 0.86);
+    }
     const r = Math.hypot(ry, rz);
     if (r > maxR && r > 1e-5) {
       const scale = maxR / r;
