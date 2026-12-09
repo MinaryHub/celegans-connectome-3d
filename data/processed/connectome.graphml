@@ -18,9 +18,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-57.7</data>
-      <data key="n_y">7.035</data>
-      <data key="n_z">1.89</data>
+      <data key="n_x">-61.202</data>
+      <data key="n_y">-0.427</data>
+      <data key="n_z">2.112</data>
     </node>
     <node id="ADAR">
       <data key="n_kind">neuron</data>
@@ -28,9 +28,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-57.7</data>
-      <data key="n_y">7.035</data>
-      <data key="n_z">-2.42</data>
+      <data key="n_x">-61.202</data>
+      <data key="n_y">-0.427</data>
+      <data key="n_z">-2.198</data>
     </node>
     <node id="ADEL">
       <data key="n_kind">neuron</data>
@@ -38,9 +38,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-58.325</data>
-      <data key="n_y">7.315</data>
-      <data key="n_z">2.36</data>
+      <data key="n_x">-61.902</data>
+      <data key="n_y">-0.391</data>
+      <data key="n_z">2.582</data>
     </node>
     <node id="ADER">
       <data key="n_kind">neuron</data>
@@ -48,9 +48,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-58.325</data>
-      <data key="n_y">7.315</data>
-      <data key="n_z">-2.9</data>
+      <data key="n_x">-61.902</data>
+      <data key="n_y">-0.391</data>
+      <data key="n_z">-2.678</data>
     </node>
     <node id="ADFL">
       <data key="n_kind">neuron</data>
@@ -58,9 +58,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">-63.43</data>
-      <data key="n_y">9.145</data>
-      <data key="n_z">0.905</data>
+      <data key="n_x">-67.337</data>
+      <data key="n_y">-0.181</data>
+      <data key="n_z">1.127</data>
     </node>
     <node id="ADFR">
       <data key="n_kind">neuron</data>
@@ -68,9 +68,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">-63.43</data>
-      <data key="n_y">9.145</data>
-      <data key="n_z">-1.44</data>
+      <data key="n_x">-67.337</data>
+      <data key="n_y">-0.181</data>
+      <data key="n_z">-1.218</data>
     </node>
     <node id="ADLL">
       <data key="n_kind">neuron</data>
@@ -78,9 +78,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.0</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">0.7</data>
+      <data key="n_x">-67.297</data>
+      <data key="n_y">1.083</data>
+      <data key="n_z">0.922</data>
     </node>
     <node id="ADLR">
       <data key="n_kind">neuron</data>
@@ -88,9 +88,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.0</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">-1.23</data>
+      <data key="n_x">-67.297</data>
+      <data key="n_y">1.083</data>
+      <data key="n_z">-1.008</data>
     </node>
     <node id="AFDL">
       <data key="n_kind">neuron</data>
@@ -98,9 +98,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.525</data>
-      <data key="n_y">9.525</data>
-      <data key="n_z">1.06</data>
+      <data key="n_x">-67.545</data>
+      <data key="n_y">0.15</data>
+      <data key="n_z">1.282</data>
     </node>
     <node id="AFDR">
       <data key="n_kind">neuron</data>
@@ -108,9 +108,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.525</data>
-      <data key="n_y">9.525</data>
-      <data key="n_z">-1.59</data>
+      <data key="n_x">-67.545</data>
+      <data key="n_y">0.15</data>
+      <data key="n_z">-1.368</data>
     </node>
     <node id="AIAL">
       <data key="n_kind">neuron</data>
@@ -118,9 +118,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.68</data>
-      <data key="n_y">7.935</data>
-      <data key="n_z">0.32</data>
+      <data key="n_x">-66.27</data>
+      <data key="n_y">-1.111</data>
+      <data key="n_z">0.542</data>
     </node>
     <node id="AIAR">
       <data key="n_kind">neuron</data>
@@ -128,9 +128,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.68</data>
-      <data key="n_y">7.935</data>
-      <data key="n_z">-0.86</data>
+      <data key="n_x">-66.27</data>
+      <data key="n_y">-1.111</data>
+      <data key="n_z">-0.638</data>
     </node>
     <node id="AIBL">
       <data key="n_kind">neuron</data>
@@ -138,9 +138,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.09</data>
-      <data key="n_y">8.225</data>
-      <data key="n_z">0.7</data>
+      <data key="n_x">-66.738</data>
+      <data key="n_y">-0.955</data>
+      <data key="n_z">0.922</data>
     </node>
     <node id="AIBR">
       <data key="n_kind">neuron</data>
@@ -148,9 +148,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.09</data>
-      <data key="n_y">8.225</data>
-      <data key="n_z">-1.22</data>
+      <data key="n_x">-66.738</data>
+      <data key="n_y">-0.955</data>
+      <data key="n_z">-0.998</data>
     </node>
     <node id="AIML">
       <data key="n_kind">neuron</data>
@@ -158,9 +158,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">-60.54</data>
-      <data key="n_y">6.505</data>
-      <data key="n_z">2.01</data>
+      <data key="n_x">-63.794</data>
+      <data key="n_y">-1.868</data>
+      <data key="n_z">2.232</data>
     </node>
     <node id="AIMR">
       <data key="n_kind">neuron</data>
@@ -168,9 +168,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">-60.54</data>
-      <data key="n_y">6.505</data>
-      <data key="n_z">-2.54</data>
+      <data key="n_x">-63.794</data>
+      <data key="n_y">-1.868</data>
+      <data key="n_z">-2.318</data>
     </node>
     <node id="AINL">
       <data key="n_kind">neuron</data>
@@ -178,9 +178,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.758</data>
-      <data key="n_y">8.697</data>
-      <data key="n_z">-0.13</data>
+      <data key="n_x">-67.51</data>
+      <data key="n_y">-0.709</data>
+      <data key="n_z">0.092</data>
     </node>
     <node id="AINR">
       <data key="n_kind">neuron</data>
@@ -188,9 +188,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.758</data>
-      <data key="n_y">8.697</data>
-      <data key="n_z">-0.453</data>
+      <data key="n_x">-67.51</data>
+      <data key="n_y">-0.709</data>
+      <data key="n_z">-0.231</data>
     </node>
     <node id="AIYL">
       <data key="n_kind">neuron</data>
@@ -198,9 +198,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.35</data>
-      <data key="n_y">6.615</data>
-      <data key="n_z">1.65</data>
+      <data key="n_x">-63.645</data>
+      <data key="n_y">-1.706</data>
+      <data key="n_z">1.872</data>
     </node>
     <node id="AIYR">
       <data key="n_kind">neuron</data>
@@ -208,9 +208,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.35</data>
-      <data key="n_y">6.615</data>
-      <data key="n_z">-2.18</data>
+      <data key="n_x">-63.645</data>
+      <data key="n_y">-1.706</data>
+      <data key="n_z">-1.958</data>
     </node>
     <node id="AIZL">
       <data key="n_kind">neuron</data>
@@ -218,9 +218,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-61.6</data>
-      <data key="n_y">8.315</data>
-      <data key="n_z">1.28</data>
+      <data key="n_x">-65.352</data>
+      <data key="n_y">-0.437</data>
+      <data key="n_z">1.502</data>
     </node>
     <node id="AIZR">
       <data key="n_kind">neuron</data>
@@ -228,9 +228,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-61.6</data>
-      <data key="n_y">8.315</data>
-      <data key="n_z">-1.83</data>
+      <data key="n_x">-65.352</data>
+      <data key="n_y">-0.437</data>
+      <data key="n_z">-1.608</data>
     </node>
     <node id="ALA">
       <data key="n_kind">neuron</data>
@@ -238,9 +238,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-64.05</data>
-      <data key="n_y">10.995</data>
-      <data key="n_z">-0.11</data>
+      <data key="n_x">-68.526</data>
+      <data key="n_y">1.373</data>
+      <data key="n_z">0.112</data>
     </node>
     <node id="ALML">
       <data key="n_kind">neuron</data>
@@ -248,9 +248,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-22.0</data>
-      <data key="n_y">-6.605</data>
-      <data key="n_z">4.695</data>
+      <data key="n_x">-21.815</data>
+      <data key="n_y">0.931</data>
+      <data key="n_z">4.917</data>
     </node>
     <node id="ALMR">
       <data key="n_kind">neuron</data>
@@ -258,9 +258,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-22.0</data>
-      <data key="n_y">-6.605</data>
-      <data key="n_z">-4.67</data>
+      <data key="n_x">-21.815</data>
+      <data key="n_y">0.931</data>
+      <data key="n_z">-4.448</data>
     </node>
     <node id="ALNL">
       <data key="n_kind">neuron</data>
@@ -268,9 +268,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">71.49</data>
-      <data key="n_y">3.3</data>
-      <data key="n_z">0.225</data>
+      <data key="n_x">76.25</data>
+      <data key="n_y">0.863</data>
+      <data key="n_z">0.447</data>
     </node>
     <node id="ALNR">
       <data key="n_kind">neuron</data>
@@ -278,9 +278,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">71.49</data>
-      <data key="n_y">3.3</data>
-      <data key="n_z">-0.425</data>
+      <data key="n_x">76.25</data>
+      <data key="n_y">0.863</data>
+      <data key="n_z">-0.203</data>
     </node>
     <node id="AQR">
       <data key="n_kind">neuron</data>
@@ -288,9 +288,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-58.46</data>
-      <data key="n_y">7.615</data>
-      <data key="n_z">-2.8</data>
+      <data key="n_x">-62.131</data>
+      <data key="n_y">-0.155</data>
+      <data key="n_z">-2.578</data>
     </node>
     <node id="AS1">
       <data key="n_kind">neuron</data>
@@ -298,9 +298,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-55.658</data>
-      <data key="n_y">1.773</data>
-      <data key="n_z">0.105</data>
+      <data key="n_x">-56.672</data>
+      <data key="n_y">-4.245</data>
+      <data key="n_z">0.327</data>
     </node>
     <node id="AS10">
       <data key="n_kind">neuron</data>
@@ -308,9 +308,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">45.8</data>
-      <data key="n_y">-3.975</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">50.074</data>
+      <data key="n_y">-4.471</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="AS11">
       <data key="n_kind">neuron</data>
@@ -318,9 +318,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">53.29</data>
-      <data key="n_y">-4.4</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">57.296</data>
+      <data key="n_y">-3.975</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="AS2">
       <data key="n_kind">neuron</data>
@@ -328,9 +328,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-50.625</data>
-      <data key="n_y">-1.72</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">-50.354</data>
+      <data key="n_y">-4.457</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="AS3">
       <data key="n_kind">neuron</data>
@@ -338,9 +338,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-40.13</data>
-      <data key="n_y">-8.305</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">-38.531</data>
+      <data key="n_y">-4.724</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="AS4">
       <data key="n_kind">neuron</data>
@@ -348,9 +348,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-27.89</data>
-      <data key="n_y">-12.25</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">-27.429</data>
+      <data key="n_y">-4.757</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="AS5">
       <data key="n_kind">neuron</data>
@@ -358,9 +358,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-10.6</data>
-      <data key="n_y">-9.68</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">-12.088</data>
+      <data key="n_y">-4.745</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="AS6">
       <data key="n_kind">neuron</data>
@@ -368,9 +368,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-4.2</data>
-      <data key="n_y">-6.025</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">-5.279</data>
+      <data key="n_y">-4.487</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="AS7">
       <data key="n_kind">neuron</data>
@@ -378,9 +378,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">14.13</data>
-      <data key="n_y">1.615</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">16.831</data>
+      <data key="n_y">-4.341</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="AS8">
       <data key="n_kind">neuron</data>
@@ -388,9 +388,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">26.52</data>
-      <data key="n_y">0.47</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">30.612</data>
+      <data key="n_y">-4.481</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="AS9">
       <data key="n_kind">neuron</data>
@@ -398,9 +398,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">35.935</data>
-      <data key="n_y">-2.075</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">40.469</data>
+      <data key="n_y">-4.553</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="ASEL">
       <data key="n_kind">neuron</data>
@@ -408,9 +408,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.585</data>
-      <data key="n_y">8.835</data>
-      <data key="n_z">0.985</data>
+      <data key="n_x">-66.442</data>
+      <data key="n_y">-0.222</data>
+      <data key="n_z">1.207</data>
     </node>
     <node id="ASER">
       <data key="n_kind">neuron</data>
@@ -418,9 +418,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.585</data>
-      <data key="n_y">8.835</data>
-      <data key="n_z">-1.515</data>
+      <data key="n_x">-66.442</data>
+      <data key="n_y">-0.222</data>
+      <data key="n_z">-1.293</data>
     </node>
     <node id="ASGL">
       <data key="n_kind">neuron</data>
@@ -428,9 +428,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">-62.92</data>
-      <data key="n_y">9.91</data>
-      <data key="n_z">0.9</data>
+      <data key="n_x">-67.082</data>
+      <data key="n_y">0.704</data>
+      <data key="n_z">1.122</data>
     </node>
     <node id="ASGR">
       <data key="n_kind">neuron</data>
@@ -438,9 +438,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">-62.92</data>
-      <data key="n_y">9.91</data>
-      <data key="n_z">-1.44</data>
+      <data key="n_x">-67.082</data>
+      <data key="n_y">0.704</data>
+      <data key="n_z">-1.218</data>
     </node>
     <node id="ASHL">
       <data key="n_kind">neuron</data>
@@ -448,9 +448,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.975</data>
-      <data key="n_y">9.025</data>
-      <data key="n_z">1.27</data>
+      <data key="n_x">-66.869</data>
+      <data key="n_y">-0.157</data>
+      <data key="n_z">1.492</data>
     </node>
     <node id="ASHR">
       <data key="n_kind">neuron</data>
@@ -458,9 +458,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.975</data>
-      <data key="n_y">9.025</data>
-      <data key="n_z">-1.8</data>
+      <data key="n_x">-66.869</data>
+      <data key="n_y">-0.157</data>
+      <data key="n_z">-1.578</data>
     </node>
     <node id="ASIL">
       <data key="n_kind">neuron</data>
@@ -468,9 +468,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.59</data>
-      <data key="n_y">10.2</data>
-      <data key="n_z">0.69</data>
+      <data key="n_x">-66.854</data>
+      <data key="n_y">1.079</data>
+      <data key="n_z">0.912</data>
     </node>
     <node id="ASIR">
       <data key="n_kind">neuron</data>
@@ -478,9 +478,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.59</data>
-      <data key="n_y">10.2</data>
-      <data key="n_z">-1.22</data>
+      <data key="n_x">-66.854</data>
+      <data key="n_y">1.079</data>
+      <data key="n_z">-0.998</data>
     </node>
     <node id="ASJL">
       <data key="n_kind">neuron</data>
@@ -488,9 +488,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.45</data>
-      <data key="n_y">8.32</data>
-      <data key="n_z">0.755</data>
+      <data key="n_x">-66.162</data>
+      <data key="n_y">-0.675</data>
+      <data key="n_z">0.977</data>
     </node>
     <node id="ASJR">
       <data key="n_kind">neuron</data>
@@ -498,9 +498,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.45</data>
-      <data key="n_y">8.32</data>
-      <data key="n_z">-1.29</data>
+      <data key="n_x">-66.162</data>
+      <data key="n_y">-0.675</data>
+      <data key="n_z">-1.068</data>
     </node>
     <node id="ASKL">
       <data key="n_kind">neuron</data>
@@ -508,9 +508,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.455</data>
-      <data key="n_y">10.105</data>
-      <data key="n_z">0.9</data>
+      <data key="n_x">-67.665</data>
+      <data key="n_y">0.723</data>
+      <data key="n_z">1.122</data>
     </node>
     <node id="ASKR">
       <data key="n_kind">neuron</data>
@@ -518,9 +518,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.455</data>
-      <data key="n_y">10.105</data>
-      <data key="n_z">-1.44</data>
+      <data key="n_x">-67.665</data>
+      <data key="n_y">0.723</data>
+      <data key="n_z">-1.218</data>
     </node>
     <node id="AUAL">
       <data key="n_kind">neuron</data>
@@ -528,9 +528,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.645</data>
-      <data key="n_y">8.32</data>
-      <data key="n_z">1.06</data>
+      <data key="n_x">-66.349</data>
+      <data key="n_y">-0.732</data>
+      <data key="n_z">1.282</data>
     </node>
     <node id="AUAR">
       <data key="n_kind">neuron</data>
@@ -538,9 +538,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-62.645</data>
-      <data key="n_y">8.32</data>
-      <data key="n_z">-1.6</data>
+      <data key="n_x">-66.349</data>
+      <data key="n_y">-0.732</data>
+      <data key="n_z">-1.378</data>
     </node>
     <node id="AVAL">
       <data key="n_kind">neuron</data>
@@ -548,9 +548,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-64.15</data>
-      <data key="n_y">8.422</data>
-      <data key="n_z">0.05</data>
+      <data key="n_x">-67.786</data>
+      <data key="n_y">-1.094</data>
+      <data key="n_z">0.272</data>
     </node>
     <node id="AVAR">
       <data key="n_kind">neuron</data>
@@ -558,9 +558,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-64.15</data>
-      <data key="n_y">8.422</data>
-      <data key="n_z">-0.54</data>
+      <data key="n_x">-67.786</data>
+      <data key="n_y">-1.094</data>
+      <data key="n_z">-0.318</data>
     </node>
     <node id="AVBL">
       <data key="n_kind">neuron</data>
@@ -568,9 +568,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.809</data>
-      <data key="n_y">8.398</data>
-      <data key="n_z">0.205</data>
+      <data key="n_x">-67.465</data>
+      <data key="n_y">-1.009</data>
+      <data key="n_z">0.427</data>
     </node>
     <node id="AVBR">
       <data key="n_kind">neuron</data>
@@ -578,9 +578,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.809</data>
-      <data key="n_y">8.398</data>
-      <data key="n_z">-0.756</data>
+      <data key="n_x">-67.465</data>
+      <data key="n_y">-1.009</data>
+      <data key="n_z">-0.534</data>
     </node>
     <node id="AVDL">
       <data key="n_kind">neuron</data>
@@ -588,9 +588,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.59</data>
-      <data key="n_y">8.285</data>
-      <data key="n_z">0.127</data>
+      <data key="n_x">-67.223</data>
+      <data key="n_y">-1.049</data>
+      <data key="n_z">0.349</data>
     </node>
     <node id="AVDR">
       <data key="n_kind">neuron</data>
@@ -598,9 +598,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.587</data>
-      <data key="n_y">8.282</data>
-      <data key="n_z">-0.647</data>
+      <data key="n_x">-67.218</data>
+      <data key="n_y">-1.051</data>
+      <data key="n_z">-0.425</data>
     </node>
     <node id="AVEL">
       <data key="n_kind">neuron</data>
@@ -608,9 +608,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.72</data>
-      <data key="n_y">8.955</data>
-      <data key="n_z">0.71</data>
+      <data key="n_x">-67.554</data>
+      <data key="n_y">-0.452</data>
+      <data key="n_z">0.932</data>
     </node>
     <node id="AVER">
       <data key="n_kind">neuron</data>
@@ -618,9 +618,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.72</data>
-      <data key="n_y">8.955</data>
-      <data key="n_z">-1.52</data>
+      <data key="n_x">-67.554</data>
+      <data key="n_y">-0.452</data>
+      <data key="n_z">-1.298</data>
     </node>
     <node id="AVFL">
       <data key="n_kind">neuron</data>
@@ -628,9 +628,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-59.13</data>
-      <data key="n_y">4.545</data>
-      <data key="n_z">0.58</data>
+      <data key="n_x">-61.651</data>
+      <data key="n_y">-3.266</data>
+      <data key="n_z">0.802</data>
     </node>
     <node id="AVFR">
       <data key="n_kind">neuron</data>
@@ -638,9 +638,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-59.13</data>
-      <data key="n_y">4.545</data>
-      <data key="n_z">-1.14</data>
+      <data key="n_x">-61.651</data>
+      <data key="n_y">-3.266</data>
+      <data key="n_z">-0.918</data>
     </node>
     <node id="AVG">
       <data key="n_kind">neuron</data>
@@ -648,9 +648,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.27</data>
-      <data key="n_y">3.395</data>
-      <data key="n_z">-0.24</data>
+      <data key="n_x">-59.22</data>
+      <data key="n_y">-3.584</data>
+      <data key="n_z">-0.018</data>
     </node>
     <node id="AVHL">
       <data key="n_kind">neuron</data>
@@ -658,9 +658,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.73</data>
-      <data key="n_y">9.825</data>
-      <data key="n_z">0.99</data>
+      <data key="n_x">-66.875</data>
+      <data key="n_y">0.68</data>
+      <data key="n_z">1.212</data>
     </node>
     <node id="AVHR">
       <data key="n_kind">neuron</data>
@@ -668,9 +668,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.73</data>
-      <data key="n_y">9.825</data>
-      <data key="n_z">-1.62</data>
+      <data key="n_x">-66.875</data>
+      <data key="n_y">0.68</data>
+      <data key="n_z">-1.398</data>
     </node>
     <node id="AVJL">
       <data key="n_kind">neuron</data>
@@ -678,9 +678,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.83</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">0.2</data>
+      <data key="n_x">-67.135</data>
+      <data key="n_y">1.136</data>
+      <data key="n_z">0.422</data>
     </node>
     <node id="AVJR">
       <data key="n_kind">neuron</data>
@@ -688,9 +688,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.83</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">-0.79</data>
+      <data key="n_x">-67.135</data>
+      <data key="n_y">1.136</data>
+      <data key="n_z">-0.568</data>
     </node>
     <node id="AVKL">
       <data key="n_kind">neuron</data>
@@ -698,9 +698,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-60.85</data>
-      <data key="n_y">5.34</data>
-      <data key="n_z">0.49</data>
+      <data key="n_x">-63.743</data>
+      <data key="n_y">-3.072</data>
+      <data key="n_z">0.712</data>
     </node>
     <node id="AVKR">
       <data key="n_kind">neuron</data>
@@ -708,9 +708,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-59.24</data>
-      <data key="n_y">4.625</data>
-      <data key="n_z">-0.757</data>
+      <data key="n_x">-61.782</data>
+      <data key="n_y">-3.231</data>
+      <data key="n_z">-0.535</data>
     </node>
     <node id="AVL">
       <data key="n_kind">neuron</data>
@@ -718,9 +718,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-62.54</data>
-      <data key="n_y">8.095</data>
-      <data key="n_z">-1.34</data>
+      <data key="n_x">-66.183</data>
+      <data key="n_y">-0.917</data>
+      <data key="n_z">-1.118</data>
     </node>
     <node id="AVM">
       <data key="n_kind">neuron</data>
@@ -728,9 +728,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-20.98</data>
-      <data key="n_y">-8.095</data>
-      <data key="n_z">-3.94</data>
+      <data key="n_x">-20.897</data>
+      <data key="n_y">-0.621</data>
+      <data key="n_z">-3.718</data>
     </node>
     <node id="AWAL">
       <data key="n_kind">neuron</data>
@@ -738,9 +738,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.025</data>
-      <data key="n_y">9.375</data>
-      <data key="n_z">0.94</data>
+      <data key="n_x">-67.021</data>
+      <data key="n_y">0.162</data>
+      <data key="n_z">1.162</data>
     </node>
     <node id="AWAR">
       <data key="n_kind">neuron</data>
@@ -748,9 +748,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.025</data>
-      <data key="n_y">9.375</data>
-      <data key="n_z">-1.48</data>
+      <data key="n_x">-67.021</data>
+      <data key="n_y">0.162</data>
+      <data key="n_z">-1.258</data>
     </node>
     <node id="AWBL">
       <data key="n_kind">neuron</data>
@@ -758,9 +758,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.095</data>
-      <data key="n_y">9.445</data>
-      <data key="n_z">1.26</data>
+      <data key="n_x">-67.111</data>
+      <data key="n_y">0.208</data>
+      <data key="n_z">1.482</data>
     </node>
     <node id="AWBR">
       <data key="n_kind">neuron</data>
@@ -768,9 +768,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.095</data>
-      <data key="n_y">9.445</data>
-      <data key="n_z">-1.79</data>
+      <data key="n_x">-67.111</data>
+      <data key="n_y">0.208</data>
+      <data key="n_z">-1.568</data>
     </node>
     <node id="AWCL">
       <data key="n_kind">neuron</data>
@@ -778,9 +778,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.44</data>
-      <data key="n_y">8.615</data>
-      <data key="n_z">0.92</data>
+      <data key="n_x">-67.182</data>
+      <data key="n_y">-0.688</data>
+      <data key="n_z">1.142</data>
     </node>
     <node id="AWCR">
       <data key="n_kind">neuron</data>
@@ -788,9 +788,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.44</data>
-      <data key="n_y">8.615</data>
-      <data key="n_z">-1.46</data>
+      <data key="n_x">-67.182</data>
+      <data key="n_y">-0.688</data>
+      <data key="n_z">-1.238</data>
     </node>
     <node id="BAGL">
       <data key="n_kind">neuron</data>
@@ -798,9 +798,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.27</data>
-      <data key="n_y">9.82</data>
-      <data key="n_z">1.095</data>
+      <data key="n_x">-69.291</data>
+      <data key="n_y">-0.142</data>
+      <data key="n_z">1.317</data>
     </node>
     <node id="BAGR">
       <data key="n_kind">neuron</data>
@@ -808,9 +808,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.27</data>
-      <data key="n_y">9.82</data>
-      <data key="n_z">-1.64</data>
+      <data key="n_x">-69.291</data>
+      <data key="n_y">-0.142</data>
+      <data key="n_z">-1.418</data>
     </node>
     <node id="BDUL">
       <data key="n_kind">neuron</data>
@@ -818,9 +818,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-47.28</data>
-      <data key="n_y">0.785</data>
-      <data key="n_z">3.23</data>
+      <data key="n_x">-48.941</data>
+      <data key="n_y">-0.525</data>
+      <data key="n_z">3.452</data>
     </node>
     <node id="BDUR">
       <data key="n_kind">neuron</data>
@@ -828,9 +828,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-47.28</data>
-      <data key="n_y">0.785</data>
-      <data key="n_z">-3.77</data>
+      <data key="n_x">-48.941</data>
+      <data key="n_y">-0.525</data>
+      <data key="n_z">-3.548</data>
     </node>
     <node id="CANL">
       <data key="n_kind">neuron</data>
@@ -838,9 +838,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-0.26</data>
-      <data key="n_y">1.155</data>
-      <data key="n_z">5.23</data>
+      <data key="n_x">1.814</data>
+      <data key="n_y">-0.322</data>
+      <data key="n_z">5.452</data>
     </node>
     <node id="CANR">
       <data key="n_kind">neuron</data>
@@ -848,9 +848,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-0.26</data>
-      <data key="n_y">1.155</data>
-      <data key="n_z">-5.29</data>
+      <data key="n_x">1.814</data>
+      <data key="n_y">-0.322</data>
+      <data key="n_z">-5.068</data>
     </node>
     <node id="CEPDL">
       <data key="n_kind">neuron</data>
@@ -858,9 +858,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-64.855</data>
-      <data key="n_y">11.64</data>
-      <data key="n_z">0.43</data>
+      <data key="n_x">-69.522</data>
+      <data key="n_y">1.71</data>
+      <data key="n_z">0.652</data>
     </node>
     <node id="CEPDR">
       <data key="n_kind">neuron</data>
@@ -868,9 +868,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-64.855</data>
-      <data key="n_y">11.64</data>
-      <data key="n_z">-0.965</data>
+      <data key="n_x">-69.522</data>
+      <data key="n_y">1.71</data>
+      <data key="n_z">-0.743</data>
     </node>
     <node id="CEPVL">
       <data key="n_kind">neuron</data>
@@ -878,9 +878,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-65.275</data>
-      <data key="n_y">8.81</data>
-      <data key="n_z">0.3</data>
+      <data key="n_x">-68.958</data>
+      <data key="n_y">-1.095</data>
+      <data key="n_z">0.522</data>
     </node>
     <node id="CEPVR">
       <data key="n_kind">neuron</data>
@@ -888,9 +888,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">-65.275</data>
-      <data key="n_y">8.81</data>
-      <data key="n_z">-0.83</data>
+      <data key="n_x">-68.958</data>
+      <data key="n_y">-1.095</data>
+      <data key="n_z">-0.608</data>
     </node>
     <node id="DA1">
       <data key="n_kind">neuron</data>
@@ -898,9 +898,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-55.265</data>
-      <data key="n_y">1.51</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">-56.143</data>
+      <data key="n_y">-4.269</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="DA2">
       <data key="n_kind">neuron</data>
@@ -908,9 +908,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-48.0</data>
-      <data key="n_y">-3.51</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">-47.214</data>
+      <data key="n_y">-4.513</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="DA3">
       <data key="n_kind">neuron</data>
@@ -918,9 +918,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-34.58</data>
-      <data key="n_y">-10.845</data>
-      <data key="n_z">-0.17</data>
+      <data key="n_x">-32.971</data>
+      <data key="n_y">-4.824</data>
+      <data key="n_z">0.052</data>
     </node>
     <node id="DA4">
       <data key="n_kind">neuron</data>
@@ -928,9 +928,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-16.33</data>
-      <data key="n_y">-11.525</data>
-      <data key="n_z">-0.18</data>
+      <data key="n_x">-17.194</data>
+      <data key="n_y">-4.698</data>
+      <data key="n_z">0.042</data>
     </node>
     <node id="DA5">
       <data key="n_kind">neuron</data>
@@ -938,9 +938,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">6.99</data>
-      <data key="n_y">0.195</data>
-      <data key="n_z">-0.17</data>
+      <data key="n_x">8.386</data>
+      <data key="n_y">-4.094</data>
+      <data key="n_z">0.052</data>
     </node>
     <node id="DA6">
       <data key="n_kind">neuron</data>
@@ -948,9 +948,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">29.885</data>
-      <data key="n_y">-0.445</data>
-      <data key="n_z">-0.17</data>
+      <data key="n_x">34.272</data>
+      <data key="n_y">-4.53</data>
+      <data key="n_z">0.052</data>
     </node>
     <node id="DA7">
       <data key="n_kind">neuron</data>
@@ -958,9 +958,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">46.47</data>
-      <data key="n_y">-4.165</data>
-      <data key="n_z">-0.17</data>
+      <data key="n_x">50.732</data>
+      <data key="n_y">-4.562</data>
+      <data key="n_z">0.052</data>
     </node>
     <node id="DA8">
       <data key="n_kind">neuron</data>
@@ -968,9 +968,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">65.51</data>
-      <data key="n_y">-1.36</data>
-      <data key="n_z">0.415</data>
+      <data key="n_x">68.976</data>
+      <data key="n_y">-0.967</data>
+      <data key="n_z">0.637</data>
     </node>
     <node id="DA9">
       <data key="n_kind">neuron</data>
@@ -978,9 +978,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">65.51</data>
-      <data key="n_y">-1.36</data>
-      <data key="n_z">-0.76</data>
+      <data key="n_x">68.976</data>
+      <data key="n_y">-0.967</data>
+      <data key="n_z">-0.538</data>
     </node>
     <node id="DB1">
       <data key="n_kind">neuron</data>
@@ -988,9 +988,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-55.92</data>
-      <data key="n_y">2.195</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">-57.178</data>
+      <data key="n_y">-4.012</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="DB2">
       <data key="n_kind">neuron</data>
@@ -998,9 +998,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-58.75</data>
-      <data key="n_y">3.982</data>
-      <data key="n_z">0.12</data>
+      <data key="n_x">-61.024</data>
+      <data key="n_y">-3.65</data>
+      <data key="n_z">0.342</data>
     </node>
     <node id="DB3">
       <data key="n_kind">neuron</data>
@@ -1008,9 +1008,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-48.905</data>
-      <data key="n_y">-2.88</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-48.292</data>
+      <data key="n_y">-4.48</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="DB4">
       <data key="n_kind">neuron</data>
@@ -1018,9 +1018,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-29.105</data>
-      <data key="n_y">-12.105</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">-28.445</data>
+      <data key="n_y">-4.732</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="DB5">
       <data key="n_kind">neuron</data>
@@ -1028,9 +1028,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-2.8</data>
-      <data key="n_y">-5.265</data>
-      <data key="n_z">-0.65</data>
+      <data key="n_x">-3.738</data>
+      <data key="n_y">-4.563</data>
+      <data key="n_z">-0.428</data>
     </node>
     <node id="DB6">
       <data key="n_kind">neuron</data>
@@ -1038,9 +1038,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">25.77</data>
-      <data key="n_y">0.785</data>
-      <data key="n_z">-0.205</data>
+      <data key="n_x">29.76</data>
+      <data key="n_y">-4.336</data>
+      <data key="n_z">0.017</data>
     </node>
     <node id="DB7">
       <data key="n_kind">neuron</data>
@@ -1048,9 +1048,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">43.7</data>
-      <data key="n_y">-3.7</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">48.058</data>
+      <data key="n_y">-4.53</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="DD1">
       <data key="n_kind">neuron</data>
@@ -1058,9 +1058,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-56.24</data>
-      <data key="n_y">2.195</data>
-      <data key="n_z">-0.02</data>
+      <data key="n_x">-57.53</data>
+      <data key="n_y">-4.17</data>
+      <data key="n_z">0.202</data>
     </node>
     <node id="DD2">
       <data key="n_kind">neuron</data>
@@ -1068,9 +1068,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-41.145</data>
-      <data key="n_y">-7.745</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-39.614</data>
+      <data key="n_y">-4.684</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="DD3">
       <data key="n_kind">neuron</data>
@@ -1078,9 +1078,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-15.57</data>
-      <data key="n_y">-11.28</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">-16.495</data>
+      <data key="n_y">-4.636</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="DD4">
       <data key="n_kind">neuron</data>
@@ -1088,9 +1088,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">14.73</data>
-      <data key="n_y">1.735</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">17.593</data>
+      <data key="n_y">-4.256</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="DD5">
       <data key="n_kind">neuron</data>
@@ -1098,9 +1098,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">36.96</data>
-      <data key="n_y">-2.33</data>
-      <data key="n_z">-0.215</data>
+      <data key="n_x">41.484</data>
+      <data key="n_y">-4.557</data>
+      <data key="n_z">0.007</data>
     </node>
     <node id="DD6">
       <data key="n_kind">neuron</data>
@@ -1108,9 +1108,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">63.305</data>
-      <data key="n_y">-2.47</data>
-      <data key="n_z">-0.22</data>
+      <data key="n_x">66.84</data>
+      <data key="n_y">-1.736</data>
+      <data key="n_z">0.002</data>
     </node>
     <node id="DVA">
       <data key="n_kind">neuron</data>
@@ -1118,9 +1118,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">69.07</data>
-      <data key="n_y">1.561</data>
-      <data key="n_z">-0.309</data>
+      <data key="n_x">73.29</data>
+      <data key="n_y">0.453</data>
+      <data key="n_z">-0.087</data>
     </node>
     <node id="DVB">
       <data key="n_kind">neuron</data>
@@ -1128,9 +1128,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">69.05</data>
-      <data key="n_y">1.625</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">73.301</data>
+      <data key="n_y">0.52</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="DVC">
       <data key="n_kind">neuron</data>
@@ -1138,9 +1138,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">69.237</data>
-      <data key="n_y">2.023</data>
-      <data key="n_z">0.137</data>
+      <data key="n_x">73.649</data>
+      <data key="n_y">0.79</data>
+      <data key="n_z">0.359</data>
     </node>
     <node id="FLPL">
       <data key="n_kind">neuron</data>
@@ -1148,9 +1148,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-59.11</data>
-      <data key="n_y">7.035</data>
-      <data key="n_z">2.335</data>
+      <data key="n_x">-62.56</data>
+      <data key="n_y">-0.919</data>
+      <data key="n_z">2.557</data>
     </node>
     <node id="FLPR">
       <data key="n_kind">neuron</data>
@@ -1158,9 +1158,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-59.11</data>
-      <data key="n_y">7.035</data>
-      <data key="n_z">-2.85</data>
+      <data key="n_x">-62.56</data>
+      <data key="n_y">-0.919</data>
+      <data key="n_z">-2.628</data>
     </node>
     <node id="HSNL">
       <data key="n_kind">neuron</data>
@@ -1168,9 +1168,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">2.36</data>
-      <data key="n_y">2.215</data>
-      <data key="n_z">3.65</data>
+      <data key="n_x">4.662</data>
+      <data key="n_y">-0.501</data>
+      <data key="n_z">3.872</data>
     </node>
     <node id="HSNR">
       <data key="n_kind">neuron</data>
@@ -1178,9 +1178,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">2.36</data>
-      <data key="n_y">2.215</data>
-      <data key="n_z">-4.17</data>
+      <data key="n_x">4.662</data>
+      <data key="n_y">-0.501</data>
+      <data key="n_z">-3.948</data>
     </node>
     <node id="I1L">
       <data key="n_kind">neuron</data>
@@ -1188,9 +1188,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-69.92</data>
-      <data key="n_y">11.455</data>
-      <data key="n_z">0.74</data>
+      <data key="n_x">-74.229</data>
+      <data key="n_y">-0.116</data>
+      <data key="n_z">0.962</data>
     </node>
     <node id="I1R">
       <data key="n_kind">neuron</data>
@@ -1198,9 +1198,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-69.92</data>
-      <data key="n_y">11.455</data>
-      <data key="n_z">-1.27</data>
+      <data key="n_x">-74.229</data>
+      <data key="n_y">-0.116</data>
+      <data key="n_z">-1.048</data>
     </node>
     <node id="I2L">
       <data key="n_kind">neuron</data>
@@ -1208,9 +1208,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-72.18</data>
-      <data key="n_y">11.715</data>
-      <data key="n_z">0.47</data>
+      <data key="n_x">-76.507</data>
+      <data key="n_y">-0.4</data>
+      <data key="n_z">0.692</data>
     </node>
     <node id="I2R">
       <data key="n_kind">neuron</data>
@@ -1218,9 +1218,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-72.18</data>
-      <data key="n_y">11.715</data>
-      <data key="n_z">-1.0</data>
+      <data key="n_x">-76.507</data>
+      <data key="n_y">-0.4</data>
+      <data key="n_z">-0.778</data>
     </node>
     <node id="I3">
       <data key="n_kind">neuron</data>
@@ -1228,9 +1228,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-69.16</data>
-      <data key="n_y">12.475</data>
-      <data key="n_z">-0.25</data>
+      <data key="n_x">-73.8</data>
+      <data key="n_y">1.078</data>
+      <data key="n_z">-0.028</data>
     </node>
     <node id="I4">
       <data key="n_kind">neuron</data>
@@ -1238,9 +1238,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-60.63</data>
-      <data key="n_y">9.445</data>
-      <data key="n_z">-0.25</data>
+      <data key="n_x">-64.742</data>
+      <data key="n_y">0.921</data>
+      <data key="n_z">-0.028</data>
     </node>
     <node id="I5">
       <data key="n_kind">neuron</data>
@@ -1248,9 +1248,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">-59.42</data>
-      <data key="n_y">6.96</data>
-      <data key="n_z">-0.26</data>
+      <data key="n_x">-62.829</data>
+      <data key="n_y">-1.091</data>
+      <data key="n_z">-0.038</data>
     </node>
     <node id="I6">
       <data key="n_kind">neuron</data>
@@ -1258,9 +1258,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.18</data>
-      <data key="n_y">9.435</data>
-      <data key="n_z">0.5</data>
+      <data key="n_x">-64.313</data>
+      <data key="n_y">1.04</data>
+      <data key="n_z">0.722</data>
     </node>
     <node id="IL1DL">
       <data key="n_kind">neuron</data>
@@ -1268,9 +1268,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.403</data>
-      <data key="n_y">11.378</data>
-      <data key="n_z">0.725</data>
+      <data key="n_x">-70.888</data>
+      <data key="n_y">0.932</data>
+      <data key="n_z">0.947</data>
     </node>
     <node id="IL1DR">
       <data key="n_kind">neuron</data>
@@ -1278,9 +1278,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.403</data>
-      <data key="n_y">11.378</data>
-      <data key="n_z">-1.252</data>
+      <data key="n_x">-70.888</data>
+      <data key="n_y">0.932</data>
+      <data key="n_z">-1.03</data>
     </node>
     <node id="IL1L">
       <data key="n_kind">neuron</data>
@@ -1288,9 +1288,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.385</data>
-      <data key="n_y">10.395</data>
-      <data key="n_z">0.92</data>
+      <data key="n_x">-70.535</data>
+      <data key="n_y">0.016</data>
+      <data key="n_z">1.142</data>
     </node>
     <node id="IL1R">
       <data key="n_kind">neuron</data>
@@ -1298,9 +1298,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.385</data>
-      <data key="n_y">10.395</data>
-      <data key="n_z">-1.455</data>
+      <data key="n_x">-70.535</data>
+      <data key="n_y">0.016</data>
+      <data key="n_z">-1.233</data>
     </node>
     <node id="IL1VL">
       <data key="n_kind">neuron</data>
@@ -1308,9 +1308,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.75</data>
-      <data key="n_y">9.025</data>
-      <data key="n_z">0.61</data>
+      <data key="n_x">-69.471</data>
+      <data key="n_y">-1.053</data>
+      <data key="n_z">0.832</data>
     </node>
     <node id="IL1VR">
       <data key="n_kind">neuron</data>
@@ -1318,9 +1318,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.75</data>
-      <data key="n_y">9.025</data>
-      <data key="n_z">-1.15</data>
+      <data key="n_x">-69.471</data>
+      <data key="n_y">-1.053</data>
+      <data key="n_z">-0.928</data>
     </node>
     <node id="IL2DL">
       <data key="n_kind">neuron</data>
@@ -1328,9 +1328,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-67.345</data>
-      <data key="n_y">12.25</data>
-      <data key="n_z">1.58</data>
+      <data key="n_x">-72.054</data>
+      <data key="n_y">1.434</data>
+      <data key="n_z">1.802</data>
     </node>
     <node id="IL2DR">
       <data key="n_kind">neuron</data>
@@ -1338,9 +1338,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-67.345</data>
-      <data key="n_y">12.25</data>
-      <data key="n_z">-2.11</data>
+      <data key="n_x">-72.054</data>
+      <data key="n_y">1.434</data>
+      <data key="n_z">-1.888</data>
     </node>
     <node id="IL2L">
       <data key="n_kind">neuron</data>
@@ -1348,9 +1348,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-66.85</data>
-      <data key="n_y">10.695</data>
-      <data key="n_z">1.51</data>
+      <data key="n_x">-71.075</data>
+      <data key="n_y">0.138</data>
+      <data key="n_z">1.732</data>
     </node>
     <node id="IL2R">
       <data key="n_kind">neuron</data>
@@ -1358,9 +1358,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-66.85</data>
-      <data key="n_y">10.695</data>
-      <data key="n_z">-2.04</data>
+      <data key="n_x">-71.075</data>
+      <data key="n_y">0.138</data>
+      <data key="n_z">-1.818</data>
     </node>
     <node id="IL2VL">
       <data key="n_kind">neuron</data>
@@ -1368,9 +1368,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-67.625</data>
-      <data key="n_y">9.415</data>
-      <data key="n_z">0.82</data>
+      <data key="n_x">-71.372</data>
+      <data key="n_y">-1.33</data>
+      <data key="n_z">1.042</data>
     </node>
     <node id="IL2VR">
       <data key="n_kind">neuron</data>
@@ -1378,9 +1378,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-67.625</data>
-      <data key="n_y">9.415</data>
-      <data key="n_z">-1.36</data>
+      <data key="n_x">-71.372</data>
+      <data key="n_y">-1.33</data>
+      <data key="n_z">-1.138</data>
     </node>
     <node id="LUAL">
       <data key="n_kind">neuron</data>
@@ -1388,9 +1388,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.91</data>
-      <data key="n_y">1.645</data>
-      <data key="n_z">0.43</data>
+      <data key="n_x">74.961</data>
+      <data key="n_y">-0.324</data>
+      <data key="n_z">0.652</data>
     </node>
     <node id="LUAR">
       <data key="n_kind">neuron</data>
@@ -1398,9 +1398,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.91</data>
-      <data key="n_y">1.645</data>
-      <data key="n_z">-0.61</data>
+      <data key="n_x">74.961</data>
+      <data key="n_y">-0.324</data>
+      <data key="n_z">-0.388</data>
     </node>
     <node id="M1">
       <data key="n_kind">neuron</data>
@@ -1408,9 +1408,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.277</data>
-      <data key="n_y">9.709</data>
-      <data key="n_z">-0.013</data>
+      <data key="n_x">-64.485</data>
+      <data key="n_y">1.274</data>
+      <data key="n_z">0.209</data>
     </node>
     <node id="M2L">
       <data key="n_kind">neuron</data>
@@ -1418,9 +1418,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.72</data>
-      <data key="n_y">8.555</data>
-      <data key="n_z">0.9</data>
+      <data key="n_x">-64.576</data>
+      <data key="n_y">0.042</data>
+      <data key="n_z">1.122</data>
     </node>
     <node id="M2R">
       <data key="n_kind">neuron</data>
@@ -1428,9 +1428,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.72</data>
-      <data key="n_y">8.555</data>
-      <data key="n_z">-1.44</data>
+      <data key="n_x">-64.576</data>
+      <data key="n_y">0.042</data>
+      <data key="n_z">-1.218</data>
     </node>
     <node id="M3L">
       <data key="n_kind">neuron</data>
@@ -1438,9 +1438,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-68.93</data>
-      <data key="n_y">10.455</data>
-      <data key="n_z">0.91</data>
+      <data key="n_x">-72.976</data>
+      <data key="n_y">-0.778</data>
+      <data key="n_z">1.132</data>
     </node>
     <node id="M3R">
       <data key="n_kind">neuron</data>
@@ -1448,9 +1448,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-68.93</data>
-      <data key="n_y">10.455</data>
-      <data key="n_z">-1.45</data>
+      <data key="n_x">-72.976</data>
+      <data key="n_y">-0.778</data>
+      <data key="n_z">-1.228</data>
     </node>
     <node id="M4">
       <data key="n_kind">neuron</data>
@@ -1458,9 +1458,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-67.637</data>
-      <data key="n_y">12.342</data>
-      <data key="n_z">-0.247</data>
+      <data key="n_x">-72.36</data>
+      <data key="n_y">1.424</data>
+      <data key="n_z">-0.025</data>
     </node>
     <node id="M5">
       <data key="n_kind">neuron</data>
@@ -1468,9 +1468,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-58.14</data>
-      <data key="n_y">9.185</data>
-      <data key="n_z">-0.28</data>
+      <data key="n_x">-62.367</data>
+      <data key="n_y">1.43</data>
+      <data key="n_z">-0.058</data>
     </node>
     <node id="MCL">
       <data key="n_kind">neuron</data>
@@ -1478,9 +1478,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-69.08</data>
-      <data key="n_y">11.285</data>
-      <data key="n_z">0.8</data>
+      <data key="n_x">-73.374</data>
+      <data key="n_y">-0.034</data>
+      <data key="n_z">1.022</data>
     </node>
     <node id="MCR">
       <data key="n_kind">neuron</data>
@@ -1488,9 +1488,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-69.08</data>
-      <data key="n_y">11.285</data>
-      <data key="n_z">-1.29</data>
+      <data key="n_x">-73.374</data>
+      <data key="n_y">-0.034</data>
+      <data key="n_z">-1.068</data>
     </node>
     <node id="MI">
       <data key="n_kind">neuron</data>
@@ -1498,9 +1498,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-68.552</data>
-      <data key="n_y">12.166</data>
-      <data key="n_z">-0.271</data>
+      <data key="n_x">-73.144</data>
+      <data key="n_y">0.967</data>
+      <data key="n_z">-0.049</data>
     </node>
     <node id="NSML">
       <data key="n_kind">neuron</data>
@@ -1508,9 +1508,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">-68.3</data>
-      <data key="n_y">11.185</data>
-      <data key="n_z">0.68</data>
+      <data key="n_x">-72.603</data>
+      <data key="n_y">0.115</data>
+      <data key="n_z">0.902</data>
     </node>
     <node id="NSMR">
       <data key="n_kind">neuron</data>
@@ -1518,9 +1518,9 @@
       <data key="n_system">pharyngeal</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">-68.3</data>
-      <data key="n_y">11.185</data>
-      <data key="n_z">-1.11</data>
+      <data key="n_x">-72.603</data>
+      <data key="n_y">0.115</data>
+      <data key="n_z">-0.888</data>
     </node>
     <node id="OLLL">
       <data key="n_kind">neuron</data>
@@ -1528,9 +1528,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.63</data>
-      <data key="n_y">10.83</data>
-      <data key="n_z">1.04</data>
+      <data key="n_x">-70.915</data>
+      <data key="n_y">0.34</data>
+      <data key="n_z">1.262</data>
     </node>
     <node id="OLLR">
       <data key="n_kind">neuron</data>
@@ -1538,9 +1538,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.63</data>
-      <data key="n_y">10.83</data>
-      <data key="n_z">-1.57</data>
+      <data key="n_x">-70.915</data>
+      <data key="n_y">0.34</data>
+      <data key="n_z">-1.348</data>
     </node>
     <node id="OLQDL">
       <data key="n_kind">neuron</data>
@@ -1548,9 +1548,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.85</data>
-      <data key="n_y">11.51</data>
-      <data key="n_z">0.715</data>
+      <data key="n_x">-70.417</data>
+      <data key="n_y">1.247</data>
+      <data key="n_z">0.937</data>
     </node>
     <node id="OLQDR">
       <data key="n_kind">neuron</data>
@@ -1558,9 +1558,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.85</data>
-      <data key="n_y">11.51</data>
-      <data key="n_z">-1.245</data>
+      <data key="n_x">-70.417</data>
+      <data key="n_y">1.247</data>
+      <data key="n_z">-1.023</data>
     </node>
     <node id="OLQVL">
       <data key="n_kind">neuron</data>
@@ -1568,9 +1568,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.7</data>
-      <data key="n_y">9.61</data>
-      <data key="n_z">1.0</data>
+      <data key="n_x">-69.624</data>
+      <data key="n_y">-0.486</data>
+      <data key="n_z">1.222</data>
     </node>
     <node id="OLQVR">
       <data key="n_kind">neuron</data>
@@ -1578,9 +1578,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-65.7</data>
-      <data key="n_y">9.61</data>
-      <data key="n_z">-1.535</data>
+      <data key="n_x">-69.624</data>
+      <data key="n_y">-0.486</data>
+      <data key="n_z">-1.313</data>
     </node>
     <node id="PDA">
       <data key="n_kind">neuron</data>
@@ -1588,9 +1588,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">67.6</data>
-      <data key="n_y">-0.275</data>
-      <data key="n_z">-0.43</data>
+      <data key="n_x">71.19</data>
+      <data key="n_y">-0.592</data>
+      <data key="n_z">-0.208</data>
     </node>
     <node id="PDB">
       <data key="n_kind">neuron</data>
@@ -1598,9 +1598,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">67.08</data>
-      <data key="n_y">-0.725</data>
-      <data key="n_z">-0.5</data>
+      <data key="n_x">70.563</data>
+      <data key="n_y">-0.821</data>
+      <data key="n_z">-0.278</data>
     </node>
     <node id="PDEL">
       <data key="n_kind">neuron</data>
@@ -1608,9 +1608,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">18.91</data>
-      <data key="n_y">5.945</data>
-      <data key="n_z">5.31</data>
+      <data key="n_x">21.925</data>
+      <data key="n_y">0.008</data>
+      <data key="n_z">5.532</data>
     </node>
     <node id="PDER">
       <data key="n_kind">neuron</data>
@@ -1618,9 +1618,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Dopamine</data>
-      <data key="n_x">18.91</data>
-      <data key="n_y">5.945</data>
-      <data key="n_z">-5.31</data>
+      <data key="n_x">21.925</data>
+      <data key="n_y">0.008</data>
+      <data key="n_z">-5.088</data>
     </node>
     <node id="PHAL">
       <data key="n_kind">neuron</data>
@@ -1628,9 +1628,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.73</data>
-      <data key="n_y">1.645</data>
-      <data key="n_z">0.4</data>
+      <data key="n_x">74.803</data>
+      <data key="n_y">-0.24</data>
+      <data key="n_z">0.622</data>
     </node>
     <node id="PHAR">
       <data key="n_kind">neuron</data>
@@ -1638,9 +1638,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.73</data>
-      <data key="n_y">1.645</data>
-      <data key="n_z">-0.6</data>
+      <data key="n_x">74.803</data>
+      <data key="n_y">-0.24</data>
+      <data key="n_z">-0.378</data>
     </node>
     <node id="PHBL">
       <data key="n_kind">neuron</data>
@@ -1648,9 +1648,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">71.27</data>
-      <data key="n_y">1.92</data>
-      <data key="n_z">0.4</data>
+      <data key="n_x">75.408</data>
+      <data key="n_y">-0.251</data>
+      <data key="n_z">0.622</data>
     </node>
     <node id="PHBR">
       <data key="n_kind">neuron</data>
@@ -1658,9 +1658,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate,Serotonin</data>
-      <data key="n_x">71.27</data>
-      <data key="n_y">1.92</data>
-      <data key="n_z">-0.585</data>
+      <data key="n_x">75.408</data>
+      <data key="n_y">-0.251</data>
+      <data key="n_z">-0.363</data>
     </node>
     <node id="PHCL">
       <data key="n_kind">neuron</data>
@@ -1668,9 +1668,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">71.905</data>
-      <data key="n_y">2.28</data>
-      <data key="n_z">0.31</data>
+      <data key="n_x">76.139</data>
+      <data key="n_y">-0.232</data>
+      <data key="n_z">0.532</data>
     </node>
     <node id="PHCR">
       <data key="n_kind">neuron</data>
@@ -1678,9 +1678,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">71.905</data>
-      <data key="n_y">2.28</data>
-      <data key="n_z">-0.525</data>
+      <data key="n_x">76.139</data>
+      <data key="n_y">-0.232</data>
+      <data key="n_z">-0.303</data>
     </node>
     <node id="PLML">
       <data key="n_kind">neuron</data>
@@ -1688,9 +1688,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">72.18</data>
-      <data key="n_y">2.46</data>
-      <data key="n_z">0.66</data>
+      <data key="n_x">76.466</data>
+      <data key="n_y">-0.202</data>
+      <data key="n_z">0.882</data>
     </node>
     <node id="PLMR">
       <data key="n_kind">neuron</data>
@@ -1698,9 +1698,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">72.18</data>
-      <data key="n_y">2.46</data>
-      <data key="n_z">-0.575</data>
+      <data key="n_x">76.466</data>
+      <data key="n_y">-0.202</data>
+      <data key="n_z">-0.353</data>
     </node>
     <node id="PLNL">
       <data key="n_kind">neuron</data>
@@ -1708,9 +1708,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">70.61</data>
-      <data key="n_y">2.205</data>
-      <data key="n_z">1.005</data>
+      <data key="n_x">74.96</data>
+      <data key="n_y">0.311</data>
+      <data key="n_z">1.227</data>
     </node>
     <node id="PLNR">
       <data key="n_kind">neuron</data>
@@ -1718,9 +1718,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">70.61</data>
-      <data key="n_y">2.205</data>
-      <data key="n_z">-1.085</data>
+      <data key="n_x">74.96</data>
+      <data key="n_y">0.311</data>
+      <data key="n_z">-0.863</data>
     </node>
     <node id="PQR">
       <data key="n_kind">neuron</data>
@@ -1728,9 +1728,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">71.61</data>
-      <data key="n_y">2.355</data>
-      <data key="n_z">0.095</data>
+      <data key="n_x">75.913</data>
+      <data key="n_y">-0.028</data>
+      <data key="n_z">0.317</data>
     </node>
     <node id="PVCL">
       <data key="n_kind">neuron</data>
@@ -1738,9 +1738,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">70.98</data>
-      <data key="n_y">1.925</data>
-      <data key="n_z">0.33</data>
+      <data key="n_x">75.155</data>
+      <data key="n_y">-0.11</data>
+      <data key="n_z">0.552</data>
     </node>
     <node id="PVCR">
       <data key="n_kind">neuron</data>
@@ -1748,9 +1748,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">70.98</data>
-      <data key="n_y">1.925</data>
-      <data key="n_z">-0.53</data>
+      <data key="n_x">75.155</data>
+      <data key="n_y">-0.11</data>
+      <data key="n_z">-0.308</data>
     </node>
     <node id="PVDL">
       <data key="n_kind">neuron</data>
@@ -1758,9 +1758,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">25.18</data>
-      <data key="n_y">5.815</data>
-      <data key="n_z">5.11</data>
+      <data key="n_x">28.144</data>
+      <data key="n_y">0.498</data>
+      <data key="n_z">5.332</data>
     </node>
     <node id="PVDR">
       <data key="n_kind">neuron</data>
@@ -1768,9 +1768,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">25.18</data>
-      <data key="n_y">5.815</data>
-      <data key="n_z">-5.063</data>
+      <data key="n_x">28.144</data>
+      <data key="n_y">0.498</data>
+      <data key="n_z">-4.841</data>
     </node>
     <node id="PVM">
       <data key="n_kind">neuron</data>
@@ -1778,9 +1778,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">27.91</data>
-      <data key="n_y">4.935</data>
-      <data key="n_z">5.13</data>
+      <data key="n_x">30.974</data>
+      <data key="n_y">0.184</data>
+      <data key="n_z">5.352</data>
     </node>
     <node id="PVNL">
       <data key="n_kind">neuron</data>
@@ -1788,9 +1788,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">72.15</data>
-      <data key="n_y">2.605</data>
-      <data key="n_z">0.27</data>
+      <data key="n_x">76.507</data>
+      <data key="n_y">-0.06</data>
+      <data key="n_z">0.492</data>
     </node>
     <node id="PVNR">
       <data key="n_kind">neuron</data>
@@ -1798,9 +1798,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">72.14</data>
-      <data key="n_y">2.605</data>
-      <data key="n_z">-0.49</data>
+      <data key="n_x">76.498</data>
+      <data key="n_y">-0.055</data>
+      <data key="n_z">-0.268</data>
     </node>
     <node id="PVPL">
       <data key="n_kind">neuron</data>
@@ -1808,9 +1808,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">63.48</data>
-      <data key="n_y">-2.115</data>
-      <data key="n_z">0.14</data>
+      <data key="n_x">67.043</data>
+      <data key="n_y">-1.396</data>
+      <data key="n_z">0.362</data>
     </node>
     <node id="PVPR">
       <data key="n_kind">neuron</data>
@@ -1818,9 +1818,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">61.46</data>
-      <data key="n_y">-2.505</data>
-      <data key="n_z">0.13</data>
+      <data key="n_x">65.173</data>
+      <data key="n_y">-1.737</data>
+      <data key="n_z">0.352</data>
     </node>
     <node id="PVQL">
       <data key="n_kind">neuron</data>
@@ -1828,9 +1828,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.63</data>
-      <data key="n_y">1.855</data>
-      <data key="n_z">0.33</data>
+      <data key="n_x">74.813</data>
+      <data key="n_y">-0.008</data>
+      <data key="n_z">0.552</data>
     </node>
     <node id="PVQR">
       <data key="n_kind">neuron</data>
@@ -1838,9 +1838,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">70.63</data>
-      <data key="n_y">1.855</data>
-      <data key="n_z">-0.5</data>
+      <data key="n_x">74.813</data>
+      <data key="n_y">-0.008</data>
+      <data key="n_z">-0.278</data>
     </node>
     <node id="PVR">
       <data key="n_kind">neuron</data>
@@ -1848,9 +1848,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">71.62</data>
-      <data key="n_y">2.365</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">75.927</data>
+      <data key="n_y">-0.024</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="PVT">
       <data key="n_kind">neuron</data>
@@ -1858,9 +1858,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">61.9</data>
-      <data key="n_y">-2.675</data>
-      <data key="n_z">0.14</data>
+      <data key="n_x">65.585</data>
+      <data key="n_y">-1.903</data>
+      <data key="n_z">0.362</data>
     </node>
     <node id="PVWL">
       <data key="n_kind">neuron</data>
@@ -1868,9 +1868,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">71.23</data>
-      <data key="n_y">2.185</data>
-      <data key="n_z">0.32</data>
+      <data key="n_x">75.498</data>
+      <data key="n_y">0.001</data>
+      <data key="n_z">0.542</data>
     </node>
     <node id="PVWR">
       <data key="n_kind">neuron</data>
@@ -1878,9 +1878,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">71.23</data>
-      <data key="n_y">2.185</data>
-      <data key="n_z">-0.52</data>
+      <data key="n_x">75.498</data>
+      <data key="n_y">0.001</data>
+      <data key="n_z">-0.298</data>
     </node>
     <node id="RIAL">
       <data key="n_kind">neuron</data>
@@ -1888,9 +1888,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.9</data>
-      <data key="n_y">9.825</data>
-      <data key="n_z">0.96</data>
+      <data key="n_x">-67.998</data>
+      <data key="n_y">0.316</data>
+      <data key="n_z">1.182</data>
     </node>
     <node id="RIAR">
       <data key="n_kind">neuron</data>
@@ -1898,9 +1898,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-63.9</data>
-      <data key="n_y">9.825</data>
-      <data key="n_z">-1.48</data>
+      <data key="n_x">-67.998</data>
+      <data key="n_y">0.316</data>
+      <data key="n_z">-1.258</data>
     </node>
     <node id="RIBL">
       <data key="n_kind">neuron</data>
@@ -1908,9 +1908,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.72</data>
-      <data key="n_y">8.425</data>
-      <data key="n_z">1.26</data>
+      <data key="n_x">-66.451</data>
+      <data key="n_y">-0.654</data>
+      <data key="n_z">1.482</data>
     </node>
     <node id="RIBR">
       <data key="n_kind">neuron</data>
@@ -1918,9 +1918,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.72</data>
-      <data key="n_y">8.425</data>
-      <data key="n_z">-1.8</data>
+      <data key="n_x">-66.451</data>
+      <data key="n_y">-0.654</data>
+      <data key="n_z">-1.578</data>
     </node>
     <node id="RICL">
       <data key="n_kind">neuron</data>
@@ -1928,9 +1928,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Octopamine</data>
-      <data key="n_x">-63.263</data>
-      <data key="n_y">8.442</data>
-      <data key="n_z">0.013</data>
+      <data key="n_x">-66.968</data>
+      <data key="n_y">-0.799</data>
+      <data key="n_z">0.235</data>
     </node>
     <node id="RICR">
       <data key="n_kind">neuron</data>
@@ -1938,9 +1938,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Octopamine</data>
-      <data key="n_x">-63.263</data>
-      <data key="n_y">8.442</data>
-      <data key="n_z">-0.553</data>
+      <data key="n_x">-66.968</data>
+      <data key="n_y">-0.799</data>
+      <data key="n_z">-0.331</data>
     </node>
     <node id="RID">
       <data key="n_kind">neuron</data>
@@ -1948,9 +1948,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-64.32</data>
-      <data key="n_y">11.813</data>
-      <data key="n_z">-0.085</data>
+      <data key="n_x">-69.066</data>
+      <data key="n_y">2.054</data>
+      <data key="n_z">0.137</data>
     </node>
     <node id="RIFL">
       <data key="n_kind">neuron</data>
@@ -1958,9 +1958,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.82</data>
-      <data key="n_y">4.495</data>
-      <data key="n_z">0.16</data>
+      <data key="n_x">-60.301</data>
+      <data key="n_y">-2.816</data>
+      <data key="n_z">0.382</data>
     </node>
     <node id="RIFR">
       <data key="n_kind">neuron</data>
@@ -1968,9 +1968,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-58.95</data>
-      <data key="n_y">5.605</data>
-      <data key="n_z">-0.87</data>
+      <data key="n_x">-61.905</data>
+      <data key="n_y">-2.212</data>
+      <data key="n_z">-0.648</data>
     </node>
     <node id="RIGL">
       <data key="n_kind">neuron</data>
@@ -1978,9 +1978,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-56.5</data>
-      <data key="n_y">4.095</data>
-      <data key="n_z">0.16</data>
+      <data key="n_x">-58.775</data>
+      <data key="n_y">-2.614</data>
+      <data key="n_z">0.382</data>
     </node>
     <node id="RIGR">
       <data key="n_kind">neuron</data>
@@ -1988,9 +1988,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-58.24</data>
-      <data key="n_y">4.955</data>
-      <data key="n_z">-0.78</data>
+      <data key="n_x">-60.918</data>
+      <data key="n_y">-2.557</data>
+      <data key="n_z">-0.558</data>
     </node>
     <node id="RIH">
       <data key="n_kind">neuron</data>
@@ -1998,9 +1998,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Serotonin</data>
-      <data key="n_x">-63.32</data>
-      <data key="n_y">8.015</data>
-      <data key="n_z">-0.24</data>
+      <data key="n_x">-66.894</data>
+      <data key="n_y">-1.224</data>
+      <data key="n_z">-0.018</data>
     </node>
     <node id="RIML">
       <data key="n_kind">neuron</data>
@@ -2008,9 +2008,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine,Glutamate,Tyramine</data>
-      <data key="n_x">-62.03</data>
-      <data key="n_y">8.625</data>
-      <data key="n_z">0.86</data>
+      <data key="n_x">-65.851</data>
+      <data key="n_y">-0.262</data>
+      <data key="n_z">1.082</data>
     </node>
     <node id="RIMR">
       <data key="n_kind">neuron</data>
@@ -2018,9 +2018,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine,Glutamate,Tyramine</data>
-      <data key="n_x">-62.03</data>
-      <data key="n_y">8.625</data>
-      <data key="n_z">-1.39</data>
+      <data key="n_x">-65.851</data>
+      <data key="n_y">-0.262</data>
+      <data key="n_z">-1.168</data>
     </node>
     <node id="RIPL">
       <data key="n_kind">neuron</data>
@@ -2028,9 +2028,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-65.565</data>
-      <data key="n_y">10.59</data>
-      <data key="n_z">0.835</data>
+      <data key="n_x">-69.833</data>
+      <data key="n_y">0.481</data>
+      <data key="n_z">1.057</data>
     </node>
     <node id="RIPR">
       <data key="n_kind">neuron</data>
@@ -2038,9 +2038,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-65.565</data>
-      <data key="n_y">10.59</data>
-      <data key="n_z">-1.365</data>
+      <data key="n_x">-69.833</data>
+      <data key="n_y">0.481</data>
+      <data key="n_z">-1.143</data>
     </node>
     <node id="RIR">
       <data key="n_kind">neuron</data>
@@ -2048,9 +2048,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.03</data>
-      <data key="n_y">8.155</data>
-      <data key="n_z">-2.16</data>
+      <data key="n_x">-66.66</data>
+      <data key="n_y">-1.003</data>
+      <data key="n_z">-1.938</data>
     </node>
     <node id="RIS">
       <data key="n_kind">neuron</data>
@@ -2058,9 +2058,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-62.283</data>
-      <data key="n_y">7.553</data>
-      <data key="n_z">-0.805</data>
+      <data key="n_x">-65.787</data>
+      <data key="n_y">-1.362</data>
+      <data key="n_z">-0.583</data>
     </node>
     <node id="RIVL">
       <data key="n_kind">neuron</data>
@@ -2068,9 +2068,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.91</data>
-      <data key="n_y">10.895</data>
-      <data key="n_z">1.06</data>
+      <data key="n_x">-67.385</data>
+      <data key="n_y">1.644</data>
+      <data key="n_z">1.282</data>
     </node>
     <node id="RIVR">
       <data key="n_kind">neuron</data>
@@ -2078,9 +2078,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.91</data>
-      <data key="n_y">10.895</data>
-      <data key="n_z">-1.59</data>
+      <data key="n_x">-67.385</data>
+      <data key="n_y">1.644</data>
+      <data key="n_z">-1.368</data>
     </node>
     <node id="RMDDL">
       <data key="n_kind">neuron</data>
@@ -2088,9 +2088,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.665</data>
-      <data key="n_y">8.355</data>
-      <data key="n_z">0.88</data>
+      <data key="n_x">-67.316</data>
+      <data key="n_y">-1.005</data>
+      <data key="n_z">1.102</data>
     </node>
     <node id="RMDDR">
       <data key="n_kind">neuron</data>
@@ -2098,9 +2098,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.665</data>
-      <data key="n_y">8.355</data>
-      <data key="n_z">-1.39</data>
+      <data key="n_x">-67.316</data>
+      <data key="n_y">-1.005</data>
+      <data key="n_z">-1.168</data>
     </node>
     <node id="RMDL">
       <data key="n_kind">neuron</data>
@@ -2108,9 +2108,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.05</data>
-      <data key="n_y">9.065</data>
-      <data key="n_z">0.78</data>
+      <data key="n_x">-67.897</data>
+      <data key="n_y">-0.452</data>
+      <data key="n_z">1.002</data>
     </node>
     <node id="RMDR">
       <data key="n_kind">neuron</data>
@@ -2118,9 +2118,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.05</data>
-      <data key="n_y">9.065</data>
-      <data key="n_z">-1.32</data>
+      <data key="n_x">-67.897</data>
+      <data key="n_y">-0.452</data>
+      <data key="n_z">-1.098</data>
     </node>
     <node id="RMDVL">
       <data key="n_kind">neuron</data>
@@ -2128,9 +2128,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.09</data>
-      <data key="n_y">9.705</data>
-      <data key="n_z">1.13</data>
+      <data key="n_x">-68.139</data>
+      <data key="n_y">0.141</data>
+      <data key="n_z">1.352</data>
     </node>
     <node id="RMDVR">
       <data key="n_kind">neuron</data>
@@ -2138,9 +2138,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.09</data>
-      <data key="n_y">9.705</data>
-      <data key="n_z">-1.65</data>
+      <data key="n_x">-68.139</data>
+      <data key="n_y">0.141</data>
+      <data key="n_z">-1.428</data>
     </node>
     <node id="RMED">
       <data key="n_kind">neuron</data>
@@ -2148,9 +2148,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-65.0</data>
-      <data key="n_y">12.525</data>
-      <data key="n_z">-0.14</data>
+      <data key="n_x">-69.968</data>
+      <data key="n_y">2.492</data>
+      <data key="n_z">0.082</data>
     </node>
     <node id="RMEL">
       <data key="n_kind">neuron</data>
@@ -2158,9 +2158,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-64.73</data>
-      <data key="n_y">10.222</data>
-      <data key="n_z">1.09</data>
+      <data key="n_x">-68.918</data>
+      <data key="n_y">0.418</data>
+      <data key="n_z">1.312</data>
     </node>
     <node id="RMER">
       <data key="n_kind">neuron</data>
@@ -2168,9 +2168,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-64.73</data>
-      <data key="n_y">10.222</data>
-      <data key="n_z">-1.62</data>
+      <data key="n_x">-68.918</data>
+      <data key="n_y">0.418</data>
+      <data key="n_z">-1.398</data>
     </node>
     <node id="RMEV">
       <data key="n_kind">neuron</data>
@@ -2178,9 +2178,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-64.443</data>
-      <data key="n_y">7.958</data>
-      <data key="n_z">-0.247</data>
+      <data key="n_x">-67.916</data>
+      <data key="n_y">-1.627</data>
+      <data key="n_z">-0.025</data>
     </node>
     <node id="RMFL">
       <data key="n_kind">neuron</data>
@@ -2188,9 +2188,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.86</data>
-      <data key="n_y">7.645</data>
-      <data key="n_z">0.38</data>
+      <data key="n_x">-66.357</data>
+      <data key="n_y">-1.441</data>
+      <data key="n_z">0.602</data>
     </node>
     <node id="RMFR">
       <data key="n_kind">neuron</data>
@@ -2198,9 +2198,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-62.86</data>
-      <data key="n_y">7.645</data>
-      <data key="n_z">-0.92</data>
+      <data key="n_x">-66.357</data>
+      <data key="n_y">-1.441</data>
+      <data key="n_z">-0.698</data>
     </node>
     <node id="RMGL">
       <data key="n_kind">neuron</data>
@@ -2208,9 +2208,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.51</data>
-      <data key="n_y">7.365</data>
-      <data key="n_z">1.81</data>
+      <data key="n_x">-61.151</data>
+      <data key="n_y">-0.05</data>
+      <data key="n_z">2.032</data>
     </node>
     <node id="RMGR">
       <data key="n_kind">neuron</data>
@@ -2218,9 +2218,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.51</data>
-      <data key="n_y">7.365</data>
-      <data key="n_z">-2.34</data>
+      <data key="n_x">-61.151</data>
+      <data key="n_y">-0.05</data>
+      <data key="n_z">-2.118</data>
     </node>
     <node id="RMHL">
       <data key="n_kind">neuron</data>
@@ -2228,9 +2228,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.03</data>
-      <data key="n_y">7.965</data>
-      <data key="n_z">0.38</data>
+      <data key="n_x">-66.603</data>
+      <data key="n_y">-1.184</data>
+      <data key="n_z">0.602</data>
     </node>
     <node id="RMHR">
       <data key="n_kind">neuron</data>
@@ -2238,9 +2238,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.03</data>
-      <data key="n_y">7.965</data>
-      <data key="n_z">-0.9</data>
+      <data key="n_x">-66.603</data>
+      <data key="n_y">-1.184</data>
+      <data key="n_z">-0.678</data>
     </node>
     <node id="SAADL">
       <data key="n_kind">neuron</data>
@@ -2248,9 +2248,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.884</data>
-      <data key="n_y">9.251</data>
-      <data key="n_z">-0.778</data>
+      <data key="n_x">-67.799</data>
+      <data key="n_y">-0.223</data>
+      <data key="n_z">-0.556</data>
     </node>
     <node id="SAADR">
       <data key="n_kind">neuron</data>
@@ -2258,9 +2258,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.884</data>
-      <data key="n_y">9.251</data>
-      <data key="n_z">0.266</data>
+      <data key="n_x">-67.799</data>
+      <data key="n_y">-0.223</data>
+      <data key="n_z">0.488</data>
     </node>
     <node id="SAAVL">
       <data key="n_kind">neuron</data>
@@ -2268,9 +2268,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.03</data>
-      <data key="n_y">9.91</data>
-      <data key="n_z">0.94</data>
+      <data key="n_x">-68.148</data>
+      <data key="n_y">0.355</data>
+      <data key="n_z">1.162</data>
     </node>
     <node id="SAAVR">
       <data key="n_kind">neuron</data>
@@ -2278,9 +2278,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.03</data>
-      <data key="n_y">9.91</data>
-      <data key="n_z">-1.475</data>
+      <data key="n_x">-68.148</data>
+      <data key="n_y">0.355</data>
+      <data key="n_z">-1.253</data>
     </node>
     <node id="SABD">
       <data key="n_kind">neuron</data>
@@ -2288,9 +2288,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-56.81</data>
-      <data key="n_y">3.81</data>
-      <data key="n_z">-0.48</data>
+      <data key="n_x">-58.924</data>
+      <data key="n_y">-3.008</data>
+      <data key="n_z">-0.258</data>
     </node>
     <node id="SABVL">
       <data key="n_kind">neuron</data>
@@ -2298,9 +2298,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-59.7</data>
-      <data key="n_y">5.695</data>
-      <data key="n_z">0.825</data>
+      <data key="n_x">-62.682</data>
+      <data key="n_y">-2.378</data>
+      <data key="n_z">1.047</data>
     </node>
     <node id="SABVR">
       <data key="n_kind">neuron</data>
@@ -2308,9 +2308,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-59.7</data>
-      <data key="n_y">5.695</data>
-      <data key="n_z">-1.46</data>
+      <data key="n_x">-62.682</data>
+      <data key="n_y">-2.378</data>
+      <data key="n_z">-1.238</data>
     </node>
     <node id="SDQL">
       <data key="n_kind">neuron</data>
@@ -2318,9 +2318,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">34.71</data>
-      <data key="n_y">4.665</data>
-      <data key="n_z">4.44</data>
+      <data key="n_x">37.608</data>
+      <data key="n_y">1.66</data>
+      <data key="n_z">4.662</data>
     </node>
     <node id="SDQR">
       <data key="n_kind">neuron</data>
@@ -2328,9 +2328,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-36.2</data>
-      <data key="n_y">-1.285</data>
-      <data key="n_z">-2.68</data>
+      <data key="n_x">-38.118</data>
+      <data key="n_y">3.311</data>
+      <data key="n_z">-2.458</data>
     </node>
     <node id="SIADL">
       <data key="n_kind">neuron</data>
@@ -2338,9 +2338,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.382</data>
-      <data key="n_y">9.618</data>
-      <data key="n_z">-0.632</data>
+      <data key="n_x">-67.438</data>
+      <data key="n_y">0.284</data>
+      <data key="n_z">-0.41</data>
     </node>
     <node id="SIADR">
       <data key="n_kind">neuron</data>
@@ -2348,9 +2348,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.69</data>
-      <data key="n_y">9.555</data>
-      <data key="n_z">0.083</data>
+      <data key="n_x">-67.712</data>
+      <data key="n_y">0.127</data>
+      <data key="n_z">0.305</data>
     </node>
     <node id="SIAVL">
       <data key="n_kind">neuron</data>
@@ -2358,9 +2358,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-61.81</data>
-      <data key="n_y">7.275</data>
-      <data key="n_z">1.35</data>
+      <data key="n_x">-65.259</data>
+      <data key="n_y">-1.494</data>
+      <data key="n_z">1.572</data>
     </node>
     <node id="SIAVR">
       <data key="n_kind">neuron</data>
@@ -2368,9 +2368,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-61.81</data>
-      <data key="n_y">7.275</data>
-      <data key="n_z">-1.88</data>
+      <data key="n_x">-65.259</data>
+      <data key="n_y">-1.494</data>
+      <data key="n_z">-1.658</data>
     </node>
     <node id="SIBDL">
       <data key="n_kind">neuron</data>
@@ -2378,9 +2378,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.677</data>
-      <data key="n_y">9.985</data>
-      <data key="n_z">-0.893</data>
+      <data key="n_x">-67.837</data>
+      <data key="n_y">0.539</data>
+      <data key="n_z">-0.671</data>
     </node>
     <node id="SIBDR">
       <data key="n_kind">neuron</data>
@@ -2388,9 +2388,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.677</data>
-      <data key="n_y">9.985</data>
-      <data key="n_z">0.353</data>
+      <data key="n_x">-67.837</data>
+      <data key="n_y">0.539</data>
+      <data key="n_z">0.575</data>
     </node>
     <node id="SIBVL">
       <data key="n_kind">neuron</data>
@@ -2398,9 +2398,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.823</data>
-      <data key="n_y">7.907</data>
-      <data key="n_z">-0.373</data>
+      <data key="n_x">-67.327</data>
+      <data key="n_y">-1.481</data>
+      <data key="n_z">-0.151</data>
     </node>
     <node id="SIBVR">
       <data key="n_kind">neuron</data>
@@ -2408,9 +2408,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.823</data>
-      <data key="n_y">7.907</data>
-      <data key="n_z">-0.393</data>
+      <data key="n_x">-67.327</data>
+      <data key="n_y">-1.481</data>
+      <data key="n_z">-0.171</data>
     </node>
     <node id="SMBDL">
       <data key="n_kind">neuron</data>
@@ -2418,9 +2418,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.71</data>
-      <data key="n_y">7.445</data>
-      <data key="n_z">0.78</data>
+      <data key="n_x">-66.155</data>
+      <data key="n_y">-1.588</data>
+      <data key="n_z">1.002</data>
     </node>
     <node id="SMBDR">
       <data key="n_kind">neuron</data>
@@ -2428,9 +2428,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.71</data>
-      <data key="n_y">7.445</data>
-      <data key="n_z">-1.24</data>
+      <data key="n_x">-66.155</data>
+      <data key="n_y">-1.588</data>
+      <data key="n_z">-1.018</data>
     </node>
     <node id="SMBVL">
       <data key="n_kind">neuron</data>
@@ -2438,9 +2438,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.54</data>
-      <data key="n_y">7.435</data>
-      <data key="n_z">0.245</data>
+      <data key="n_x">-66.0</data>
+      <data key="n_y">-1.549</data>
+      <data key="n_z">0.467</data>
     </node>
     <node id="SMBVR">
       <data key="n_kind">neuron</data>
@@ -2448,9 +2448,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-62.54</data>
-      <data key="n_y">7.435</data>
-      <data key="n_z">-0.76</data>
+      <data key="n_x">-66.0</data>
+      <data key="n_y">-1.549</data>
+      <data key="n_z">-0.538</data>
     </node>
     <node id="SMDDL">
       <data key="n_kind">neuron</data>
@@ -2458,9 +2458,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.1</data>
-      <data key="n_y">7.645</data>
-      <data key="n_z">0.81</data>
+      <data key="n_x">-66.577</data>
+      <data key="n_y">-1.511</data>
+      <data key="n_z">1.032</data>
     </node>
     <node id="SMDDR">
       <data key="n_kind">neuron</data>
@@ -2468,9 +2468,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-63.1</data>
-      <data key="n_y">7.645</data>
-      <data key="n_z">-1.33</data>
+      <data key="n_x">-66.577</data>
+      <data key="n_y">-1.511</data>
+      <data key="n_z">-1.108</data>
     </node>
     <node id="SMDVL">
       <data key="n_kind">neuron</data>
@@ -2478,9 +2478,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.04</data>
-      <data key="n_y">10.155</data>
-      <data key="n_z">1.1</data>
+      <data key="n_x">-68.241</data>
+      <data key="n_y">0.583</data>
+      <data key="n_z">1.322</data>
     </node>
     <node id="SMDVR">
       <data key="n_kind">neuron</data>
@@ -2488,9 +2488,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-64.04</data>
-      <data key="n_y">10.155</data>
-      <data key="n_z">-1.62</data>
+      <data key="n_x">-68.241</data>
+      <data key="n_y">0.583</data>
+      <data key="n_z">-1.398</data>
     </node>
     <node id="URADL">
       <data key="n_kind">neuron</data>
@@ -2498,9 +2498,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-66.78</data>
-      <data key="n_y">11.265</data>
-      <data key="n_z">1.16</data>
+      <data key="n_x">-71.204</data>
+      <data key="n_y">0.697</data>
+      <data key="n_z">1.382</data>
     </node>
     <node id="URADR">
       <data key="n_kind">neuron</data>
@@ -2508,9 +2508,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-66.78</data>
-      <data key="n_y">11.265</data>
-      <data key="n_z">-1.7</data>
+      <data key="n_x">-71.204</data>
+      <data key="n_y">0.697</data>
+      <data key="n_z">-1.478</data>
     </node>
     <node id="URAVL">
       <data key="n_kind">neuron</data>
@@ -2518,9 +2518,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-65.77</data>
-      <data key="n_y">9.105</data>
-      <data key="n_z">0.225</data>
+      <data key="n_x">-69.517</data>
+      <data key="n_y">-0.985</data>
+      <data key="n_z">0.447</data>
     </node>
     <node id="URAVR">
       <data key="n_kind">neuron</data>
@@ -2528,9 +2528,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-65.77</data>
-      <data key="n_y">9.105</data>
-      <data key="n_z">-0.755</data>
+      <data key="n_x">-69.517</data>
+      <data key="n_y">-0.985</data>
+      <data key="n_z">-0.533</data>
     </node>
     <node id="URBL">
       <data key="n_kind">neuron</data>
@@ -2538,9 +2538,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-65.84</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">1.17</data>
+      <data key="n_x">-70.003</data>
+      <data key="n_y">0.147</data>
+      <data key="n_z">1.392</data>
     </node>
     <node id="URBR">
       <data key="n_kind">neuron</data>
@@ -2548,9 +2548,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-65.84</data>
-      <data key="n_y">10.335</data>
-      <data key="n_z">-1.705</data>
+      <data key="n_x">-70.003</data>
+      <data key="n_y">0.147</data>
+      <data key="n_z">-1.483</data>
     </node>
     <node id="URXL">
       <data key="n_kind">neuron</data>
@@ -2558,9 +2558,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.825</data>
-      <data key="n_y">10.48</data>
-      <data key="n_z">0.77</data>
+      <data key="n_x">-68.136</data>
+      <data key="n_y">0.96</data>
+      <data key="n_z">0.992</data>
     </node>
     <node id="URXR">
       <data key="n_kind">neuron</data>
@@ -2568,9 +2568,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.825</data>
-      <data key="n_y">10.48</data>
-      <data key="n_z">-1.31</data>
+      <data key="n_x">-68.136</data>
+      <data key="n_y">0.96</data>
+      <data key="n_z">-1.088</data>
     </node>
     <node id="URYDL">
       <data key="n_kind">neuron</data>
@@ -2578,9 +2578,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.135</data>
-      <data key="n_y">11.205</data>
-      <data key="n_z">0.985</data>
+      <data key="n_x">-70.58</data>
+      <data key="n_y">0.862</data>
+      <data key="n_z">1.207</data>
     </node>
     <node id="URYDR">
       <data key="n_kind">neuron</data>
@@ -2588,9 +2588,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.135</data>
-      <data key="n_y">11.205</data>
-      <data key="n_z">-1.52</data>
+      <data key="n_x">-70.58</data>
+      <data key="n_y">0.862</data>
+      <data key="n_z">-1.298</data>
     </node>
     <node id="URYVL">
       <data key="n_kind">neuron</data>
@@ -2598,9 +2598,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.035</data>
-      <data key="n_y">9.895</data>
-      <data key="n_z">0.84</data>
+      <data key="n_x">-70.035</data>
+      <data key="n_y">-0.333</data>
+      <data key="n_z">1.062</data>
     </node>
     <node id="URYVR">
       <data key="n_kind">neuron</data>
@@ -2608,9 +2608,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Glutamate</data>
-      <data key="n_x">-66.035</data>
-      <data key="n_y">9.895</data>
-      <data key="n_z">-1.38</data>
+      <data key="n_x">-70.035</data>
+      <data key="n_y">-0.333</data>
+      <data key="n_z">-1.158</data>
     </node>
     <node id="VA1">
       <data key="n_kind">neuron</data>
@@ -2618,9 +2618,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-56.96</data>
-      <data key="n_y">3.175</data>
-      <data key="n_z">-0.11</data>
+      <data key="n_x">-58.773</data>
+      <data key="n_y">-3.642</data>
+      <data key="n_z">0.112</data>
     </node>
     <node id="VA10">
       <data key="n_kind">neuron</data>
@@ -2628,9 +2628,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">41.075</data>
-      <data key="n_y">-3.425</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">45.558</data>
+      <data key="n_y">-4.74</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA11">
       <data key="n_kind">neuron</data>
@@ -2638,9 +2638,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">52.62</data>
-      <data key="n_y">-4.425</data>
-      <data key="n_z">-0.15</data>
+      <data key="n_x">56.671</data>
+      <data key="n_y">-4.059</data>
+      <data key="n_z">0.072</data>
     </node>
     <node id="VA12">
       <data key="n_kind">neuron</data>
@@ -2648,9 +2648,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">62.64</data>
-      <data key="n_y">-2.805</data>
-      <data key="n_z">0.14</data>
+      <data key="n_x">66.279</data>
+      <data key="n_y">-2.04</data>
+      <data key="n_z">0.362</data>
     </node>
     <node id="VA2">
       <data key="n_kind">neuron</data>
@@ -2658,9 +2658,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-53.27</data>
-      <data key="n_y">0.035</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-53.55</data>
+      <data key="n_y">-4.443</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA3">
       <data key="n_kind">neuron</data>
@@ -2668,9 +2668,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-46.67</data>
-      <data key="n_y">-4.45</data>
-      <data key="n_z">-0.135</data>
+      <data key="n_x">-45.629</data>
+      <data key="n_y">-4.586</data>
+      <data key="n_z">0.087</data>
     </node>
     <node id="VA4">
       <data key="n_kind">neuron</data>
@@ -2678,9 +2678,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-33.75</data>
-      <data key="n_y">-10.915</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-32.256</data>
+      <data key="n_y">-4.617</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA5">
       <data key="n_kind">neuron</data>
@@ -2688,9 +2688,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-20.71</data>
-      <data key="n_y">-12.385</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-20.916</data>
+      <data key="n_y">-4.919</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA6">
       <data key="n_kind">neuron</data>
@@ -2698,9 +2698,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-5.54</data>
-      <data key="n_y">-7.405</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-7.024</data>
+      <data key="n_y">-5.009</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA7">
       <data key="n_kind">neuron</data>
@@ -2708,9 +2708,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">9.76</data>
-      <data key="n_y">1.06</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">11.594</data>
+      <data key="n_y">-4.12</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VA8">
       <data key="n_kind">neuron</data>
@@ -2718,9 +2718,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">20.21</data>
-      <data key="n_y">1.505</data>
-      <data key="n_z">-0.2</data>
+      <data key="n_x">23.525</data>
+      <data key="n_y">-4.346</data>
+      <data key="n_z">0.022</data>
     </node>
     <node id="VA9">
       <data key="n_kind">neuron</data>
@@ -2728,9 +2728,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">31.915</data>
-      <data key="n_y">-0.985</data>
-      <data key="n_z">-0.2</data>
+      <data key="n_x">36.379</data>
+      <data key="n_y">-4.522</data>
+      <data key="n_z">0.022</data>
     </node>
     <node id="VB1">
       <data key="n_kind">neuron</data>
@@ -2738,9 +2738,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-59.14</data>
-      <data key="n_y">4.105</data>
-      <data key="n_z">-0.15</data>
+      <data key="n_x">-61.502</data>
+      <data key="n_y">-3.681</data>
+      <data key="n_z">0.072</data>
     </node>
     <node id="VB10">
       <data key="n_kind">neuron</data>
@@ -2748,9 +2748,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">33.765</data>
-      <data key="n_y">-1.455</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">38.269</data>
+      <data key="n_y">-4.497</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VB11">
       <data key="n_kind">neuron</data>
@@ -2758,9 +2758,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">42.615</data>
-      <data key="n_y">-3.565</data>
-      <data key="n_z">-0.205</data>
+      <data key="n_x">47.021</data>
+      <data key="n_y">-4.587</data>
+      <data key="n_z">0.017</data>
     </node>
     <node id="VB2">
       <data key="n_kind">neuron</data>
@@ -2768,9 +2768,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-60.51</data>
-      <data key="n_y">4.795</data>
-      <data key="n_z">-0.24</data>
+      <data key="n_x">-63.211</data>
+      <data key="n_y">-3.489</data>
+      <data key="n_z">-0.018</data>
     </node>
     <node id="VB3">
       <data key="n_kind">neuron</data>
@@ -2778,9 +2778,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-51.895</data>
-      <data key="n_y">-0.92</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-51.859</data>
+      <data key="n_y">-4.487</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VB4">
       <data key="n_kind">neuron</data>
@@ -2788,9 +2788,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-44.5</data>
-      <data key="n_y">-5.875</data>
-      <data key="n_z">-0.24</data>
+      <data key="n_x">-43.17</data>
+      <data key="n_y">-4.669</data>
+      <data key="n_z">-0.018</data>
     </node>
     <node id="VB5">
       <data key="n_kind">neuron</data>
@@ -2798,9 +2798,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-31.76</data>
-      <data key="n_y">-11.605</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-30.493</data>
+      <data key="n_y">-4.72</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VB6">
       <data key="n_kind">neuron</data>
@@ -2808,9 +2808,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-17.165</data>
-      <data key="n_y">-11.715</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">-17.882</data>
+      <data key="n_y">-4.712</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VB7">
       <data key="n_kind">neuron</data>
@@ -2818,9 +2818,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-1.56</data>
-      <data key="n_y">-4.047</data>
-      <data key="n_z">-1.775</data>
+      <data key="n_x">-2.051</data>
+      <data key="n_y">-4.18</data>
+      <data key="n_z">-1.553</data>
     </node>
     <node id="VB8">
       <data key="n_kind">neuron</data>
@@ -2828,9 +2828,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">11.91</data>
-      <data key="n_y">1.4</data>
-      <data key="n_z">-0.205</data>
+      <data key="n_x">14.152</data>
+      <data key="n_y">-4.276</data>
+      <data key="n_z">0.017</data>
     </node>
     <node id="VB9">
       <data key="n_kind">neuron</data>
@@ -2838,9 +2838,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">22.06</data>
-      <data key="n_y">1.465</data>
-      <data key="n_z">-0.21</data>
+      <data key="n_x">25.503</data>
+      <data key="n_y">-4.227</data>
+      <data key="n_z">0.012</data>
     </node>
     <node id="VC1">
       <data key="n_kind">neuron</data>
@@ -2848,9 +2848,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-43.855</data>
-      <data key="n_y">-6.325</data>
-      <data key="n_z">0.015</data>
+      <data key="n_x">-42.47</data>
+      <data key="n_y">-4.734</data>
+      <data key="n_z">0.237</data>
     </node>
     <node id="VC2">
       <data key="n_kind">neuron</data>
@@ -2858,9 +2858,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-30.915</data>
-      <data key="n_y">-11.855</data>
-      <data key="n_z">0.035</data>
+      <data key="n_x">-29.888</data>
+      <data key="n_y">-4.779</data>
+      <data key="n_z">0.257</data>
     </node>
     <node id="VC3">
       <data key="n_kind">neuron</data>
@@ -2868,9 +2868,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">-11.14</data>
-      <data key="n_y">-9.975</data>
-      <data key="n_z">-0.13</data>
+      <data key="n_x">-12.629</data>
+      <data key="n_y">-4.804</data>
+      <data key="n_z">0.092</data>
     </node>
     <node id="VC4">
       <data key="n_kind">neuron</data>
@@ -2878,9 +2878,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine,Serotonin</data>
-      <data key="n_x">-1.08</data>
-      <data key="n_y">-4.015</data>
-      <data key="n_z">-0.07</data>
+      <data key="n_x">-1.603</data>
+      <data key="n_y">-4.404</data>
+      <data key="n_z">0.152</data>
     </node>
     <node id="VC5">
       <data key="n_kind">neuron</data>
@@ -2888,9 +2888,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine,Serotonin</data>
-      <data key="n_x">3.46</data>
-      <data key="n_y">-1.675</data>
-      <data key="n_z">-0.07</data>
+      <data key="n_x">4.054</data>
+      <data key="n_y">-4.501</data>
+      <data key="n_z">0.152</data>
     </node>
     <node id="VC6">
       <data key="n_kind">neuron</data>
@@ -2898,9 +2898,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">excitatory</data>
       <data key="n_neurotransmitters">Acetylcholine</data>
-      <data key="n_x">24.985</data>
-      <data key="n_y">1.025</data>
-      <data key="n_z">-0.205</data>
+      <data key="n_x">28.828</data>
+      <data key="n_y">-4.253</data>
+      <data key="n_z">0.017</data>
     </node>
     <node id="VD1">
       <data key="n_kind">neuron</data>
@@ -2908,9 +2908,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-55.57</data>
-      <data key="n_y">1.635</data>
-      <data key="n_z">0.02</data>
+      <data key="n_x">-56.526</data>
+      <data key="n_y">-4.319</data>
+      <data key="n_z">0.242</data>
     </node>
     <node id="VD10">
       <data key="n_kind">neuron</data>
@@ -2918,9 +2918,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">37.37</data>
-      <data key="n_y">-2.475</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">41.894</data>
+      <data key="n_y">-4.603</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="VD11">
       <data key="n_kind">neuron</data>
@@ -2928,9 +2928,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">46.91</data>
-      <data key="n_y">-4.135</data>
-      <data key="n_z">0.0</data>
+      <data key="n_x">51.162</data>
+      <data key="n_y">-4.47</data>
+      <data key="n_z">0.222</data>
     </node>
     <node id="VD12">
       <data key="n_kind">neuron</data>
@@ -2938,9 +2938,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">59.25</data>
-      <data key="n_y">-3.805</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">63.03</data>
+      <data key="n_y">-3.107</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="VD13">
       <data key="n_kind">neuron</data>
@@ -2948,9 +2948,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">66.12</data>
-      <data key="n_y">-1.325</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">69.531</data>
+      <data key="n_y">-1.09</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="VD2">
       <data key="n_kind">neuron</data>
@@ -2958,9 +2958,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-55.06</data>
-      <data key="n_y">1.295</data>
-      <data key="n_z">0.03</data>
+      <data key="n_x">-55.856</data>
+      <data key="n_y">-4.345</data>
+      <data key="n_z">0.252</data>
     </node>
     <node id="VD3">
       <data key="n_kind">neuron</data>
@@ -2968,9 +2968,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-47.47</data>
-      <data key="n_y">-3.865</data>
-      <data key="n_z">0.0</data>
+      <data key="n_x">-46.594</data>
+      <data key="n_y">-4.523</data>
+      <data key="n_z">0.222</data>
     </node>
     <node id="VD4">
       <data key="n_kind">neuron</data>
@@ -2978,9 +2978,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-37.29</data>
-      <data key="n_y">-9.715</data>
-      <data key="n_z">0.0</data>
+      <data key="n_x">-35.575</data>
+      <data key="n_y">-4.793</data>
+      <data key="n_z">0.222</data>
     </node>
     <node id="VD5">
       <data key="n_kind">neuron</data>
@@ -2988,9 +2988,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-23.51</data>
-      <data key="n_y">-12.525</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">-23.459</data>
+      <data key="n_y">-4.931</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="VD6">
       <data key="n_kind">neuron</data>
@@ -2998,9 +2998,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">-10.13</data>
-      <data key="n_y">-9.605</data>
-      <data key="n_z">0.02</data>
+      <data key="n_x">-11.638</data>
+      <data key="n_y">-4.869</data>
+      <data key="n_z">0.242</data>
     </node>
     <node id="VD7">
       <data key="n_kind">neuron</data>
@@ -3008,9 +3008,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">1.74</data>
-      <data key="n_y">-2.015</data>
-      <data key="n_z">-2.31</data>
+      <data key="n_x">2.133</data>
+      <data key="n_y">-4.057</data>
+      <data key="n_z">-2.088</data>
     </node>
     <node id="VD8">
       <data key="n_kind">neuron</data>
@@ -3018,9 +3018,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">17.17</data>
-      <data key="n_y">1.615</data>
-      <data key="n_z">0.01</data>
+      <data key="n_x">20.297</data>
+      <data key="n_y">-4.386</data>
+      <data key="n_z">0.232</data>
     </node>
     <node id="VD9">
       <data key="n_kind">neuron</data>
@@ -3028,9 +3028,9 @@
       <data key="n_system">somatic</data>
       <data key="n_polarity">inhibitory</data>
       <data key="n_neurotransmitters">GABA</data>
-      <data key="n_x">28.45</data>
-      <data key="n_y">0.065</data>
-      <data key="n_z">0.0</data>
+      <data key="n_x">32.717</data>
+      <data key="n_y">-4.407</data>
+      <data key="n_z">0.222</data>
     </node>
     <node id="MDL01">
       <data key="n_kind">muscle</data>
@@ -3038,9 +3038,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-72.507</data>
+      <data key="n_y">3.574</data>
+      <data key="n_z">3.574</data>
     </node>
     <node id="MDL02">
       <data key="n_kind">muscle</data>
@@ -3048,9 +3048,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-66.159</data>
+      <data key="n_y">4.541</data>
+      <data key="n_z">4.541</data>
     </node>
     <node id="MDL03">
       <data key="n_kind">muscle</data>
@@ -3058,9 +3058,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-51.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-59.81</data>
+      <data key="n_y">5.221</data>
+      <data key="n_z">5.221</data>
     </node>
     <node id="MDL04">
       <data key="n_kind">muscle</data>
@@ -3068,9 +3068,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-45.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-53.462</data>
+      <data key="n_y">5.635</data>
+      <data key="n_z">5.635</data>
     </node>
     <node id="MDL05">
       <data key="n_kind">muscle</data>
@@ -3078,9 +3078,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-39.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-47.113</data>
+      <data key="n_y">5.79</data>
+      <data key="n_z">5.79</data>
     </node>
     <node id="MDL06">
       <data key="n_kind">muscle</data>
@@ -3088,9 +3088,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-33.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-40.765</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL07">
       <data key="n_kind">muscle</data>
@@ -3098,9 +3098,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-27.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-34.416</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL08">
       <data key="n_kind">muscle</data>
@@ -3108,9 +3108,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-21.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-28.068</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL09">
       <data key="n_kind">muscle</data>
@@ -3118,9 +3118,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-15.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-21.72</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL10">
       <data key="n_kind">muscle</data>
@@ -3128,9 +3128,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-9.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-15.371</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL11">
       <data key="n_kind">muscle</data>
@@ -3138,9 +3138,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-3.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-9.023</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL12">
       <data key="n_kind">muscle</data>
@@ -3148,9 +3148,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">2.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-2.674</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL13">
       <data key="n_kind">muscle</data>
@@ -3158,9 +3158,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">8.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">3.674</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL14">
       <data key="n_kind">muscle</data>
@@ -3168,9 +3168,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">14.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">10.023</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL15">
       <data key="n_kind">muscle</data>
@@ -3178,9 +3178,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">20.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">16.371</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL16">
       <data key="n_kind">muscle</data>
@@ -3188,9 +3188,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">26.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">22.72</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL17">
       <data key="n_kind">muscle</data>
@@ -3198,9 +3198,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">32.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">29.068</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL18">
       <data key="n_kind">muscle</data>
@@ -3208,9 +3208,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">38.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">35.416</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL19">
       <data key="n_kind">muscle</data>
@@ -3218,9 +3218,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">44.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">41.765</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MDL20">
       <data key="n_kind">muscle</data>
@@ -3228,9 +3228,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">50.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">48.113</data>
+      <data key="n_y">5.668</data>
+      <data key="n_z">5.668</data>
     </node>
     <node id="MDL21">
       <data key="n_kind">muscle</data>
@@ -3238,9 +3238,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">56.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">54.462</data>
+      <data key="n_y">5.32</data>
+      <data key="n_z">5.32</data>
     </node>
     <node id="MDL22">
       <data key="n_kind">muscle</data>
@@ -3248,9 +3248,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">62.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">60.81</data>
+      <data key="n_y">4.754</data>
+      <data key="n_z">4.754</data>
     </node>
     <node id="MDL23">
       <data key="n_kind">muscle</data>
@@ -3258,9 +3258,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">68.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">67.159</data>
+      <data key="n_y">3.977</data>
+      <data key="n_z">3.977</data>
     </node>
     <node id="MDL24">
       <data key="n_kind">muscle</data>
@@ -3268,9 +3268,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">74.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">73.507</data>
+      <data key="n_y">2.994</data>
+      <data key="n_z">2.994</data>
     </node>
     <node id="MDR01">
       <data key="n_kind">muscle</data>
@@ -3278,9 +3278,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-72.507</data>
+      <data key="n_y">3.574</data>
+      <data key="n_z">-3.574</data>
     </node>
     <node id="MDR02">
       <data key="n_kind">muscle</data>
@@ -3288,9 +3288,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-66.159</data>
+      <data key="n_y">4.541</data>
+      <data key="n_z">-4.541</data>
     </node>
     <node id="MDR03">
       <data key="n_kind">muscle</data>
@@ -3298,9 +3298,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-51.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-59.81</data>
+      <data key="n_y">5.221</data>
+      <data key="n_z">-5.221</data>
     </node>
     <node id="MDR04">
       <data key="n_kind">muscle</data>
@@ -3308,9 +3308,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-45.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-53.462</data>
+      <data key="n_y">5.635</data>
+      <data key="n_z">-5.635</data>
     </node>
     <node id="MDR05">
       <data key="n_kind">muscle</data>
@@ -3318,9 +3318,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-39.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-47.113</data>
+      <data key="n_y">5.79</data>
+      <data key="n_z">-5.79</data>
     </node>
     <node id="MDR06">
       <data key="n_kind">muscle</data>
@@ -3328,9 +3328,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-33.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-40.765</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR07">
       <data key="n_kind">muscle</data>
@@ -3338,9 +3338,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-27.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-34.416</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR08">
       <data key="n_kind">muscle</data>
@@ -3348,9 +3348,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-21.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-28.068</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR09">
       <data key="n_kind">muscle</data>
@@ -3358,9 +3358,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-15.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-21.72</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR10">
       <data key="n_kind">muscle</data>
@@ -3368,9 +3368,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-9.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-15.371</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR11">
       <data key="n_kind">muscle</data>
@@ -3378,9 +3378,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-3.85</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-9.023</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR12">
       <data key="n_kind">muscle</data>
@@ -3388,9 +3388,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">2.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-2.674</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR13">
       <data key="n_kind">muscle</data>
@@ -3398,9 +3398,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">8.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">3.674</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR14">
       <data key="n_kind">muscle</data>
@@ -3408,9 +3408,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">14.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">10.023</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR15">
       <data key="n_kind">muscle</data>
@@ -3418,9 +3418,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">20.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">16.371</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR16">
       <data key="n_kind">muscle</data>
@@ -3428,9 +3428,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">26.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">22.72</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR17">
       <data key="n_kind">muscle</data>
@@ -3438,9 +3438,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">32.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">29.068</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR18">
       <data key="n_kind">muscle</data>
@@ -3448,9 +3448,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">38.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">35.416</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR19">
       <data key="n_kind">muscle</data>
@@ -3458,9 +3458,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">44.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">41.765</data>
+      <data key="n_y">5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MDR20">
       <data key="n_kind">muscle</data>
@@ -3468,9 +3468,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">50.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">48.113</data>
+      <data key="n_y">5.668</data>
+      <data key="n_z">-5.668</data>
     </node>
     <node id="MDR21">
       <data key="n_kind">muscle</data>
@@ -3478,9 +3478,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">56.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">54.462</data>
+      <data key="n_y">5.32</data>
+      <data key="n_z">-5.32</data>
     </node>
     <node id="MDR22">
       <data key="n_kind">muscle</data>
@@ -3488,9 +3488,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">62.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">60.81</data>
+      <data key="n_y">4.754</data>
+      <data key="n_z">-4.754</data>
     </node>
     <node id="MDR23">
       <data key="n_kind">muscle</data>
@@ -3498,9 +3498,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">68.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">67.159</data>
+      <data key="n_y">3.977</data>
+      <data key="n_z">-3.977</data>
     </node>
     <node id="MDR24">
       <data key="n_kind">muscle</data>
@@ -3508,9 +3508,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">74.15</data>
-      <data key="n_y">11.225</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">73.507</data>
+      <data key="n_y">2.994</data>
+      <data key="n_z">-2.994</data>
     </node>
     <node id="MVL01">
       <data key="n_kind">muscle</data>
@@ -3518,9 +3518,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-72.507</data>
+      <data key="n_y">-3.574</data>
+      <data key="n_z">3.574</data>
     </node>
     <node id="MVL02">
       <data key="n_kind">muscle</data>
@@ -3528,9 +3528,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-66.159</data>
+      <data key="n_y">-4.541</data>
+      <data key="n_z">4.541</data>
     </node>
     <node id="MVL03">
       <data key="n_kind">muscle</data>
@@ -3538,9 +3538,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-51.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-59.81</data>
+      <data key="n_y">-5.221</data>
+      <data key="n_z">5.221</data>
     </node>
     <node id="MVL04">
       <data key="n_kind">muscle</data>
@@ -3548,9 +3548,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-45.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-53.462</data>
+      <data key="n_y">-5.635</data>
+      <data key="n_z">5.635</data>
     </node>
     <node id="MVL05">
       <data key="n_kind">muscle</data>
@@ -3558,9 +3558,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-39.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-47.113</data>
+      <data key="n_y">-5.79</data>
+      <data key="n_z">5.79</data>
     </node>
     <node id="MVL06">
       <data key="n_kind">muscle</data>
@@ -3568,9 +3568,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-33.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-40.765</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL07">
       <data key="n_kind">muscle</data>
@@ -3578,9 +3578,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-27.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-34.416</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL08">
       <data key="n_kind">muscle</data>
@@ -3588,9 +3588,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-21.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-28.068</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL09">
       <data key="n_kind">muscle</data>
@@ -3598,9 +3598,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-15.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-21.72</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL10">
       <data key="n_kind">muscle</data>
@@ -3608,9 +3608,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-9.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-15.371</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL11">
       <data key="n_kind">muscle</data>
@@ -3618,9 +3618,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-3.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-9.023</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL12">
       <data key="n_kind">muscle</data>
@@ -3628,9 +3628,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">2.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">-2.674</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL13">
       <data key="n_kind">muscle</data>
@@ -3638,9 +3638,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">8.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">3.674</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL14">
       <data key="n_kind">muscle</data>
@@ -3648,9 +3648,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">14.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">10.023</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL15">
       <data key="n_kind">muscle</data>
@@ -3658,9 +3658,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">20.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">16.371</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL16">
       <data key="n_kind">muscle</data>
@@ -3668,9 +3668,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">26.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">22.72</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL17">
       <data key="n_kind">muscle</data>
@@ -3678,9 +3678,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">32.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">29.068</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL18">
       <data key="n_kind">muscle</data>
@@ -3688,9 +3688,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">38.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">35.416</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL19">
       <data key="n_kind">muscle</data>
@@ -3698,9 +3698,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">44.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">41.765</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">5.791</data>
     </node>
     <node id="MVL20">
       <data key="n_kind">muscle</data>
@@ -3708,9 +3708,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">50.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">48.113</data>
+      <data key="n_y">-5.668</data>
+      <data key="n_z">5.668</data>
     </node>
     <node id="MVL21">
       <data key="n_kind">muscle</data>
@@ -3718,9 +3718,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">56.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">54.462</data>
+      <data key="n_y">-5.32</data>
+      <data key="n_z">5.32</data>
     </node>
     <node id="MVL22">
       <data key="n_kind">muscle</data>
@@ -3728,9 +3728,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">62.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">60.81</data>
+      <data key="n_y">-4.754</data>
+      <data key="n_z">4.754</data>
     </node>
     <node id="MVL23">
       <data key="n_kind">muscle</data>
@@ -3738,9 +3738,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">68.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">7.36</data>
+      <data key="n_x">67.159</data>
+      <data key="n_y">-3.977</data>
+      <data key="n_z">3.977</data>
     </node>
     <node id="MVR01">
       <data key="n_kind">muscle</data>
@@ -3748,9 +3748,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-63.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-72.507</data>
+      <data key="n_y">-3.574</data>
+      <data key="n_z">-3.574</data>
     </node>
     <node id="MVR02">
       <data key="n_kind">muscle</data>
@@ -3758,9 +3758,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-57.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-66.159</data>
+      <data key="n_y">-4.541</data>
+      <data key="n_z">-4.541</data>
     </node>
     <node id="MVR03">
       <data key="n_kind">muscle</data>
@@ -3768,9 +3768,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-51.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-59.81</data>
+      <data key="n_y">-5.221</data>
+      <data key="n_z">-5.221</data>
     </node>
     <node id="MVR04">
       <data key="n_kind">muscle</data>
@@ -3778,9 +3778,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-45.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-53.462</data>
+      <data key="n_y">-5.635</data>
+      <data key="n_z">-5.635</data>
     </node>
     <node id="MVR05">
       <data key="n_kind">muscle</data>
@@ -3788,9 +3788,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-39.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-47.113</data>
+      <data key="n_y">-5.79</data>
+      <data key="n_z">-5.79</data>
     </node>
     <node id="MVR06">
       <data key="n_kind">muscle</data>
@@ -3798,9 +3798,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-33.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-40.765</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR07">
       <data key="n_kind">muscle</data>
@@ -3808,9 +3808,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-27.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-34.416</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR08">
       <data key="n_kind">muscle</data>
@@ -3818,9 +3818,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-21.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-28.068</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR09">
       <data key="n_kind">muscle</data>
@@ -3828,9 +3828,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-15.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-21.72</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR10">
       <data key="n_kind">muscle</data>
@@ -3838,9 +3838,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-9.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-15.371</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR11">
       <data key="n_kind">muscle</data>
@@ -3848,9 +3848,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">-3.85</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-9.023</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR12">
       <data key="n_kind">muscle</data>
@@ -3858,9 +3858,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">2.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">-2.674</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR13">
       <data key="n_kind">muscle</data>
@@ -3868,9 +3868,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">8.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">3.674</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR14">
       <data key="n_kind">muscle</data>
@@ -3878,9 +3878,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">14.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">10.023</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR15">
       <data key="n_kind">muscle</data>
@@ -3888,9 +3888,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">20.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">16.371</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR16">
       <data key="n_kind">muscle</data>
@@ -3898,9 +3898,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">26.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">22.72</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR17">
       <data key="n_kind">muscle</data>
@@ -3908,9 +3908,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">32.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">29.068</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR18">
       <data key="n_kind">muscle</data>
@@ -3918,9 +3918,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">38.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">35.416</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR19">
       <data key="n_kind">muscle</data>
@@ -3928,9 +3928,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">44.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">41.765</data>
+      <data key="n_y">-5.791</data>
+      <data key="n_z">-5.791</data>
     </node>
     <node id="MVR20">
       <data key="n_kind">muscle</data>
@@ -3938,9 +3938,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">50.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">48.113</data>
+      <data key="n_y">-5.668</data>
+      <data key="n_z">-5.668</data>
     </node>
     <node id="MVR21">
       <data key="n_kind">muscle</data>
@@ -3948,9 +3948,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">56.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">54.462</data>
+      <data key="n_y">-5.32</data>
+      <data key="n_z">-5.32</data>
     </node>
     <node id="MVR22">
       <data key="n_kind">muscle</data>
@@ -3958,9 +3958,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">62.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">60.81</data>
+      <data key="n_y">-4.754</data>
+      <data key="n_z">-4.754</data>
     </node>
     <node id="MVR23">
       <data key="n_kind">muscle</data>
@@ -3968,9 +3968,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">68.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">67.159</data>
+      <data key="n_y">-3.977</data>
+      <data key="n_z">-3.977</data>
     </node>
     <node id="MVR24">
       <data key="n_kind">muscle</data>
@@ -3978,9 +3978,9 @@
       <data key="n_system">muscular</data>
       <data key="n_polarity">target</data>
       <data key="n_neurotransmitters" />
-      <data key="n_x">74.15</data>
-      <data key="n_y">-9.575</data>
-      <data key="n_z">-7.04</data>
+      <data key="n_x">73.507</data>
+      <data key="n_y">-2.994</data>
+      <data key="n_z">-2.994</data>
     </node>
     <edge id="e0" source="ADAL" target="ADAL">
       <data key="e_type">chemical</data>

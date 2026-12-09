@@ -261,6 +261,163 @@ def write_graphml(nodes: list[dict], edges: list[dict], out_path: Path) -> None:
     tree.write(out_path, encoding="utf-8", xml_declaration=True)
 
 
+def worm_radius_at_u(u: float) -> float:
+    """정규화 전후 위치 u ∈ [0, 1]에서의 큐티클 외피 반경 (ConnectomeScene.wormRadiusAtU와 동일 기준)."""
+    cu = max(0.0, min(1.0, u))
+    taper_head = math.sin(min(1.0, cu * 4.5) * (math.pi / 2.0)) ** 0.65
+    taper_tail = math.sin(min(1.0, (1.0 - cu) * 3.8) * (math.pi / 2.0)) ** 0.8
+    return max(0.35, 10.5 * taper_head * taper_tail)
+
+
+def _gauss_smooth(pts: list[tuple[float, float, float]], y_eval: float, sigma: float) -> float:
+    num = 0.0
+    den = 0.0
+    for py, pz, w in pts:
+        d = (y_eval - py) / sigma
+        k = w * math.exp(-0.5 * d * d)
+        num += k * pz
+        den += k
+    return num / max(1e-12, den)
+
+
+def _loess_eval(pts: list[tuple[float, float, float]], y_eval: float, sigma: float) -> float:
+    """경계 편향 없는 국소 선형 가우시안 회귀(LOESS)로 S자 곡선 중심선 평가."""
+    s0 = s1 = s2 = sy = sxy = 0.0
+    for py, pz, w in pts:
+        d = (py - y_eval) / sigma
+        k = w * math.exp(-0.5 * d * d)
+        dx = py - y_eval
+        s0 += k
+        s1 += k * dx
+        s2 += k * dx * dx
+        sy += k * pz
+        sxy += k * dx * pz
+    det = s0 * s2 - s1 * s1
+    if abs(det) < 1e-12:
+        return sy / max(1e-12, s0)
+    return (s2 * sy - s1 * sxy) / det
+
+
+def compute_straightened_neuron_positions(
+    neurons: set[str],
+    raw_positions: dict[str, tuple[float, float, float]],
+    scale: float = 0.2,
+) -> dict[str, dict[str, float]]:
+    """
+    OpenWorm VirtualWorm(c302_C_Full.net.nml)의 원천 3D 좌표는 이미 S자로 구부러진 기어가는 자세이므로,
+    해부학적 중심선(인두 중심 + 머리 등/배 쌍 중앙 + 몸통 배쪽 신경삭 법선 보정 + 꼬리 신경절)을
+    LOESS 곡선으로 추출한 뒤 호길이·직교 법선 투영(Frenet straightening)으로 일직선 휴식 자세로 정규화.
+    """
+    # 1. 좌/우 대칭 쌍(99쌍)으로부터 정확한 정중면(raw_x 중심) 산출
+    lr_mids = [
+        0.5 * (raw_positions[nid][0] + raw_positions[nid[:-1] + "R"][0])
+        for nid in neurons
+        if nid.endswith("L") and (nid[:-1] + "R") in neurons
+    ]
+    center_raw_x = sum(lr_mids) / len(lr_mids) if lr_mids else 0.0
+
+    # 2. 해부학적 중심선 앵커 수집: (raw_y, raw_z_center, weight)
+    anchors: list[tuple[float, float, float]] = []
+
+    # (a) 인두 20개 뉴런은 머리 전방의 해부학적 중심축을 직접 정의
+    for nid in PHARYNGEAL_NEURONS:
+        if nid in raw_positions:
+            _, ry, rz = raw_positions[nid]
+            anchors.append((ry, rz, 2.5))
+
+    # (b) 머리 체성 신경의 등/배 대칭 쌍 중앙점
+    for nid in neurons:
+        if nid.endswith("DL") and (nid[:-2] + "VL") in neurons:
+            _, y1, z1 = raw_positions[nid]
+            _, y2, z2 = raw_positions[nid[:-2] + "VL"]
+            if y1 < -240.0:
+                anchors.append((0.5 * (y1 + y2), 0.5 * (z1 + z2), 2.0))
+        elif nid.endswith("DR") and (nid[:-2] + "VR") in neurons:
+            _, y1, z1 = raw_positions[nid]
+            _, y2, z2 = raw_positions[nid[:-2] + "VR"]
+            if y1 < -240.0:
+                anchors.append((0.5 * (y1 + y2), 0.5 * (z1 + z2), 2.0))
+
+    # (c) 몸통 배쪽 신경삭(VNC) 운동 뉴런에서 등쪽 법선 방향(+22.5 µm, 꼬리쪽으로 감쇠)으로 중심선 복원
+    vnc_prefixes = ("VA", "VB", "VC", "VD", "DA", "DB", "DD", "AS")
+    vnc_ids = sorted(
+        (nid for nid in neurons if any(nid.startswith(p) and nid[len(p):].isdigit() for p in vnc_prefixes)),
+        key=lambda nid: raw_positions[nid][1],
+    )
+    vnc_pts = [(raw_positions[nid][1], raw_positions[nid][2], 1.0) for nid in vnc_ids]
+    for nid in vnc_ids:
+        _, ry, rz = raw_positions[nid]
+        if -240.0 <= ry <= 365.0:
+            z_m = _gauss_smooth(vnc_pts, ry - 5.0, sigma=26.0)
+            z_p = _gauss_smooth(vnc_pts, ry + 5.0, sigma=26.0)
+            slope = (z_p - z_m) / 10.0
+            inv_len = 1.0 / math.hypot(slope, 1.0)
+            u_tail = max(0.0, (ry - 300.0) / 80.0)
+            offset = 22.5 * (1.0 - 0.65 * min(1.0, u_tail))
+            anchors.append((ry - slope * inv_len * offset, rz + inv_len * offset, 1.5))
+
+    # (d) 꼬리 신경절
+    for nid in neurons:
+        _, ry, rz = raw_positions[nid]
+        if ry >= 375.0:
+            anchors.append((ry, rz, 1.0))
+
+    # 3. 301-샘플 LOESS 중심선 및 누적 호길이(s) 계산
+    raw_ys = [raw_positions[nid][1] for nid in neurons]
+    y_min_c = min(raw_ys) - 15.0
+    y_max_c = max(raw_ys) + 15.0
+    n_samp = 301
+    curve = [
+        (
+            y_min_c + (y_max_c - y_min_c) * i / (n_samp - 1),
+            _loess_eval(anchors, y_min_c + (y_max_c - y_min_c) * i / (n_samp - 1), sigma=20.0),
+        )
+        for i in range(n_samp)
+    ]
+    arc_s = [0.0]
+    for i in range(1, n_samp):
+        arc_s.append(arc_s[-1] + math.hypot(curve[i][0] - curve[i - 1][0], curve[i][1] - curve[i - 1][1]))
+
+    def project(ry: float, rz: float) -> tuple[float, float]:
+        best_dist2 = 1e18
+        best_s = 0.0
+        best_d = 0.0
+        for i in range(n_samp - 1):
+            y0, z0 = curve[i]
+            y1, z1 = curve[i + 1]
+            vy = y1 - y0
+            vz = z1 - z0
+            seg_l2 = vy * vy + vz * vz
+            t = max(0.0, min(1.0, ((ry - y0) * vy + (rz - z0) * vz) / max(1e-12, seg_l2)))
+            py = y0 + t * vy
+            pz = z0 + t * vz
+            dist2 = (ry - py) ** 2 + (rz - pz) ** 2
+            if dist2 < best_dist2:
+                best_dist2 = dist2
+                seg_l = math.sqrt(seg_l2)
+                best_s = arc_s[i] + t * seg_l
+                best_d = ((ry - py) * (-vz) + (rz - pz) * vy) / seg_l
+        return best_s, best_d
+
+    # 4. 모든 302 뉴런을 직교 호길이 좌표계로 사상 (sceneX=전후, sceneY=배-등, sceneZ=좌-우)
+    projected: dict[str, tuple[float, float, float]] = {}
+    for nid in neurons:
+        rx, ry, rz = raw_positions[nid]
+        s, d = project(ry, rz)
+        projected[nid] = (s, d, rx - center_raw_x)
+
+    all_s = [v[0] for v in projected.values()]
+    mid_s = 0.5 * (min(all_s) + max(all_s))
+    return {
+        nid: {
+            "x": round((s - mid_s) * scale, 3),
+            "y": round(d * scale, 3),
+            "z": round(lx * scale, 3),
+        }
+        for nid, (s, d, lx) in projected.items()
+    }
+
+
 def main() -> None:
     owmeta_path = RAW_DIR / "owmeta_cache.json"
     nml_path = RAW_DIR / "c302_C_Full.net.nml"
@@ -278,24 +435,14 @@ def main() -> None:
 
     raw_positions = load_neuroml_positions(nml_path)
 
-    # 뉴런 좌표 중심 계산 (화면 중앙 정렬용)
-    neuron_raw_y = [raw_positions[n][1] for n in neurons]
-    neuron_raw_z = [raw_positions[n][2] for n in neurons]
-    neuron_raw_x = [raw_positions[n][0] for n in neurons]
-    center_y = (min(neuron_raw_y) + max(neuron_raw_y)) / 2.0
-    center_z = (min(neuron_raw_z) + max(neuron_raw_z)) / 2.0
-    center_x = (min(neuron_raw_x) + max(neuron_raw_x)) / 2.0
-
-    # Three.js 씬 스케일: 선충 전장(~720 µm)을 약 144 world units로 정규화 (1 unit = 5 µm)
+    # Three.js 씬 스케일: 선충 전장(~765 µm 호길이)을 약 153 world units로 정규화 (1 unit = 5 µm)
     scale = 0.2
-
-    def to_scene_pos(rx: float, ry: float, rz: float) -> dict[str, float]:
-        # sceneX: 전후축(머리=음수, 꼬리=양수), sceneY: 배-등축(등=양수), sceneZ: 좌-우축
-        return {
-            "x": round((ry - center_y) * scale, 3),
-            "y": round((rz - center_z) * scale, 3),
-            "z": round((rx - center_x) * scale, 3),
-        }
+    straight_neuron_pos = compute_straightened_neuron_positions(neurons, raw_positions, scale=scale)
+    min_nx = min(p["x"] for p in straight_neuron_pos.values())
+    max_nx = max(p["x"] for p in straight_neuron_pos.values())
+    head_x = min_nx - 8.0
+    tail_x = max_nx + 10.0
+    body_len = tail_x - head_x
 
     # 1. 노드 구축 (뉴런 302 + 체벽 근육 95)
     polarity_map: dict[str, str] = {}
@@ -321,7 +468,7 @@ def main() -> None:
                 "neurotransmitters": neurotransmitters,
                 "receptors": receptors,
                 "polarity": polarity,
-                "position": to_scene_pos(rx, ry, rz),
+                "position": straight_neuron_pos[nid],
                 "rawPosition": {"x": round(rx, 3), "y": round(ry, 3), "z": round(rz, 3)},
                 "inDegree": 0,
                 "outDegree": 0,
@@ -330,12 +477,22 @@ def main() -> None:
             }
         )
 
+    muscle_raw_ys = [raw_positions[mid][1] for mid in muscles]
+    m_min_y = min(muscle_raw_ys)
+    m_max_y = max(muscle_raw_ys)
+    m_span_y = max(1e-6, m_max_y - m_min_y)
+
     for mid in sorted(muscles):
         rx, ry, rz = raw_positions[mid]
         quadrant = mid[1:3]  # DL, DR, VL, VR
-        # NeuroML의 근육 배치(±80 µm)를 뉴런 외곽 실린더 반경(~30~38 µm)에 맞게 압축해 해부학적 비율 유지
-        rx_comp = rx * 0.45
-        rz_comp = rz * 0.65
+        # 4분면 체벽 근육을 직선화된 몸통 전후 범위 및 큐티클 내벽 반경(78%)에 해부학적으로 정합 배치
+        frac = (ry - m_min_y) / m_span_y
+        sx = (min_nx + 4.0) + frac * ((max_nx - 3.0) - (min_nx + 4.0))
+        u_body = (sx - head_x) / body_len
+        r_wall = worm_radius_at_u(u_body) * 0.78
+        sign_y = 1.0 if quadrant[0] == "D" else -1.0
+        sign_z = 1.0 if quadrant[1] == "L" else -1.0
+        diag = math.sqrt(0.5)
         nodes.append(
             {
                 "id": mid,
@@ -346,7 +503,11 @@ def main() -> None:
                 "neurotransmitters": [],
                 "receptors": [],
                 "polarity": "target",
-                "position": to_scene_pos(rx_comp, ry, rz_comp),
+                "position": {
+                    "x": round(sx, 3),
+                    "y": round(sign_y * r_wall * diag, 3),
+                    "z": round(sign_z * r_wall * diag, 3),
+                },
                 "rawPosition": {"x": round(rx, 3), "y": round(ry, 3), "z": round(rz, 3)},
                 "inDegree": 0,
                 "outDegree": 0,
@@ -474,7 +635,7 @@ def main() -> None:
                 "OpenWorm c302 (owmeta_cache.json, c302_C_Full.net.nml)",
             ],
             "coordinateUnits": "micrometers (rawPosition), 1 scene unit = 5 micrometers",
-            "axisMapping": "sceneX=anterior-posterior, sceneY=ventral-dorsal, sceneZ=left-right",
+            "axisMapping": "sceneX=anterior-posterior (centerline-straightened arc-length), sceneY=ventral-dorsal, sceneZ=left-right",
             "polarityAssumption": "Receptor-aware polarity (GluCl, ACh Cl-/Gi, DA/5-HT/TA inhibitory receptors & EXP-1 excitatory GABA) with toggleable GABA-only fallback.",
             "counts": {
                 "neurons": len(neurons),

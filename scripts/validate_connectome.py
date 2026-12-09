@@ -40,6 +40,45 @@ def main() -> None:
             val = n["position"][axis]
             assert isinstance(val, (int, float)) and math.isfinite(val), f"비정상 좌표: {n['id']} {axis}={val}"
 
+    # 해부학적 체형 큐티클 및 인두 내부 수납 검증 (뉴런/인두/근육 돌출 방지)
+    min_nx = min(n["position"]["x"] for n in neurons)
+    max_nx = max(n["position"]["x"] for n in neurons)
+    head_x = min_nx - 8.0
+    tail_x = max_nx + 10.0
+    body_len = tail_x - head_x
+
+    def worm_radius(u: float) -> float:
+        cu = max(0.0, min(1.0, u))
+        th = math.sin(min(1.0, cu * 4.5) * (math.pi / 2.0)) ** 0.65
+        tt = math.sin(min(1.0, (1.0 - cu) * 3.8) * (math.pi / 2.0)) ** 0.8
+        return max(0.35, 10.5 * th * tt)
+
+    for n in nodes:
+        p = n["position"]
+        u = (p["x"] - head_x) / body_len
+        shell_r = worm_radius(u)
+        r = math.hypot(p["y"], p["z"])
+        pad = 0.62 if n["kind"] == "neuron" else 0.45
+        assert r + pad < shell_r, f"큐티클 외피 돌출 감지: {n['id']} (r={r:.2f}+{pad} >= shell_r={shell_r:.2f})"
+
+    ph_neurons = [n for n in neurons if n["system"] == "pharyngeal"]
+    assert len(ph_neurons) == 20, f"인두 뉴런 수 불일치: {len(ph_neurons)} != 20"
+    ph_start = min(n["position"]["x"] for n in ph_neurons) - 3.2
+    ph_end = max(n["position"]["x"] for n in ph_neurons) + 3.4
+    ph_len = ph_end - ph_start
+
+    for n in ph_neurons:
+        p = n["position"]
+        u = max(0.0, min(1.0, (p["x"] - ph_start) / ph_len))
+        ph_r = max(
+            0.25,
+            1.05 * (math.sin(u * math.pi) ** 0.55)
+            + 2.1 * math.exp(-(((u - 0.28) / 0.19) ** 2))
+            + 2.2 * math.exp(-(((u - 0.78) / 0.15) ** 2)),
+        )
+        r = math.hypot(p["y"], p["z"])
+        assert r + 0.62 < ph_r, f"인두 외피 돌출 감지: {n['id']} (r={r:.2f}+0.62 >= ph_r={ph_r:.2f})"
+
     # 억제성(GABA) 뉴런 수 검증 (C. elegans 표준 26개)
     inhibitory = [n for n in neurons if n["polarity"] == "inhibitory"]
     assert len(inhibitory) == 26, f"GABA 억제성 뉴런 수 불일치: {len(inhibitory)} != 26"
